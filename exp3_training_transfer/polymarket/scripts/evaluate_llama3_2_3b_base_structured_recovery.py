@@ -18,7 +18,7 @@ AMENDMENT = RUNS / "exp4_llama3_2_3b_base_structured_recovery_registration_v2.js
 CORRECTION = RUNS / "exp4_llama3_2_3b_structured_backend_correction_v3.json"
 PRIOR_PREFIX = REPORTS / "exp4_llama3_2_3b_base_recovery_j30911810"
 EXPECTED_MODEL = (
-    "/n/fs/similarity/social_sim/.runtime/hf_home/hub/"
+    "/n/fs/resemble/social_sim/.runtime/hf_home/hub/"
     "models--unsloth--Llama-3.2-3B-Instruct/snapshots/"
     "006f5dcd1393c3add266de40994ba96225e9689d"
 )

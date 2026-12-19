@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "paper": {
+    "title": "Can language models forecast inductively?",
+    "venue": "ICLR 2027",
+    "reference_pdf_sha256": "cd2e66a15c5b27044cea6d50bf3563f4b97cc0449d1735aebc378fb4705963ef"
+  },
+  "code_roots": [
+    "exp1_prospective",
+    "exp2_simulated_worlds",
+    "exp2_v2",
+    "exp3_training_transfer",
+    "paper",
+    "viewer",
+    "scripts",
+    "tests",
+    "release"
+  ],
+  "root_files": [
+    "README.md",
+    "REPRODUCIBILITY.md",
+    "Makefile",
+    "requirements.txt",
+    "requirements-dev.txt",
+    ".gitignore",
+    ".gitattributes",
+    "render.yaml",
+    "render-stage3.yaml",
+    "start_viewer.sh",
+    "CITATION.cff",
+    "release/HF_GITATTRIBUTES.txt",
+    "LICENSE",
+    "release/LICENSE_DATA_CC_BY_4_0.txt",
+    "THIRD_PARTY.md"
+  ],
+  "data_groups": [
+    {
+      "id": "exp1_frozen",
+      "patterns": [
+        "exp1_prospective/data/results/*.json",
+        "exp1_prospective/data/selected_markets/diverse_2026-06-09.jsonl",
+        "exp1_prospective/data/counterfactuals/counterfactuals_2026-06-10.jsonl"
+      ]
+    },
+    {
+      "id": "exp1_context",
+      "patterns": [
+        "exp1_prospective/context_reversal/data/fresh_evaluation_v1/frozen_v1*/**/*.json*",
+        "exp1_prospective/context_reversal/results/fresh_evaluation_v1/*.json",
+        "exp1_prospective/context_reversal/data/ladder_dev_v1/*.jsonl",
+        "exp1_prospective/context_reversal/results/ladder_dev_v1/*.json"
+      ]
+    },
+    {
+      "id": "exp2_design_and_responses",
+      "patterns": [
+        "exp2_v2/biased_news/data/*/design/*",
+        "exp2_v2/biased_news/data/*/analysis/*.json",
+        "exp2_v2/biased_news/data/*/responses/responses_*.jsonl",
+        "exp2_v2/biased_news/data/*/responses/responses_*.manifest.json",
+        "exp2_v2/biased_news/data/*/mechanistic_probe/**/*.json",
+        "exp2_v2/biased_news/data/*/mechanistic_probe/**/*.jsonl",
+        "exp2_v2/biased_news/data/*/responses/gpt56_k0_repeat_20260826/*.jsonl",
+        "exp2_v2/biased_news/data/*/responses/gpt56_k0_repeat_20260826/*.json"
+      ]
+    },
+    {
+      "id": "exp3_training_data",
+      "patterns": [
+        "exp3_training_transfer/coin_city_structural/data/**/*.arrow",
+        "exp3_training_transfer/coin_city_structural/data/**/*.json",
+        "exp3_training_transfer/mechanism_family/data/**/*.arrow",
+        "exp3_training_transfer/mechanism_family/data/**/*.json",
+        "exp3_training_transfer/coin_city_structural/protocol/*.json",
+        "exp3_training_transfer/mechanism_family/protocol/*.json"
+      ]
+    },
+    {
+      "id": "exp3_diagnostics",
+      "patterns": [
+        "exp3_training_transfer/overnight_diagnostics_20260921/learnability/component_comparison.json",
+        "exp3_training_transfer/overnight_diagnostics_20260921/structure/summary.csv",
+        "exp3_training_transfer/overnight_diagnostics_20260921/structure/completion_receipt.json",
+        "exp3_training_transfer/overnight_diagnostics_20260921/structure/baseline_omission_audit.json",
+        "exp3_training_transfer/overnight_diagnostics_20260921/evidence_use/analysis_ext/*.json",
+        "exp3_training_transfer/overnight_diagnostics_20260921/learnability/forecast_train.jsonl"
+      ]
+    },
+    {
+      "id": "exp4_tasks_and_scores",
+      "patterns": [
+        "exp3_training_transfer/polymarket/data/**/*.json",
+        "exp3_training_transfer/polymarket/data/**/*.jsonl",
+        "exp3_training_transfer/polymarket/data/**/*.arrow",
+        "exp3_training_transfer/polymarket/reports/*.json",
+        "exp3_training_transfer/polymarket/reports/*.jsonl",
+        "exp3_training_transfer/polymarket/reports/exp4_hosted*/*.json",
+        "exp3_training_transfer/polymarket/reports/exp4_hosted*/*.jsonl"
+      ]
+    },
+    {
+      "id": "updating_materials",
+      "patterns": [
+        "exp3_training_transfer/polymarket/fixed_history/artifacts/reviewed_materials_20261106/exclusions.json",
+        "exp3_training_transfer/polymarket/fixed_history/artifacts/reviewed_materials_20261106/reviewed_packets.jsonl",
+        "exp3_training_transfer/polymarket/fixed_history/artifacts/reviewed_materials_20261106/materials_manifest.json",
+        "paper/wcug_five_seed_updating_20261112.json",
+        "paper/wcug_five_seed_updating_20261112.csv",
+        "paper/wcug_five_seed_updating_20261112.md"
+      ]
+    },
+    {
+      "id": "appendix_coin_probe",
+      "patterns": [
+        "exp2_simulated_worlds/biased_news/data/coin_probe/*.jsonl"
+      ]
+    },
+    {
+      "id": "huggingface_preview",
+      "patterns": [
+        "release/derived/updating_per_question.jsonl",
+        "release/derived/provenance.json"
+      ]
+    },
+    {
+      "id": "scale_figure_provenance",
+      "patterns": [
+        "exp3_training_transfer/polymarket/runs/exp4_scale_llama_posthoc_20260825T201141Z.json",
+        "exp3_training_transfer/polymarket/runs/exp4_qwen32_registration_20260827T015925Z.json",
+        "exp3_training_transfer/polymarket/runs/exp4_architecture_provider_sweep_registration_20260825T203304Z.json"
+      ]
+    }
+  ],
+  "score_authorities": [
+    "exp3_training_transfer/coin_city_structural/reports/registered_results.json",
+    "exp3_training_transfer/coin_city_structural/reports/qwen3_8b_step300_stochastic_eight_seed.json",
+    "exp3_training_transfer/coin_city_structural/reports/qwen3_4b_step300_stochastic_eight_seed.json",
+    "exp3_training_transfer/coin_city_structural/reports/llama3_1_8b_step300_stochastic_five_seed.json",
+    "exp3_training_transfer/mechanism_family/reports/c3_mechanism_full_aggregate.json"
+  ],
+  "updating_authority": "paper/wcug_five_seed_updating_20261112.json",
+  "publication_blockers": [
+    "The supplied final PDF reports 318 questions for Tables 1/22; saved updating data and analysis use 316 eligible questions.",
+    "Table 22 prints the 14B supporting-evidence lower CI as -1.96 pp; the saved five-seed result is -1.92 pp.",
+    "The checked-in manuscript sources predate the supplied final PDF; obtain final LaTeX sources before claiming manuscript reproducibility.",
+    "Full training and activation reconstruction have not been run by this release workflow; historical absolute paths and environment requirements remain in experiment code.",
+    "Workspace-wide review still has model-dependent and manuscript assertions that do not pass; see release/AUDIT.md."
+  ],
+  "excluded": [
+    "Upstream raw market scrapes and mutable collection snapshots",
+    "Credentials, local environments, scheduler logs and caches",
+    "Model/optimizer weights and hidden-state arrays",
+    "Individual human-review ratings, reviewer IDs, timestamps and databases",
+    "Failed runs, corrupt backups, development pilots and historical archives"
+  ],
+  "code_json_patterns": [
+    "release/*.json",
+    "**/configs/*.json",
+    "**/tests/**/*.json",
+    "**/protocol/*.json",
+    "**/config*.json",
+    "exp3_training_transfer/overnight_diagnostics_20260921/learnability/forecast_*.json",
+    "exp3_training_transfer/overnight_diagnostics_20260921/native_cells/native_*.json"
+  ],
+  "publish_files": [
+    {
+      "component": "code",
+      "path": "README.md",
+      "source": "release/CODE_README.md"
+    },
+    {
+      "component": "data",
+      "path": "README.md",
+      "source": "release/HF_DATASET_CARD.md"
+    },
+    {
+      "component": "data",
+      "path": ".gitattributes",
+      "source": "release/HF_GITATTRIBUTES.txt"
+    },
+    {
+      "component": "data",
+      "path": "LICENSE",
+      "source": "release/LICENSE_DATA_CC_BY_4_0.txt"
+    },
+    {
+      "component": "data",
+      "path": "THIRD_PARTY.md",
+      "source": "THIRD_PARTY.md"
+    }
+  ],
+  "response_authorities": [
+    "exp1_prospective/context_reversal/results/fresh_evaluation_v1/technical_audit.json",
+    "exp1_prospective/context_reversal/results/fresh_evaluation_v1/frontier.json"
+  ],
+  "preview_provenance": "release/derived/provenance.json",
+  "preview_data": "release/derived/updating_per_question.jsonl",
+  "code_exclude": [
+    "**/natbib.sty",
+    "**/sources/*.html"
+  ],
+  "licenses": {
+    "authored_code": "MIT",
+    "authored_data": "CC-BY-4.0",
+    "third_party": "Original terms retained; see THIRD_PARTY.md"
+  }
+}

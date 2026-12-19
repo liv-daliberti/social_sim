@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=c3_q14_advance
-#SBATCH --output=/n/fs/similarity/social_sim/exp3_training_transfer/coin_city_structural/logs/q14_advance_%j.out
-#SBATCH --error=/n/fs/similarity/social_sim/exp3_training_transfer/coin_city_structural/logs/q14_advance_%j.err
+#SBATCH --output=/n/fs/resemble/social_sim/exp3_training_transfer/coin_city_structural/logs/q14_advance_%j.out
+#SBATCH --error=/n/fs/resemble/social_sim/exp3_training_transfer/coin_city_structural/logs/q14_advance_%j.err
 #SBATCH --account=mltheory
 #SBATCH --partition=mltheory
 #SBATCH --cpus-per-task=1
@@ -9,7 +9,7 @@
 #SBATCH --time=00:30:00
 
 set -euo pipefail
-REPO=/n/fs/similarity/social_sim
+REPO=/n/fs/resemble/social_sim
 FAMILY="$REPO/exp3_training_transfer/coin_city_structural"
 
 : "${CANARY_JOB_ID:?CANARY_JOB_ID is required}"

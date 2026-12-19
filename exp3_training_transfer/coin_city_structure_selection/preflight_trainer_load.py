@@ -17,7 +17,7 @@ So this reproduces the real call chain:
         -> datasets.load_from_disk(...)
 
 Must be run with the oat interpreter, which is the one the jobs use:
-    /n/fs/similarity/social_sim/.runtime/oat_conda/bin/python
+    /n/fs/resemble/social_sim/.runtime/oat_conda/bin/python
 """
 from __future__ import annotations
 
@@ -40,7 +40,7 @@ def main() -> None:
     except ImportError as exc:
         raise SystemExit(
             f"cannot import oat ({exc}). Run this with the oat interpreter:\n"
-            "  /n/fs/similarity/social_sim/.runtime/oat_conda/bin/python "
+            "  /n/fs/resemble/social_sim/.runtime/oat_conda/bin/python "
             f"{Path(__file__).name}")
 
     failures = []

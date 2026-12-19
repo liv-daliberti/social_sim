@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -uo pipefail
 
-PROJECT_ROOT="/n/fs/similarity/social_sim/exp2_v2/biased_news"
+PROJECT_ROOT="/n/fs/resemble/social_sim/exp2_v2/biased_news"
 PYTHON="$PROJECT_ROOT/.venv_hosted/bin/python"
 RUN_ROOT="$PROJECT_ROOT/data/coin_city_stable_relationship_claude_n250_v4"
 REPEAT_ROOT="$RUN_ROOT/responses/gpt56_k0_repeat_20260826"

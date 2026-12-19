@@ -43,12 +43,10 @@ def text_sha256(value: str) -> str:
     return hashlib.sha256(value.encode("utf-8")).hexdigest()
 
 
-def file_sha256(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as f:
-        for block in iter(lambda: f.read(1024 * 1024), b""):
-            h.update(block)
-    return h.hexdigest()
+try:
+    from .storage_paths import file_sha256, resolve_recorded_path
+except ImportError:  # Direct CLI execution from this directory.
+    from storage_paths import file_sha256, resolve_recorded_path
 
 
 def canonical_json(value: Any) -> str:

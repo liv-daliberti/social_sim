@@ -1,11 +1,11 @@
 """14B seed-level estimators, parse rates, old-interval reproduction, synthesis."""
 import sys, json, math
-sys.path.insert(0, "/n/fs/similarity/social_sim/exp3_training_transfer/coin_city_structural")
+sys.path.insert(0, "/n/fs/resemble/social_sim/exp3_training_transfer/coin_city_structural")
 import numpy as np
 import make_paper_outputs as core
 import make_qwen3_8b_eight_seed_outputs as e8
 from pathlib import Path
-R = Path("/n/fs/similarity/social_sim/exp3_training_transfer/coin_city_structural/reports")
+R = Path("/n/fs/resemble/social_sim/exp3_training_transfer/coin_city_structural/reports")
 ROOTS = {
  ("causal",42):"scale_causal_qwen3_14b_s42_20260826_025010_j30880155",
  ("causal",43):"scale_causal_qwen3_14b_s43_20260924_011636_j31481143",

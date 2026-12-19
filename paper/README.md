@@ -1,5 +1,10 @@
 # ICLR manuscript
 
+The supplied final `forecasting-49.pdf` is newer than this local LaTeX tree.
+Building here reproduces the local manuscript, not the exact final PDF. See
+[the release guide](../release/README.md) for the final-result authorities and
+known discrepancies.
+
 `paper/` is the one canonical manuscript tree. `main.tex` is the anonymous ICLR
 submission; there is no separately maintained author or non-ICLR version.
 

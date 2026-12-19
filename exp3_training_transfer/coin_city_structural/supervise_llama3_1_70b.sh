@@ -8,7 +8,7 @@
 
 set -uo pipefail
 
-REPO=/n/fs/similarity/social_sim
+REPO=/n/fs/resemble/social_sim
 FAMILY="$REPO/exp3_training_transfer/coin_city_structural"
 TRAIN_SCRIPT="$FAMILY/train_tp.sh"
 

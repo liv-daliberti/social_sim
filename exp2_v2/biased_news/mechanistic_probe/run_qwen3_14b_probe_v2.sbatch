@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=cc_q14_probe_v2
-#SBATCH --output=/n/fs/similarity/social_sim/exp2_v2/biased_news/mechanistic_probe/logs/qwen3_14b_probe_v2_%j.out
-#SBATCH --error=/n/fs/similarity/social_sim/exp2_v2/biased_news/mechanistic_probe/logs/qwen3_14b_probe_v2_%j.err
+#SBATCH --output=/n/fs/resemble/social_sim/exp2_v2/biased_news/mechanistic_probe/logs/qwen3_14b_probe_v2_%j.out
+#SBATCH --error=/n/fs/resemble/social_sim/exp2_v2/biased_news/mechanistic_probe/logs/qwen3_14b_probe_v2_%j.err
 #SBATCH --partition=all
 #SBATCH --account=mltheory
 #SBATCH --gres=gpu:a6000:1
@@ -11,7 +11,7 @@
 
 set -euo pipefail
 
-REPO=/n/fs/similarity/social_sim
+REPO=/n/fs/resemble/social_sim
 PY="$REPO/.runtime/oat_conda/bin/python"
 RUN_DIR="$REPO/exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/mechanistic_probe/qwen3_14b_probe_v2"
 EXPECTED_TASKS_SHA256=5ab779e2838e7f04a4093cb30388f89b71345721c849ebed94f9cb7b9174a6cd

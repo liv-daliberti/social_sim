@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=exp4_qwen32_advance
-#SBATCH --output=/n/fs/similarity/social_sim/exp3_training_transfer/polymarket/logs/qwen32_advance_%j.out
-#SBATCH --error=/n/fs/similarity/social_sim/exp3_training_transfer/polymarket/logs/qwen32_advance_%j.err
+#SBATCH --output=/n/fs/resemble/social_sim/exp3_training_transfer/polymarket/logs/qwen32_advance_%j.out
+#SBATCH --error=/n/fs/resemble/social_sim/exp3_training_transfer/polymarket/logs/qwen32_advance_%j.err
 #SBATCH --time=00:30:00
 #SBATCH --mem=4G
 #SBATCH --cpus-per-task=1
@@ -9,7 +9,7 @@
 #SBATCH --account=mltheory
 
 set -euo pipefail
-REPO=/n/fs/similarity/social_sim
+REPO=/n/fs/resemble/social_sim
 POLY="$REPO/exp3_training_transfer/polymarket"
 
 : "${REGISTRATION_LEDGER:?REGISTRATION_LEDGER is required}"

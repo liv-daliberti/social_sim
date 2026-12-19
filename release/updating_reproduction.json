@@ -1,0 +1,81 @@
+{
+  "status": "reproduced",
+  "questions": 316,
+  "training_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "draws_per_condition": 5,
+  "intervals_recomputed": true,
+  "results": [
+    {
+      "model": "Qwen3-4B",
+      "change_percentage_points": {
+        "positive_success": -2.721518987341772,
+        "negative_success": 3.6075949367088613,
+        "neutral_unchanged": 7.974683544303797
+      },
+      "ci95_percentage_points": {
+        "positive_success": [
+          -5.321100917431192,
+          -0.06410256410256429
+        ],
+        "negative_success": [
+          0.4892593421347061,
+          6.808576510111308
+        ],
+        "neutral_unchanged": [
+          4.702194357366772,
+          11.22923588039867
+        ]
+      }
+    },
+    {
+      "model": "Qwen3-8B",
+      "change_percentage_points": {
+        "positive_success": -0.949367088607595,
+        "negative_success": 0.8227848101265821,
+        "neutral_unchanged": 6.139240506329113
+      },
+      "ci95_percentage_points": {
+        "positive_success": [
+          -2.529429482636428,
+          0.47619047619047605
+        ],
+        "negative_success": [
+          -1.8960244648318045,
+          3.6482084690553744
+        ],
+        "neutral_unchanged": [
+          3.3939393939393945,
+          9.023589554077354
+        ]
+      }
+    },
+    {
+      "model": "Qwen3-14B",
+      "change_percentage_points": {
+        "positive_success": -0.6329113924050631,
+        "negative_success": 0.2531645569620253,
+        "neutral_unchanged": 2.2151898734177213
+      },
+      "ci95_percentage_points": {
+        "positive_success": [
+          -1.9195046439628483,
+          0.6230529595015576
+        ],
+        "negative_success": [
+          -1.7241654731739557,
+          2.307692307692308
+        ],
+        "neutral_unchanged": [
+          -0.25974025974025955,
+          4.698412698412699
+        ]
+      }
+    }
+  ]
+}

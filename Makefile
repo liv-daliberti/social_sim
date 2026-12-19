@@ -1,8 +1,10 @@
 .DEFAULT_GOAL := help
 
 OUTPUT ?=
+RELEASE_PLAN ?= build/release-plan.json
+RELEASE_DIR ?= build/release-candidate
 
-.PHONY: help lint test review paper workshop submission
+.PHONY: help lint test review paper workshop submission release-preview release-plan release-build release-verify release-check
 
 help:
 	@printf '%s\n' \
@@ -11,7 +13,12 @@ help:
 	  '  make lint        Run static checks over maintained source' \
 	  '  make test        Run every maintained test suite' \
 	  '  make paper       Build the canonical anonymous ICLR PDF\n  make workshop    Build the anonymous NeurIPS SocialAgent workshop PDF' \
-	  '  make submission  Build the ICLR source archive (OUTPUT=path.zip optional)'
+	  '  make submission  Build the ICLR source archive (OUTPUT=path.zip optional)' \
+	  '  make release-plan    Audit and pin the local release selection' \
+	  '  make release-preview Prepare the Hugging Face updating preview (once)' \
+	  '  make release-build   Export the pinned code/data candidate' \
+	  '  make release-verify  Verify exported membership and checksums' \
+	  '  make release-check   Run release-tool regression tests'
 
 lint:
 	./scripts/lint_active.sh
@@ -30,3 +37,18 @@ workshop:
 
 submission:
 	cd paper && ./make_submission_zip.sh $(OUTPUT)
+
+release-plan:
+	python release/manage.py plan --out $(RELEASE_PLAN)
+
+release-preview:
+	python release/prepare_hf.py
+
+release-build:
+	python release/manage.py build --plan $(RELEASE_PLAN) --out $(RELEASE_DIR)
+
+release-verify:
+	python release/manage.py verify $(RELEASE_DIR)
+
+release-check:
+	python -m pytest -q release/tests

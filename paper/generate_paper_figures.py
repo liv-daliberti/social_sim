@@ -529,9 +529,7 @@ def fig_combined_ehc_sensitivity(report: dict, clustered: dict) -> None:
         "ytick.labelsize": 10,
     }
     with plt.rc_context(rc):
-        fig, (ax_ehc, ax_sens) = plt.subplots(
-            1, 2, figsize=(9.2, 4.5), sharey=True
-        )
+        fig, (ax_ehc, ax_sens) = plt.subplots(1, 2, figsize=(9.2, 4.5), sharey=True)
         for row, key in enumerate(ordered_keys):
             color = C_FRONT if key in FRONTIER_LOGOS else _local_color(key)
             ehc = report["per_model"][key]["EHC"]["thresholds"]["3"][
@@ -539,29 +537,47 @@ def fig_combined_ehc_sensitivity(report: dict, clustered: dict) -> None:
             ]
             ax_ehc.scatter(100 * ehc, row, s=27, color=color, zorder=3)
             ax_ehc.annotate(
-                f"{ehc:.1%}", (100 * ehc, row), xytext=(6, 0),
-                textcoords="offset points", va="center", fontsize=9,
+                f"{ehc:.1%}",
+                (100 * ehc, row),
+                xytext=(6, 0),
+                textcoords="offset points",
+                va="center",
+                fontsize=9,
             )
             if key in _SENSITIVITY_MODEL_KEYS:
                 result = clustered["per_model"][key]["sensitivity_ratio"]
                 value = result["estimate"]
                 ax_sens.errorbar(
-                    value, row,
-                    xerr=[[value - result["ci_low"]],
-                          [result["ci_high"] - value]],
-                    fmt="o", markersize=4, color=color,
-                    linewidth=1.1, capsize=2.5, zorder=3,
+                    value,
+                    row,
+                    xerr=[[value - result["ci_low"]], [result["ci_high"] - value]],
+                    fmt="o",
+                    markersize=4,
+                    color=color,
+                    linewidth=1.1,
+                    capsize=2.5,
+                    zorder=3,
                 )
                 rounded = Decimal(str(value)).quantize(
                     Decimal("0.1"), rounding=ROUND_HALF_UP
                 )
                 ax_sens.annotate(
-                    f"{rounded}×", (result["ci_high"], row), xytext=(5, 0),
-                    textcoords="offset points", va="center", fontsize=9,
+                    f"{rounded}×",
+                    (result["ci_high"], row),
+                    xytext=(5, 0),
+                    textcoords="offset points",
+                    va="center",
+                    fontsize=9,
                 )
             else:
-                ax_sens.text(2, row, "Excluded: mixed scales", va="center",
-                             fontsize=9, color="#64748b")
+                ax_sens.text(
+                    2,
+                    row,
+                    "Excluded: mixed scales",
+                    va="center",
+                    fontsize=9,
+                    color="#64748b",
+                )
 
         for ax in (ax_ehc, ax_sens):
             ax.set_yticks(y)
@@ -583,8 +599,7 @@ def fig_combined_ehc_sensitivity(report: dict, clustered: dict) -> None:
         ax_sens.xaxis.set_major_formatter(lambda value, _: f"{value:.0f}×")
         ax_sens.set_title("Evidence selectivity", loc="left", pad=10)
         ax_sens.set_xlabel("Unconditional sensitivity (95% CI)")
-        fig.subplots_adjust(left=0.19, right=0.985, bottom=0.15,
-                            top=0.90, wspace=0.20)
+        fig.subplots_adjust(left=0.19, right=0.985, bottom=0.15, top=0.90, wspace=0.20)
         out = _OUT / "exp1_ehc_sensitivity_combined.pdf"
         fig.savefig(out)
         print(f"  Saved {out}")

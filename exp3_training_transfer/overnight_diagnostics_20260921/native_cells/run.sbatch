@@ -9,7 +9,7 @@
 #SBATCH --time=01:00:00
 #SBATCH --exclude=node206
 set -euo pipefail
-REPO=/n/fs/similarity/social_sim
+REPO=/n/fs/resemble/social_sim
 ROOT="$REPO/exp3_training_transfer/overnight_diagnostics_20260921/native_cells"
 LEARN="$REPO/exp3_training_transfer/overnight_diagnostics_20260921/learnability"
 STRUCTURE="$REPO/exp3_training_transfer/overnight_diagnostics_20260921/structure"

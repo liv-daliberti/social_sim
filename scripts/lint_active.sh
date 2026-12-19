@@ -42,9 +42,10 @@ done < <(git ls-files --cached --others --exclude-standard '*.sh' '*.sbatch')
 formatted_python=(
   exp1_prospective/agent/evaluate_clustered_uncertainty.py
   exp1_prospective/agent/tests/test_clustered_uncertainty.py
-  hf_release/build_release.py
-  hf_release/push_release.py
-  hf_release/validate_release.py
+  release/manage.py
+  release/reproduce_updating.py
+  release/prepare_hf.py
+  release/tests/test_export.py
   paper/generate_coin_city_appendix_tables.py
   paper/generate_coin_city_split_figures.py
   paper/generate_figures.py

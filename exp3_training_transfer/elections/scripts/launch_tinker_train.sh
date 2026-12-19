@@ -3,7 +3,7 @@
 # Sources TINKER_API_KEY from the kalshi .env, uses the kalshi tinker_py311_venv.
 #
 # Usage:
-#   cd /n/fs/similarity/social_sim/elections
+#   cd /n/fs/resemble/social_sim/elections
 #   bash scripts/launch_tinker_train.sh [--config configs/elections_smoke.yml] [extra args...]
 #
 # Override config:
@@ -14,7 +14,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ELECTIONS_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 KALSHI_ENV_FILE="${KALSHI_ENV_FILE:-/n/fs/similarity/kalshi/agentic_forecasting/.env}"
-TINKER_VENV="${TINKER_VENV:-/n/fs/similarity/social_sim/.runtime/tinker_venv}"
+TINKER_VENV="${TINKER_VENV:-/n/fs/resemble/social_sim/.runtime/tinker_venv}"
 PYTHON_BIN="$TINKER_VENV/bin/python"
 TRAIN_SCRIPT="$ELECTIONS_DIR/scripts/run_tinker_elections_grpo.py"
 DEFAULT_CONFIG="$ELECTIONS_DIR/configs/elections_smoke.yml"

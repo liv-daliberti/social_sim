@@ -103,7 +103,7 @@ class FrozenRunnerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             path,freeze=frozen_fixture(d)
             before=set(Path(d).iterdir())
-            with patch('sys.argv',['runner','--freeze-manifest',str(path),'--dry-run']),patch.object(runner.pilot,'create_client',side_effect=AssertionError('no credentials/client')),redirect_stdout(io.StringIO()):
+            with patch.object(budget, 'LEDGER_PATH', Path(d) / 'ledger.json'),patch('sys.argv',['runner','--freeze-manifest',str(path),'--dry-run']),patch.object(runner.pilot,'create_client',side_effect=AssertionError('no credentials/client')),redirect_stdout(io.StringIO()):
                 self.assertEqual(runner.main(),0)
             self.assertEqual(set(Path(d).iterdir()),before)
             self.assertFalse(Path(freeze['output_path']).exists())

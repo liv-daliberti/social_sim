@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=mech_evidence
-#SBATCH --output=/n/fs/similarity/social_sim/exp3_training_transfer/overnight_diagnostics_20260921/evidence_use/logs/inference_%j.out
-#SBATCH --error=/n/fs/similarity/social_sim/exp3_training_transfer/overnight_diagnostics_20260921/evidence_use/logs/inference_%j.err
+#SBATCH --output=/n/fs/resemble/social_sim/exp3_training_transfer/overnight_diagnostics_20260921/evidence_use/logs/inference_%j.out
+#SBATCH --error=/n/fs/resemble/social_sim/exp3_training_transfer/overnight_diagnostics_20260921/evidence_use/logs/inference_%j.err
 #SBATCH --account=mltheory
 #SBATCH --partition=all
 #SBATCH --qos=none
@@ -11,7 +11,7 @@
 #SBATCH --mem=80G
 #SBATCH --time=08:00:00
 set -euo pipefail
-REPO=/n/fs/similarity/social_sim
+REPO=/n/fs/resemble/social_sim
 source "$REPO/.runtime/oat_env.sh"
 export OMP_NUM_THREADS=4
 export PYTHONUNBUFFERED=1

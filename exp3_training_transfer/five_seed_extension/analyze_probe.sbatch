@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=c3_probe_analyze_s45_46
-#SBATCH --output=/n/fs/similarity/social_sim/exp3_training_transfer/five_seed_extension/logs/probe_analysis_%j.out
-#SBATCH --error=/n/fs/similarity/social_sim/exp3_training_transfer/five_seed_extension/logs/probe_analysis_%j.err
+#SBATCH --output=/n/fs/resemble/social_sim/exp3_training_transfer/five_seed_extension/logs/probe_analysis_%j.out
+#SBATCH --error=/n/fs/resemble/social_sim/exp3_training_transfer/five_seed_extension/logs/probe_analysis_%j.err
 #SBATCH --partition=lowprio
 #SBATCH --account=mltheory
 #SBATCH --cpus-per-task=48
@@ -9,7 +9,7 @@
 #SBATCH --time=24:00:00
 
 set -euo pipefail
-REPO=/n/fs/similarity/social_sim
+REPO=/n/fs/resemble/social_sim
 PROBE="$REPO/exp3_training_transfer/mechanism_family/mechanistic_probe"
 PY="$REPO/.runtime/oat_conda/bin/python"
 : "${RUN_DIR:?RUN_DIR is required}"

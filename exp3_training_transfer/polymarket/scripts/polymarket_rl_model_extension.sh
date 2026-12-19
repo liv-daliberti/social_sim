@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=exp3b_ext
-#SBATCH --output=/n/fs/similarity/social_sim/exp3_training_transfer/polymarket/logs/ext_%j.out
-#SBATCH --error=/n/fs/similarity/social_sim/exp3_training_transfer/polymarket/logs/ext_%j.err
+#SBATCH --output=/n/fs/resemble/social_sim/exp3_training_transfer/polymarket/logs/ext_%j.out
+#SBATCH --error=/n/fs/resemble/social_sim/exp3_training_transfer/polymarket/logs/ext_%j.err
 #SBATCH --time=20:00:00
 #SBATCH --gres=gpu:a6000:2
 #SBATCH --mem=100G
@@ -12,7 +12,7 @@
 # script is intentionally untouched because its queued jobs resolve that file at run time.
 set -euo pipefail
 
-REPO=/n/fs/similarity/social_sim
+REPO=/n/fs/resemble/social_sim
 POLY="$REPO/exp3_training_transfer/polymarket"
 FAMILY="$REPO/exp3_training_transfer/mechanism_family"
 DATA="$POLY/data/exp3b_registered"

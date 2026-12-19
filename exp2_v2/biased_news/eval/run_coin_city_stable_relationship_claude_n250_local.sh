@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -uo pipefail
 
-PROJECT_ROOT="/n/fs/similarity/social_sim/exp2_v2/biased_news"
-ENV_FILE="/n/fs/similarity/social_sim/exp1_prospective/agent/.env"
+PROJECT_ROOT="/n/fs/resemble/social_sim/exp2_v2/biased_news"
+ENV_FILE="/n/fs/resemble/social_sim/exp1_prospective/agent/.env"
 PYTHON="/usr/bin/python3.9"
 RUN_ROOT="$PROJECT_ROOT/data/coin_city_stable_relationship_claude_n250_v4"
 LOG_DIR="$RUN_ROOT/logs"

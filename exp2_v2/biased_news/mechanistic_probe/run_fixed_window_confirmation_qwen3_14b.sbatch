@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=fwc_qwen3_14b
-#SBATCH --output=/n/fs/similarity/social_sim/exp2_v2/biased_news/mechanistic_probe/logs/fwc_qwen3_14b_%A_%a.out
-#SBATCH --error=/n/fs/similarity/social_sim/exp2_v2/biased_news/mechanistic_probe/logs/fwc_qwen3_14b_%A_%a.err
+#SBATCH --output=/n/fs/resemble/social_sim/exp2_v2/biased_news/mechanistic_probe/logs/fwc_qwen3_14b_%A_%a.out
+#SBATCH --error=/n/fs/resemble/social_sim/exp2_v2/biased_news/mechanistic_probe/logs/fwc_qwen3_14b_%A_%a.err
 #SBATCH --partition=all
 #SBATCH --account=mltheory
 #SBATCH --gres=gpu:a100:1
@@ -13,7 +13,7 @@
 # the committed protocol.json and the runner refuses a changed task or code hash.
 # A shard that hits walltime resumes from its saved records when resubmitted.
 set -euo pipefail
-REPO=/n/fs/similarity/social_sim
+REPO=/n/fs/resemble/social_sim
 PY="$REPO/.runtime/oat_conda/bin/python"
 MECH="$REPO/exp2_v2/biased_news/mechanistic_probe"
 cd "$REPO"

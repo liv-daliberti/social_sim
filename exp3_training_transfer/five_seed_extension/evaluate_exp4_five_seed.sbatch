@@ -1,10 +1,10 @@
 #!/bin/bash
 #SBATCH --job-name=exp4_five_seed_eval
-#SBATCH --output=/n/fs/similarity/social_sim/exp3_training_transfer/five_seed_extension/logs/exp4_eval_%j.out
-#SBATCH --error=/n/fs/similarity/social_sim/exp3_training_transfer/five_seed_extension/logs/exp4_eval_%j.err
+#SBATCH --output=/n/fs/resemble/social_sim/exp3_training_transfer/five_seed_extension/logs/exp4_eval_%j.out
+#SBATCH --error=/n/fs/resemble/social_sim/exp3_training_transfer/five_seed_extension/logs/exp4_eval_%j.err
 
 set -euo pipefail
-REPO=/n/fs/similarity/social_sim
+REPO=/n/fs/resemble/social_sim
 EXT="$REPO/exp3_training_transfer/five_seed_extension"
 POLY="$REPO/exp3_training_transfer/polymarket"
 PY="$REPO/.runtime/oat_conda/bin/python"

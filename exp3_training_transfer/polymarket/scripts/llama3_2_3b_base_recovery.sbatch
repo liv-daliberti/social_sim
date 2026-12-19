@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=exp4_l32_base_recovery
-#SBATCH --output=/n/fs/similarity/social_sim/exp3_training_transfer/polymarket/logs/l32_base_recovery_%j.out
-#SBATCH --error=/n/fs/similarity/social_sim/exp3_training_transfer/polymarket/logs/l32_base_recovery_%j.err
+#SBATCH --output=/n/fs/resemble/social_sim/exp3_training_transfer/polymarket/logs/l32_base_recovery_%j.out
+#SBATCH --error=/n/fs/resemble/social_sim/exp3_training_transfer/polymarket/logs/l32_base_recovery_%j.err
 #SBATCH --time=00:30:00
 #SBATCH --gres=gpu:a6000:1
 #SBATCH --mem=48G
@@ -11,7 +11,7 @@
 #SBATCH --exclude=node206
 
 set -euo pipefail
-REPO=/n/fs/similarity/social_sim
+REPO=/n/fs/resemble/social_sim
 source "$REPO/.runtime/oat_env.sh"
 PY="$REPO/.runtime/oat_conda/bin/python"
 MODEL="$REPO/.runtime/hf_home/hub/models--unsloth--Llama-3.2-3B-Instruct/snapshots/006f5dcd1393c3add266de40994ba96225e9689d"

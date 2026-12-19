@@ -4,7 +4,7 @@
 
 set -euo pipefail
 
-REPO=/n/fs/similarity/social_sim
+REPO=/n/fs/resemble/social_sim
 FAMILY="$REPO/exp3_training_transfer/mechanism_family"
 EXT="$FAMILY/scale_extension_v2_1"
 source "$REPO/.runtime/oat_env.sh"

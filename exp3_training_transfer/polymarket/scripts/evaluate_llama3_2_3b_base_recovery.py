@@ -17,7 +17,7 @@ REPORTS = POLY / "reports"
 AMENDMENT = RUNS / "exp4_llama3_2_3b_base_recovery_registration_v1.json"
 ORIGINAL_PREFIX = REPORTS / "exp4_scale_llama3_2_3b_stochastic_j30890115"
 EXPECTED_MODEL = (
-    "/n/fs/similarity/social_sim/.runtime/hf_home/hub/"
+    "/n/fs/resemble/social_sim/.runtime/hf_home/hub/"
     "models--unsloth--Llama-3.2-3B-Instruct/snapshots/"
     "006f5dcd1393c3add266de40994ba96225e9689d"
 )

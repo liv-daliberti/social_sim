@@ -14,8 +14,8 @@
 #SBATCH --mem=24G
 #SBATCH --time=02:00:00
 set -euo pipefail
-CONTROL=/n/fs/similarity/social_sim/exp3_training_transfer/overnight_diagnostics_20260921/shuffled_control
-PY=/n/fs/similarity/social_sim/.runtime/oat_conda/bin/python
+CONTROL=/n/fs/resemble/social_sim/exp3_training_transfer/overnight_diagnostics_20260921/shuffled_control
+PY=/n/fs/resemble/social_sim/.runtime/oat_conda/bin/python
 cd "$CONTROL"
 
 echo "=== cell inventory ==="

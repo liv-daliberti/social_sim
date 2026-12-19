@@ -5,7 +5,7 @@
 #SBATCH --mem=12G
 #SBATCH --time=00:45:00
 set -euo pipefail
-repo=/n/fs/similarity/social_sim
+repo=/n/fs/resemble/social_sim
 cd "$repo"
 export PYTHONPATH="$repo${PYTHONPATH:+:$PYTHONPATH}"
 export TRANSFORMERS_OFFLINE=1 HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES=""

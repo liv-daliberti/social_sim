@@ -65,10 +65,7 @@ QWEN32_REGISTRATION = (
     / "exp4_qwen32_registration_20260827T015925Z.json"
 )
 QWEN32_PROTOCOL = (
-    ROOT
-    / "exp3_training_transfer"
-    / "polymarket"
-    / "QWEN32_SCALE_PROTOCOL.md"
+    ROOT / "exp3_training_transfer" / "polymarket" / "QWEN32_SCALE_PROTOCOL.md"
 )
 HOSTED_REPORTS = (
     {
@@ -143,9 +140,7 @@ QWEN32_MODEL = "Qwen/Qwen3-32B"
 QWEN32_SUMMARY_SHA256 = (
     "408ef7bb125ecd25b30c55b11a7ce57f5ee4fae00769da9469c0fb4c4fd919ab"
 )
-QWEN32_RAW_SHA256 = (
-    "a6eaf66a2f02dc6524b4e176a3111d34f3a6e5eaebf6629585773cb1c803385b"
-)
+QWEN32_RAW_SHA256 = "a6eaf66a2f02dc6524b4e176a3111d34f3a6e5eaebf6629585773cb1c803385b"
 QWEN32_REGISTRATION_SHA256 = (
     "a3f6b34158b2830e15b4d69a646dea388df9c452900d0d9a773fcb53c157aca5"
 )
@@ -227,7 +222,7 @@ def load_report(path: Path = SUMMARY) -> dict[str, Any]:
             raise RuntimeError(f"{model_key} base parse coverage is incomplete")
         source = report["sources"][model_key]
         for kind in ("summary", "raw"):
-            source_path = Path(source[kind])
+            source_path = resolve_recorded_path(source[kind])
             if (
                 not source_path.is_file()
                 or sha256(source_path) != source[f"{kind}_sha256"]
@@ -303,6 +298,14 @@ def load_llama_report(
 
 def resolve_recorded_path(value: str) -> Path:
     path = Path(value)
+    for original_root in (
+        Path("/n/fs/similarity/social_sim"),
+        Path("/n/fs/resemble/social_sim"),
+    ):
+        try:
+            return ROOT / path.relative_to(original_root)
+        except ValueError:
+            pass
     return path if path.is_absolute() else ROOT / path
 
 
@@ -450,7 +453,7 @@ def load_hosted_reports(
     loaded: list[dict[str, Any]] = []
     market_values: set[float] = set()
     for spec in specs:
-        path = Path(spec["path"])
+        path = resolve_recorded_path(spec["path"])
         if not path.is_file():
             raise RuntimeError(f"missing hosted result for {spec['model']}")
         summary = json.loads(path.read_text(encoding="utf-8"))
@@ -525,9 +528,7 @@ def render_table(
     qwen_rows: list[tuple[str, dict[str, Any], float]] = []
     if extension is not None:
         small = extension["models"]["qwen3_1_7b"]
-        qwen_rows.append(
-            ("Qwen3-1.7B", small, trained_parse_from_finalized(small))
-        )
+        qwen_rows.append(("Qwen3-1.7B", small, trained_parse_from_finalized(small)))
     for model_key, label in zip(
         MODEL_KEYS,
         (
@@ -547,8 +548,7 @@ def render_table(
         )
     if qwen32 is not None:
         qwen32_seeds = [
-            float(qwen32["models"][f"seed_{seed}"]["brier"])
-            for seed in (42, 43, 44)
+            float(qwen32["models"][f"seed_{seed}"]["brier"]) for seed in (42, 43, 44)
         ]
         qwen_rows.append(
             (
@@ -562,9 +562,7 @@ def render_table(
                 },
                 sum(
                     float(
-                        qwen32["models"][f"seed_{seed}"][
-                            "complete_task_parse_coverage"
-                        ]
+                        qwen32["models"][f"seed_{seed}"]["complete_task_parse_coverage"]
                     )
                     for seed in (42, 43, 44)
                 )
@@ -674,10 +672,7 @@ def draw_figure(
         )
     if qwen32 is not None:
         qwen32_seeds = np.asarray(
-            [
-                float(qwen32["models"][f"seed_{seed}"]["brier"])
-                for seed in (42, 43, 44)
-            ]
+            [float(qwen32["models"][f"seed_{seed}"]["brier"]) for seed in (42, 43, 44)]
         )
         qwen_points.append(
             {
@@ -949,9 +944,7 @@ def draw_llama_figure(
     if abs(float(extension["market_brier"]) - market) > 1e-12:
         raise RuntimeError("Llama endpoints use different market baselines")
 
-    points = [
-        finalized_point(extension["models"]["llama3_2_3b"], "3B", 3.0)
-    ]
+    points = [finalized_point(extension["models"]["llama3_2_3b"], "3B", 3.0)]
     seeds_8b = np.asarray(
         [float(llama["models"][f"seed_{seed}"]["brier"]) for seed in (42, 43, 44)]
     )
@@ -1025,19 +1018,37 @@ def draw_llama_figure(
     axis.legend(
         handles=[
             Line2D(
-                [0], [0], color="#6B7280", marker="s", markerfacecolor="white",
-                linestyle="none", label="Untrained base"
+                [0],
+                [0],
+                color="#6B7280",
+                marker="s",
+                markerfacecolor="white",
+                linestyle="none",
+                label="Untrained base",
             ),
             Line2D(
-                [0], [0], color="#6B7280", marker="s", linestyle="none",
-                label="Trained mean"
+                [0],
+                [0],
+                color="#6B7280",
+                marker="s",
+                linestyle="none",
+                label="Trained mean",
             ),
             Line2D(
-                [0], [0], color=LLAMA_SEED_COLOR, marker="s", linestyle="none",
-                markersize=3.5, label="Trained seeds"
+                [0],
+                [0],
+                color=LLAMA_SEED_COLOR,
+                marker="s",
+                linestyle="none",
+                markersize=3.5,
+                label="Trained seeds",
             ),
             Line2D(
-                [0], [0], color=MARKET_COLOR, linestyle="--", label="Polymarket last price (in prompt)"
+                [0],
+                [0],
+                color=MARKET_COLOR,
+                linestyle="--",
+                label="Polymarket last price (in prompt)",
             ),
         ],
         loc="upper right",

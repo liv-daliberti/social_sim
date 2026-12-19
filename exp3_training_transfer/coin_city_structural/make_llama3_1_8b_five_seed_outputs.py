@@ -1,6 +1,6 @@
 """Llama-3.1-8B five-seed (42-46) transfer cells with the eight-seed estimator set, plus cue contrasts."""
 import sys, json
-sys.path.insert(0, "/n/fs/similarity/social_sim/exp3_training_transfer/coin_city_structural")
+sys.path.insert(0, "/n/fs/resemble/social_sim/exp3_training_transfer/coin_city_structural")
 import numpy as np
 import make_qwen3_8b_eight_seed_outputs as e8
 import make_paper_outputs as core
@@ -9,7 +9,7 @@ e8.MODEL = "llama3_1_8b"
 R = e8.REPORTS
 parent = e8.parent_ledger()
 jobs = {(r["arm"], int(r["seed"])): str(r["job_id"]) for r in parent["full_training"] if r.get("model")=="llama3_1_8b" and r.get("kind")=="confirmatory"}
-ext = json.load(open("/n/fs/similarity/social_sim/exp3_training_transfer/five_seed_extension/runs/llama3_1_8b_eight_seed_submission_20260919T215132Z.json"))
+ext = json.load(open("/n/fs/resemble/social_sim/exp3_training_transfer/five_seed_extension/runs/llama3_1_8b_eight_seed_submission_20260919T215132Z.json"))
 for r in ext["training_jobs"]:
     jobs[(r["arm"], int(r["seed"]))] = str(r["job_id"])
 base = [r for r in parent["base_evaluations"] if r["model"]=="llama3_1_8b"][0]["job_id"]

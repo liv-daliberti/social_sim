@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=coin_symbol_l70
-#SBATCH --output=/n/fs/similarity/social_sim/exp2_v2/biased_news/local_results/symbol_context_model_comparison_20260824/logs/llama_3_1_70b_%j.out
-#SBATCH --error=/n/fs/similarity/social_sim/exp2_v2/biased_news/local_results/symbol_context_model_comparison_20260824/logs/llama_3_1_70b_%j.err
+#SBATCH --output=/n/fs/resemble/social_sim/exp2_v2/biased_news/local_results/symbol_context_model_comparison_20260824/logs/llama_3_1_70b_%j.out
+#SBATCH --error=/n/fs/resemble/social_sim/exp2_v2/biased_news/local_results/symbol_context_model_comparison_20260824/logs/llama_3_1_70b_%j.err
 #SBATCH --partition=mltheory
 #SBATCH --account=mltheory
 #SBATCH --gres=gpu:a5000:8
@@ -10,7 +10,7 @@
 #SBATCH --time=03:00:00
 
 set -euo pipefail
-repo=/n/fs/similarity/social_sim
+repo=/n/fs/resemble/social_sim
 . "$repo/.runtime/oat_env.sh"
 export HF_HUB_OFFLINE=1
 export TRANSFORMERS_OFFLINE=1

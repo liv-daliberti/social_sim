@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=coin_q_behavior
-#SBATCH --output=/n/fs/similarity/social_sim/exp2_v2/biased_news/mechanistic_probe/logs/qwen_behavior_%j.out
-#SBATCH --error=/n/fs/similarity/social_sim/exp2_v2/biased_news/mechanistic_probe/logs/qwen_behavior_%j.err
+#SBATCH --output=/n/fs/resemble/social_sim/exp2_v2/biased_news/mechanistic_probe/logs/qwen_behavior_%j.out
+#SBATCH --error=/n/fs/resemble/social_sim/exp2_v2/biased_news/mechanistic_probe/logs/qwen_behavior_%j.err
 #SBATCH --partition=all
 #SBATCH --account=mltheory
 #SBATCH --gres=gpu:a6000:1
@@ -11,7 +11,7 @@
 
 set -euo pipefail
 
-REPO=/n/fs/similarity/social_sim
+REPO=/n/fs/resemble/social_sim
 PY="$REPO/.runtime/oat_conda/bin/python"
 
 : "${MODEL:?MODEL is required}"

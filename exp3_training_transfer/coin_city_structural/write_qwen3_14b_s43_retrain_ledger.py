@@ -1,6 +1,6 @@
 import json, hashlib, shutil
 from pathlib import Path
-R = Path("/n/fs/similarity/social_sim/exp3_training_transfer/coin_city_structural")
+R = Path("/n/fs/resemble/social_sim/exp3_training_transfer/coin_city_structural")
 M = Path("/tmp/claude-363432/-n-fs-similarity-social-sim/54e64e28-f3d1-4f39-8e9a-d9ce92e871cd/scratchpad/mirror/exp3_training_transfer/coin_city_structural")
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 old_path = R/"runs/coin_city_qwen3_14b_scale_full_20260825T134340Z.json"

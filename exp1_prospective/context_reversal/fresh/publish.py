@@ -27,7 +27,7 @@ def configure():
     STATE.mkdir(parents=True,exist_ok=True)
     path=STATE/'config.json'
     if path.exists():raise ValueError('Do not overwrite a configured publication')
-    paper=(REPO/'paper/ICLR').resolve()
+    paper=(REPO/'paper').resolve()
     tools={name:shutil.which(name) for name in ('latexmk','pdftotext')}
     if not all(tools.values()):raise ValueError('Missing LaTeX tools')
     names=['publish.py','finish.py','paper.py','publish.sbatch']
@@ -231,7 +231,7 @@ def execute(config,progress):
     verify_code(config);publication={name:digest(stage/name) for name in TARGETS}
     save(STATE/'validated_files.json',publication)
     publish(config,stage,STATE/'backups',progress,publication)
-    atomic(ROOT/'runs/fresh_evaluation_v1/STATUS.md','# Fresh evaluation complete\n\nLocal and frontier collection, technical audit, isolated ICLR build, and guarded publication are complete.\n\n- Results: `../../results/fresh_evaluation_v1/summary.md` and `technical_audit.json`.\n- Publication evidence: `publication/status.json`, `build_validation.json`, and `backups/transaction.json`.\n- Canonical paper: `paper/ICLR/main.tex` and `paper/ICLR/main.pdf`; the main paper remains nine pages.\n- Materials: 80 finite-rule instances of eight mechanisms; model screening and formal author adjudication, without new human validation.\n')
+    atomic(ROOT/'runs/fresh_evaluation_v1/STATUS.md','# Fresh evaluation complete\n\nLocal and frontier collection, technical audit, isolated ICLR build, and guarded publication are complete.\n\n- Results: `../../results/fresh_evaluation_v1/summary.md` and `technical_audit.json`.\n- Publication evidence: `publication/status.json`, `build_validation.json`, and `backups/transaction.json`.\n- Canonical paper: `paper/main.tex` and `paper/main.pdf`; the main paper remains nine pages.\n- Materials: 80 finite-rule instances of eight mechanisms; model screening and formal author adjudication, without new human validation.\n')
     return True
 
 

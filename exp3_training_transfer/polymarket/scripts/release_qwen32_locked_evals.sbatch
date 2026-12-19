@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=exp4_qwen32_release
-#SBATCH --output=/n/fs/similarity/social_sim/exp3_training_transfer/polymarket/logs/qwen32_release_%j.out
-#SBATCH --error=/n/fs/similarity/social_sim/exp3_training_transfer/polymarket/logs/qwen32_release_%j.err
+#SBATCH --output=/n/fs/resemble/social_sim/exp3_training_transfer/polymarket/logs/qwen32_release_%j.out
+#SBATCH --error=/n/fs/resemble/social_sim/exp3_training_transfer/polymarket/logs/qwen32_release_%j.err
 #SBATCH --time=00:10:00
 #SBATCH --mem=2G
 #SBATCH --cpus-per-task=1

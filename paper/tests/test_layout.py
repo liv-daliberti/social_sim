@@ -22,9 +22,14 @@ def test_figure_five_a_is_modestly_larger_without_stacking() -> None:
 def test_main_result_figures_keep_local_post_caption_clearance() -> None:
     experiment2 = (PAPER_DIR / "experiment2_section.tex").read_text()
     experiment3_figure = (PAPER_DIR / "main.tex").read_text()
-    assert "\\label{fig:coin-city-results}\n\\vspace{10pt}\n\\end{figure}" in experiment2
+    assert (
+        "\\label{fig:coin-city-results}\n\\vspace{10pt}\n\\end{figure}" in experiment2
+    )
     assert "\\begin{wrapfigure}{r}{0.35\\textwidth}\n\\vspace{0pt}" in experiment2
-    assert "\\label{fig:exp3-transfer-results}\n\\vspace{10pt}\n\\end{figure}" in experiment3_figure
+    assert (
+        "\\label{fig:exp3-transfer-results}\n\\vspace{10pt}\n\\end{figure}"
+        in experiment3_figure
+    )
 
 
 def test_coin_city_prompt_figure_follows_methods_experiment_one() -> None:
@@ -43,9 +48,9 @@ def test_canonical_manuscript_is_the_anonymous_iclr_submission() -> None:
     assert r"\usepackage{iclr2027_conference,times}" in source
     assert r"\author{Anonymous authors" in source
     assert r"\input{appendix}" in source
-    assert r"\subsection*{AI use statement}" in (
-        PAPER_DIR / "main.tex"
-    ).read_text(encoding="utf-8")
+    assert r"\subsection*{AI use statement}" in (PAPER_DIR / "main.tex").read_text(
+        encoding="utf-8"
+    )
     assert r"\bibliography{references}" in source
     assert "@princeton.edu" not in source
     assert "ICLR/" not in source
@@ -130,7 +135,11 @@ def test_submission_copy_is_final_form() -> None:
     # sitting in the directory are not part of it and must not be scanned.
     active_source = "\n".join(
         (PAPER_DIR / name).read_text(encoding="utf-8")
-        for name in ("main.tex", "appendix.tex", "experiment1_fresh_context_appendix.tex")
+        for name in (
+            "main.tex",
+            "appendix.tex",
+            "experiment1_fresh_context_appendix.tex",
+        )
     )
     # The guard targets provisional STATUS, not the word "interim": disclosing an
     # "interim look", "interim analysis" or archived "interim records" is
@@ -183,9 +192,7 @@ def test_every_declared_latex_input_exists() -> None:
         seen.add(name)
         source = PAPER_DIR / name
         # Comments mention \input paths without declaring them.
-        body = re.sub(
-            r"(?<!\\\\)%.*", "", source.read_text(encoding="utf-8")
-        )
+        body = re.sub(r"(?<!\\\\)%.*", "", source.read_text(encoding="utf-8"))
         for relative in include.findall(body):
             target = PAPER_DIR / relative
             if not target.suffix:
@@ -218,9 +225,7 @@ def test_main_experiments_link_to_their_appendices() -> None:
         "Exp. 4": ("app:exp4", "app:exp3b-protocol"),
     }
     for experiment, labels in reachable.items():
-        assert any(
-            rf"App.~\ref{{{label}}}" in main for label in labels
-        ), experiment
+        assert any(rf"App.~\ref{{{label}}}" in main for label in labels), experiment
 
 
 def test_complete_coin_city_roster_is_reported() -> None:
@@ -230,7 +235,9 @@ def test_complete_coin_city_roster_is_reported() -> None:
     table = (PAPER_DIR / "tables/exp3_coin_structural_primary.tex").read_text()
 
     assert "for 18 runs" in appendix
-    assert "% ---- begin inlined tables/exp3_coin_structural_primary.tex ----" in appendix
+    assert (
+        "% ---- begin inlined tables/exp3_coin_structural_primary.tex ----" in appendix
+    )
     # The transfer figure states the decoding protocol in main text; the Llama
     # roster and the 70B scale check are reported in the appendix.
     compact_main = " ".join(main.split())
@@ -246,7 +253,9 @@ def test_complete_coin_city_roster_is_reported() -> None:
     # (a separate study) legitimately reports greedy and stochastic cells.
     import re as _re
 
-    anchor = appendix.find("% ---- begin inlined tables/exp3_coin_structural_primary.tex ----")
+    anchor = appendix.find(
+        "% ---- begin inlined tables/exp3_coin_structural_primary.tex ----"
+    )
     assert anchor != -1
     bounds = [m.start() for m in _re.finditer(r"\\subsubsection\{", appendix)]
     roster = appendix[
@@ -298,7 +307,10 @@ def test_polymarket_reporting_hierarchy_uses_main_scale_figure() -> None:
     assert "Llama 3B/8B replication shows the same qualitative" in normalized_main
     assert "on a logarithmic parameter axis" in normalized_main
     assert "categorical" in main
-    assert "% ---- begin inlined tables/exp3b_qwen3_8b_endpoint_results.tex ----" in appendix
+    assert (
+        "% ---- begin inlined tables/exp3b_qwen3_8b_endpoint_results.tex ----"
+        in appendix
+    )
     assert "Untrained Qwen3-8B" in original_table
     assert "% ---- begin inlined tables/exp3b_model_roster_results.tex ----" in appendix
     assert "Qwen3-4B" in architecture_table
@@ -448,9 +460,7 @@ def test_transfer_grid_is_visible_beside_its_methods_subsection(
     iclr_pages: list[str],
 ) -> None:
     # The grid wraps into the opening Experiment 3 methods paragraph.
-    methods_page = _unique_page(
-        iclr_pages, "Why matching matters."
-    )
+    methods_page = _unique_page(iclr_pages, "Why matching matters.")
     caption_page = _unique_page(iclr_pages, "Transfer grid. Training uses")
 
     assert (
@@ -464,12 +474,8 @@ def test_transfer_grid_is_visible_beside_its_methods_subsection(
 
 
 def test_main_paper_fits_the_nine_page_limit(iclr_pages: list[str]) -> None:
-    conclusion_page = _unique_page(
-        iclr_pages, "presuming a general world model"
-    )
-    references_page = _unique_page(
-        iclr_pages, "R EFERENCES"
-    )
+    conclusion_page = _unique_page(iclr_pages, "presuming a general world model")
+    references_page = _unique_page(iclr_pages, "R EFERENCES")
 
     assert conclusion_page <= 8, "the conclusion must end by numbered page 9"
     assert (

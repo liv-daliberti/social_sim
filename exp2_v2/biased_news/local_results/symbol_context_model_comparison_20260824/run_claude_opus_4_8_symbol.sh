@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-project_root="/n/fs/similarity/social_sim"
+project_root="/n/fs/resemble/social_sim"
 result_root="$project_root/exp2_v2/biased_news/local_results/symbol_context_model_comparison_20260824"
 runner="$project_root/exp2_v2/biased_news/eval/run_coin_city_symbol_context.py"
 python_bin="/usr/local/anaconda3/2024.02/bin/python"

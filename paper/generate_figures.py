@@ -139,9 +139,7 @@ def _family(key: str) -> str:
     return (
         "qwen"
         if brand == "qwen.png"
-        else "llama"
-        if brand == "llama.png"
-        else "frontier"
+        else "llama" if brand == "llama.png" else "frontier"
     )
 
 
@@ -249,8 +247,13 @@ def _panel_A(ax: plt.Axes, clustered: dict) -> None:
     ax.set_xlim(-lim, lim)
     ax.set_ylim(y_rows[-1] + 0.6, y_rows[0] - 0.6)  # first model at the top
     ax.axvline(0, color="#4b5563", linewidth=1.2, zorder=2)
-    ax.axhline((y_rows[N_HOSTED - 1] + y_rows[N_HOSTED]) / 2, color="#9ca3af",
-               linewidth=0.8, linestyle=(0, (3, 2)), zorder=1)
+    ax.axhline(
+        (y_rows[N_HOSTED - 1] + y_rows[N_HOSTED]) / 2,
+        color="#9ca3af",
+        linewidth=0.8,
+        linestyle=(0, (3, 2)),
+        zorder=1,
+    )
     ax.set_yticks(y_rows)
     ax.set_yticklabels([label for _, label in ROW_ORDER], fontsize=16)
     for tick, (key, _) in zip(ax.get_yticklabels(), ROW_ORDER):

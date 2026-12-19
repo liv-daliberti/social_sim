@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=sel_base
-#SBATCH --output=/n/fs/similarity/social_sim/exp3_training_transfer/coin_city_structural/logs/selbase_%j.out
-#SBATCH --error=/n/fs/similarity/social_sim/exp3_training_transfer/coin_city_structural/logs/selbase_%j.err
+#SBATCH --output=/n/fs/resemble/social_sim/exp3_training_transfer/coin_city_structural/logs/selbase_%j.out
+#SBATCH --error=/n/fs/resemble/social_sim/exp3_training_transfer/coin_city_structural/logs/selbase_%j.err
 #SBATCH --partition=cs
 #SBATCH --gres=gpu:a6000:1
 #SBATCH --cpus-per-task=8
@@ -21,7 +21,7 @@
 # `base_{model}_j*`, can match it.
 
 set -euo pipefail
-REPO=/n/fs/similarity/social_sim
+REPO=/n/fs/resemble/social_sim
 SELECTION="$REPO/exp3_training_transfer/coin_city_structure_selection"
 PARENT="$REPO/exp3_training_transfer/coin_city_structural"
 MECHANISM="$REPO/exp3_training_transfer/mechanism_family"

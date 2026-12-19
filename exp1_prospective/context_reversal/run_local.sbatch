@@ -11,7 +11,7 @@
 # Required exports: MODEL_PATH (absolute cached snapshot), MODEL_KEY, INPUT, OUTPUT.
 # Optional: TP (default 4), BATCH_SIZE (32), TEMPLATE_MODE (auto), SEED (20260921).
 set -euo pipefail
-repo=/n/fs/similarity/social_sim
+repo=/n/fs/resemble/social_sim
 source "$repo/.runtime/oat_env.sh"
 : "${MODEL_PATH:?Set MODEL_PATH to an existing local model snapshot}"
 : "${MODEL_KEY:?Set MODEL_KEY}"

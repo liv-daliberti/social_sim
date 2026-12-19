@@ -1,11 +1,11 @@
 #!/bin/bash
 #SBATCH --job-name=c3_scale_probe_extract
-#SBATCH --output=/n/fs/similarity/social_sim/exp3_training_transfer/mechanism_family/scale_extension_v2_1/logs/extract_%j.out
-#SBATCH --error=/n/fs/similarity/social_sim/exp3_training_transfer/mechanism_family/scale_extension_v2_1/logs/extract_%j.err
+#SBATCH --output=/n/fs/resemble/social_sim/exp3_training_transfer/mechanism_family/scale_extension_v2_1/logs/extract_%j.out
+#SBATCH --error=/n/fs/resemble/social_sim/exp3_training_transfer/mechanism_family/scale_extension_v2_1/logs/extract_%j.err
 
 set -euo pipefail
 
-REPO=/n/fs/similarity/social_sim
+REPO=/n/fs/resemble/social_sim
 PROBE="$REPO/exp3_training_transfer/mechanism_family/mechanistic_probe"
 PY="$REPO/.runtime/oat_conda/bin/python"
 

@@ -1,0 +1,13 @@
+# Qwen3-32B fresh 50-round restart on A6000s
+
+Owner requested restarting the cancelled 32B campaign on A6000s on November 11, 2026. Previous checkpoint binaries were deleted at the owner's request; preserved results remain separate. This run starts from the pinned Qwen3-32B base, revision 9216db5781bf21249d130ec9da846c4624c16137, for seeds 42, 43, 44.
+
+Keep the previous scientific setup: 50 uninterrupted rounds, 800 prompt presentations, 6,400 sampled responses, exactly 400 optimizer updates; retain checkpoints 25 and 50, with final checkpoint 51 tensor-identical to 50. Preserve the full 4,800-presentation dataset schedule and LR horizon, DrGRPO, LR 1e-6, LoRA rank 32 / alpha 64, batch 16, eight responses, temperature 1.3, original no-thinking template and unchanged reward. Training uses four 48GB RTX A6000 GPUs: two actor GPUs (tensor parallel 2) and two learner GPUs (ZeRO3). The replay capacity is 64 responses per learner rank, matching 128 responses across two learners; completion verifies 8 optimizer updates per round.
+
+A two-round A6000 canary must pass (16 updates, finite learned adapters, equal final checkpoint) before any full run starts. It is a hardware test, excluded from results. Every full run starts fresh; it never resumes the canary or cancelled A100 trajectory. Runtime changes are limited to hardware/scheduler selection, the canary stop branch, and validation. The persistent-Ray-owner fix and failure supervisor remain in place.
+
+Training and inference use the cs/all partitions with account allcs, without a single-node pin. Each full seed requests four A6000s; inference requests two A6000s. Base and trained evaluations use the same new inference topology. Consequently, these are new hardware-specific exploratory runs, not bitwise continuations of prior experiments. No other models, including 72B, are restarted.
+
+Evaluation: the identical frozen 316 questions × five hypothetical evidence branches × five draws, plus 1,024 historical questions (temperature zero) and the 318-market scale cohort (five draws). Evaluate the base and each seed at rounds 25 and 50. Final analysis reports each checkpoint versus base and within-trajectory 50-minus-25 contrasts. No new nine-question factual-news evaluation is included. No historical Brier scoring of hypothetical evidence.
+
+All submitted full training jobs depend on successful preparation and canary validation. Evaluation depends on verified full training completion; final analysis depends on all evaluations. No dependency on the cancelled 72B or old 32B jobs. Save job IDs and provenance before releasing held submissions. These runs may recreate roughly 12GB of adapter/checkpoint files; keep results and logs. Subsequent deletion is not automatic.

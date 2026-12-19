@@ -84,11 +84,11 @@ def validate_summary(summary, model):
 def inputs(submission_path):
     submission = load(submission_path)
     require(set(submission['groups']) == set(MODELS), 'Exactly the three original local checkpoints are required')
-    protocol = Path(submission['protocol_path'])
+    protocol = common.resolve_recorded_path(submission['protocol_path'])
     require(common.file_sha256(protocol) == submission['protocol_sha256'], 'Protocol differs from its submission freeze')
     summaries, audits, sources = {}, {}, {str(submission_path.resolve()): common.file_sha256(submission_path), str(protocol.resolve()): common.file_sha256(protocol)}
     for model, job in submission['groups'].items():
-        path = Path(job['results_dir']) / 'summary.json'
+        path = common.resolve_recorded_path(job['results_dir']) / 'summary.json'
         audit_path = path.with_name('independent_audit.json')
         require(path.is_file() and audit_path.is_file(), f'Completed summary and independent audit required for {model}')
         summary, audit = load(path), load(audit_path)
@@ -99,14 +99,15 @@ def inputs(submission_path):
         require(len(parents) == 20 and audit.get('sampling_families') == parents, 'Audit must cover all 20 parent families')
         require(audit.get('audit_code_sha256') == common.file_sha256(SOURCE / 'audit_robustness_results.py'), 'Independent audit code changed')
         sources[str((SOURCE / 'audit_robustness_results.py').resolve())] = audit['audit_code_sha256']
-        frozen_sources = audit['sources_sha256']
+        frozen_sources = {str(common.resolve_recorded_path(name).resolve()): digest
+                          for name, digest in audit['sources_sha256'].items()}
         require(frozen_sources.get(str(path.resolve())) == common.file_sha256(path), 'Audit does not cover the exact summary')
         for name, digest in frozen_sources.items():
-            source = Path(name)
+            source = common.resolve_recorded_path(name)
             require(source.is_file() and common.file_sha256(source) == digest, f'Audited source changed: {source.name}')
             sources[str(source.resolve())] = digest
         for key, spec in summary['provenance'].items():
-            source = Path(spec['path'])
+            source = common.resolve_recorded_path(spec['path'])
             require(source.is_file() and common.file_sha256(source) == spec['sha256'], f'Summary provenance changed: {key}')
             if key == 'analysis_code':
                 require(spec['sha256'] == submission['code_sha256']['analyze_robustness.py'], 'Analysis code differs from frozen submission')
@@ -114,15 +115,15 @@ def inputs(submission_path):
             else:
                 require(frozen_sources.get(str(source.resolve())) == spec['sha256'], f'Audit omits summary source: {key}')
             if key in ('probability_responses', 'direction_responses'):
-                require(source.resolve() == Path(job[key]).resolve(), 'Submission and summary response paths differ')
+                require(source.resolve() == common.resolve_recorded_path(job[key]).resolve(), 'Submission and summary response paths differ')
         summaries[model], audits[model] = summary, audit
         sources[str(audit_path.resolve())] = common.file_sha256(audit_path)
-    lexical_path = Path(next(iter(submission['groups'].values()))['results_dir']).parent / 'material_audit/lexical_audit.json'
+    lexical_path = common.resolve_recorded_path(next(iter(submission['groups'].values()))['results_dir']).parent / 'material_audit/lexical_audit.json'
     lexical = load(lexical_path)
     require(lexical.get('schema_version') == 'controlled_robustness_lexical_audit_v1' and lexical.get('n_parent_families') == 20
             and lexical.get('n_variants') == 4 and lexical.get('split_unit') == 'parent_family_id_all_variants_together', 'Lexical audit split/coverage differs')
     design = lexical['provenance']['design']
-    require(common.file_sha256(Path(design['path'])) == design['sha256'], 'Lexical audit design changed')
+    require(common.file_sha256(common.resolve_recorded_path(design['path'])) == design['sha256'], 'Lexical audit design changed')
     require(all(s['provenance']['direction_design'] == design for s in summaries.values()), 'Lexical and inference designs differ')
     require(lexical['provenance']['code_sha256'] == submission['code_sha256']['audit_robustness_lexical.py'], 'Lexical audit code differs from frozen submission')
     require(set(lexical['held_out_baselines']) == {'news_unigram', 'full_unigram', 'full_bigram', 'full_character'}, 'Lexical baselines omitted')

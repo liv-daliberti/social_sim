@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=exp3b_exp1
-#SBATCH --output=/n/fs/similarity/social_sim/exp3_training_transfer/polymarket/logs/exp1_reapplication_%A_%a.out
-#SBATCH --error=/n/fs/similarity/social_sim/exp3_training_transfer/polymarket/logs/exp1_reapplication_%A_%a.err
+#SBATCH --output=/n/fs/resemble/social_sim/exp3_training_transfer/polymarket/logs/exp1_reapplication_%A_%a.out
+#SBATCH --error=/n/fs/resemble/social_sim/exp3_training_transfer/polymarket/logs/exp1_reapplication_%A_%a.err
 #SBATCH --array=0-3
 #SBATCH --time=1:00:00
 #SBATCH --gres=gpu:a6000:1
@@ -11,7 +11,7 @@
 
 set -euo pipefail
 
-REPO=/n/fs/similarity/social_sim
+REPO=/n/fs/resemble/social_sim
 POLY="$REPO/exp3_training_transfer/polymarket"
 source "$REPO/.runtime/oat_env.sh"
 PY="$REPO/.runtime/oat_conda/bin/python"

@@ -1,5 +1,11 @@
 # Reproducibility and validity audit
 
+For the supplied final paper, see [release/README.md](release/README.md) and its
+updated paper-to-artifact map. The dated audit below describes an earlier
+revision; it is preserved as historical context and does not validate the final
+PDF. The final updating check uses 316 eligible questions and five training seeds
+per model.
+
 Last audited: **2026-08-24**. This document identifies the numerical authority,
 inference unit, and fail-closed check for each paper experiment. `make review`
 runs maintained lint and unit/invariant tests; heavyweight model training and
@@ -72,7 +78,7 @@ make submission OUTPUT=/tmp/iclr-submission.zip
 ```
 
 The complete Experiment 3/4 workspace includes ignored checkpoints, score files,
-and raw corpora. `hf_release/` is the anonymous distribution boundary; its
-builder records checksums and strips local absolute paths. Git intentionally
+and raw corpora. `release/` prepares the current local distribution candidate; its
+builder records checksums and preserves the original artifact bytes. Git intentionally
 retains source, manifests, compact frozen aggregates, paper tables, and tests
 rather than multi-gigabyte raw/runtime payloads.

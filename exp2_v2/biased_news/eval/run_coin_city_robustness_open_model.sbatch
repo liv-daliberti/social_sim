@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=cc_robust
-#SBATCH --output=/n/fs/similarity/social_sim/exp2_v2/biased_news/data/coin_city_population_075_040_sd010_v1/logs/%x_%j.out
-#SBATCH --error=/n/fs/similarity/social_sim/exp2_v2/biased_news/data/coin_city_population_075_040_sd010_v1/logs/%x_%j.err
+#SBATCH --output=/n/fs/resemble/social_sim/exp2_v2/biased_news/data/coin_city_population_075_040_sd010_v1/logs/%x_%j.out
+#SBATCH --error=/n/fs/resemble/social_sim/exp2_v2/biased_news/data/coin_city_population_075_040_sd010_v1/logs/%x_%j.err
 
 set -euo pipefail
-REPO=/n/fs/similarity/social_sim
+REPO=/n/fs/resemble/social_sim
 : "${MODEL:?MODEL is required}"
 : "${MODEL_LABEL:?MODEL_LABEL is required}"
 : "${OUTDIR:?OUTDIR is required}"

@@ -2,7 +2,7 @@
 # Scientific copy of polymarket_rl_qwen32_extension.sh for seeds 45/46.
 
 set -euo pipefail
-REPO=/n/fs/similarity/social_sim
+REPO=/n/fs/resemble/social_sim
 POLY="$REPO/exp3_training_transfer/polymarket"
 FAMILY="$REPO/exp3_training_transfer/mechanism_family"
 EXT="$REPO/exp3_training_transfer/five_seed_extension"

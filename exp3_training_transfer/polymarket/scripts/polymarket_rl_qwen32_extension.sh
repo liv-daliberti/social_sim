@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=exp4_qwen32_train
-#SBATCH --output=/n/fs/similarity/social_sim/exp3_training_transfer/polymarket/logs/qwen32_train_%j.out
-#SBATCH --error=/n/fs/similarity/social_sim/exp3_training_transfer/polymarket/logs/qwen32_train_%j.err
+#SBATCH --output=/n/fs/resemble/social_sim/exp3_training_transfer/polymarket/logs/qwen32_train_%j.out
+#SBATCH --error=/n/fs/resemble/social_sim/exp3_training_transfer/polymarket/logs/qwen32_train_%j.err
 #SBATCH --time=30:00:00
 #SBATCH --gres=gpu:a6000:4
 #SBATCH --mem=220G
@@ -11,7 +11,7 @@
 
 set -euo pipefail
 
-REPO=/n/fs/similarity/social_sim
+REPO=/n/fs/resemble/social_sim
 POLY="$REPO/exp3_training_transfer/polymarket"
 FAMILY="$REPO/exp3_training_transfer/mechanism_family"
 DATA="$POLY/data/exp3b_registered"

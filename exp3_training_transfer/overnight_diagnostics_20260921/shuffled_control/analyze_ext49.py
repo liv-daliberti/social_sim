@@ -9,7 +9,7 @@ import sys, json
 from datetime import datetime, timezone
 from pathlib import Path
 import numpy as np
-SC = Path('/n/fs/similarity/social_sim/exp3_training_transfer/overnight_diagnostics_20260921/shuffled_control')
+SC = Path('/n/fs/resemble/social_sim/exp3_training_transfer/overnight_diagnostics_20260921/shuffled_control')
 sys.path.insert(0, str(SC))
 import analyze
 import analyze_extension as ext

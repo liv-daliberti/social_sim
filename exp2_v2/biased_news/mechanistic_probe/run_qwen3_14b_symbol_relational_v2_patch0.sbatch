@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=coin_q14_relv2_patch0
-#SBATCH --output=/n/fs/similarity/social_sim/exp2_v2/biased_news/mechanistic_probe/logs/coin_q14_relv2_patch0_%j.out
-#SBATCH --error=/n/fs/similarity/social_sim/exp2_v2/biased_news/mechanistic_probe/logs/coin_q14_relv2_patch0_%j.err
+#SBATCH --output=/n/fs/resemble/social_sim/exp2_v2/biased_news/mechanistic_probe/logs/coin_q14_relv2_patch0_%j.out
+#SBATCH --error=/n/fs/resemble/social_sim/exp2_v2/biased_news/mechanistic_probe/logs/coin_q14_relv2_patch0_%j.err
 #SBATCH --partition=all
 #SBATCH --account=mltheory
 #SBATCH --gres=gpu:a100:1
@@ -10,7 +10,7 @@
 #SBATCH --time=01:00:00
 
 set -euo pipefail
-REPO=/n/fs/similarity/social_sim
+REPO=/n/fs/resemble/social_sim
 PY="$REPO/.runtime/oat_conda/bin/python"
 PROBE="$REPO/exp2_v2/biased_news/mechanistic_probe"
 RUN_DIR="$REPO/exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/mechanistic_probe/qwen3_14b_symbol_relational_v2"

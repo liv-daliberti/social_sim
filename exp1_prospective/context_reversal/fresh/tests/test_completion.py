@@ -39,7 +39,9 @@ def test_independent_audit_rejects_wrong_counts():
 
 def test_paper_rejects_incomplete_and_tampered_results(tmp_path,monkeypatch):
     results=tmp_path/'results';fixture_results(results);monkeypatch.setattr(paper,'RESULTS',results);monkeypatch.setattr(paper,'DRAFT',tmp_path/'draft')
-    manifest=paper.write();assert len(manifest['files'])==7
+    manifest=paper.write()
+    assert {'exp1_fresh_accounting.tex', 'exp1_fresh_triples.tex', 'exp1_fresh_bound.tex'} <= set(manifest['files'])
+    assert all((paper.DRAFT / name).is_file() for name in manifest['files'])
     (results/'status.json').write_text('{"status":"waiting"}')
     with pytest.raises(ValueError,match='complete'):paper.write()
     (results/'status.json').write_text('{"status":"complete"}');(results/'frontier.json').write_text('{}')

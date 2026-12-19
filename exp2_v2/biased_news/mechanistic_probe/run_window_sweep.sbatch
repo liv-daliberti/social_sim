@@ -7,7 +7,7 @@
 #SBATCH --mem=200G
 #SBATCH --time=01:00:00
 set -euo pipefail
-REPO=/n/fs/similarity/social_sim
+REPO=/n/fs/resemble/social_sim
 # oat_env.sh sets HF_HOME and the hub cache paths. Without it the local
 # checkpoint is invisible and the tokenizer load reaches for the network, which
 # the compute nodes cannot do. The registered probe job sources it for the same

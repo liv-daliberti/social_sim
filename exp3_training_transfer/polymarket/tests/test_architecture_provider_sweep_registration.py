@@ -77,7 +77,14 @@ def test_canary_gate_amendment_is_development_only_and_fail_closed() -> None:
     assert amendment["amended_gate"]["holdout_policy"] == (
         registration["locked_evaluation"]["decoding"]["incomplete_draw_policy"]
     )
-    assert amendment["wrapper"]["amended_sha256"] == sha256(WRAPPER)
+    # The registration predates the storage move. Reverse only the repository
+    # prefix when checking its frozen digest; every other byte remains bound.
+    registered_wrapper = WRAPPER.read_bytes().replace(
+        str(POLY.parents[1]).encode(), b"/n/fs/similarity/social_sim"
+    )
+    assert amendment["wrapper"]["amended_sha256"] == hashlib.sha256(
+        registered_wrapper
+    ).hexdigest()
 
     wrapper = WRAPPER.read_text(encoding="utf-8")
     assert "from forecast_scoring import parse_yes_probability" in wrapper

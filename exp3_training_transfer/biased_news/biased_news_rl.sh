@@ -9,7 +9,7 @@
 #   bash exp3_training_transfer/biased_news/biased_news_rl.sh
 set -euo pipefail
 
-REPO=/n/fs/similarity/social_sim
+REPO=/n/fs/resemble/social_sim
 cd "$REPO"
 source "$REPO/.runtime/oat_env.sh"
 PY="$REPO/.runtime/oat_conda/bin/python"

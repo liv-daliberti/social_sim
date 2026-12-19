@@ -1,14 +1,14 @@
 #!/bin/bash
 #SBATCH --job-name=exp4_scale_advance
-#SBATCH --output=/n/fs/similarity/social_sim/exp3_training_transfer/polymarket/logs/scale_advance_%j.out
-#SBATCH --error=/n/fs/similarity/social_sim/exp3_training_transfer/polymarket/logs/scale_advance_%j.err
+#SBATCH --output=/n/fs/resemble/social_sim/exp3_training_transfer/polymarket/logs/scale_advance_%j.out
+#SBATCH --error=/n/fs/resemble/social_sim/exp3_training_transfer/polymarket/logs/scale_advance_%j.err
 #SBATCH --time=00:30:00
 #SBATCH --mem=4G
 #SBATCH --cpus-per-task=1
 #SBATCH --partition=all
 
 set -euo pipefail
-REPO=/n/fs/similarity/social_sim
+REPO=/n/fs/resemble/social_sim
 POLY="$REPO/exp3_training_transfer/polymarket"
 
 : "${CANARY_JOB_ID:?CANARY_JOB_ID is required}"

@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=cc_qwen_rel_patch
-#SBATCH --output=/n/fs/similarity/social_sim/exp2_v2/biased_news/mechanistic_probe/logs/qwen_rel_patch_%j.out
-#SBATCH --error=/n/fs/similarity/social_sim/exp2_v2/biased_news/mechanistic_probe/logs/qwen_rel_patch_%j.err
+#SBATCH --output=/n/fs/resemble/social_sim/exp2_v2/biased_news/mechanistic_probe/logs/qwen_rel_patch_%j.out
+#SBATCH --error=/n/fs/resemble/social_sim/exp2_v2/biased_news/mechanistic_probe/logs/qwen_rel_patch_%j.err
 #SBATCH --partition=all
 #SBATCH --account=allcs
 #SBATCH --gres=gpu:a6000:4
@@ -15,7 +15,7 @@ set -euo pipefail
 : "${DEPTH:?DEPTH must be 0 or 4}"
 case "$DEPTH" in 0|4) ;; *) echo "invalid DEPTH=$DEPTH" >&2; exit 2;; esac
 
-REPO=/n/fs/similarity/social_sim
+REPO=/n/fs/resemble/social_sim
 PY="$REPO/.runtime/oat_conda/bin/python"
 MECH="$REPO/exp2_v2/biased_news/mechanistic_probe"
 DATA="$REPO/exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/mechanistic_probe"

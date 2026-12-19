@@ -9,7 +9,7 @@
 #SBATCH --time=01:00:00
 #SBATCH --exclude=node206
 set -euo pipefail
-REPO=/n/fs/similarity/social_sim
+REPO=/n/fs/resemble/social_sim
 source "$REPO/.runtime/oat_env.sh"
 export USE_TF=0 TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=4
 ROOT="$REPO/exp3_training_transfer/overnight_diagnostics_20260921/structure/arithmetic_followup"

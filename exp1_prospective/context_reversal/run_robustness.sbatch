@@ -2,7 +2,7 @@
 #SBATCH --account=mltheory
 #SBATCH --cpus-per-task=16
 set -euo pipefail
-repo=/n/fs/similarity/social_sim
+repo=/n/fs/resemble/social_sim
 source "$repo/.runtime/oat_env.sh"
 export PYTHONPATH="$repo${PYTHONPATH:+:$PYTHONPATH}"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1

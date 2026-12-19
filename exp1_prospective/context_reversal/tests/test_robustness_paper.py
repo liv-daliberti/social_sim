@@ -85,7 +85,7 @@ class DraftTests(unittest.TestCase):
 
     def test_real_partial_cohort_is_refused_without_publishing_qwen_only(self):
         submission = writer.load(writer.RUN / 'submission.json')
-        if all((Path(g['results_dir']) / 'summary.json').exists() for g in submission['groups'].values()):
+        if all((writer.common.resolve_recorded_path(g['results_dir']) / 'summary.json').exists() for g in submission['groups'].values()):
             self.skipTest('Real cohort is now complete; synthetic missing-model test still covers gate')
         with self.assertRaisesRegex(ValueError, 'Completed summary and independent audit required'):
             writer.inputs(writer.RUN / 'submission.json')
