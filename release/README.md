@@ -13,6 +13,11 @@ does not identify this candidate: the generated manifest identifies every file
 by its actual bytes. Detailed verification results and remaining failures are
 recorded in [AUDIT.md](AUDIT.md).
 
+Public users should start with [`experiments/`](../experiments/README.md), whose
+four entry points match the paper. The Hugging Face dataset now has a default
+`paper_results` viewer, readable `RESULTS.md`, CSV export, supporting-data registry,
+and the correction guide. The main README documents every saved location.
+
 ## Prepare and inspect
 
 Run from the repository root with Python 3.10 or later and the CPU requirements
@@ -20,6 +25,8 @@ installed (`python -m pip install -r release/requirements-analysis.txt`):
 
 ```bash
 python release/prepare_hf.py
+python release/collect_supporting_data.py
+python release/prepare_results.py --out release/derived/results-browser
 python release/manage.py plan --out build/release-plan.json
 python release/manage.py build --plan build/release-plan.json --out build/release-candidate
 python release/manage.py verify build/release-candidate
@@ -109,7 +116,7 @@ on the five saved training seeds; seeds are not resampled.
 | Exp. 2 Coin City, symbols, probes and interventions | `exp2_v2/biased_news/data/` selected design/analysis/production-response files and probe reports; activation tensors excluded |
 | Exp. 3 domain/structure transfer | `coin_city_structural/reports/registered_results.json`, eight-seed Qwen reports, five-seed Llama report, exact named score files, and Arrow training datasets |
 | Exp. 3 structural OOD | `mechanism_family/reports/c3_mechanism_full_aggregate.json`, its exact score/ledger inputs and Arrow datasets |
-| Exp. 3 exploratory diagnostics | Selected `overnight_diagnostics_20260921` summaries and forecast training data; this is not a complete raw diagnostic inference release |
+| Exp. 3 exploratory diagnostics | Completed supervised, native-cell, gain-intervention and shuffled-target authorities and their provenance-linked inputs/outputs; see `SUPPORTING_DATA.json` |
 | Exp. 4 historical markets and scale | `polymarket/data/exp3b_registered/`, `exp4_scale_registered/`, selected final reports and per-task predictions |
 | Tables 1/22 fixed-history updating | `paper/wcug_five_seed_updating_20261112.json` and every file enumerated by its `sources` mapping, plus AI-reviewed evidence materials and exclusions |
 
@@ -119,6 +126,11 @@ original experiment stack, which is separate from the CPU analysis requirement.
 
 ## Publication issues requiring resolution
 
+The exact final-source replacements and generated Tables 1/22 are in
+[paper/final_version_corrections.md](../paper/final_version_corrections.md).
+The manuscript checks now follow active sources and frozen numerical results;
+passing those checks does not mean the older local source reproduces the final PDF.
+
 1. The final PDF says **318** questions for the updating study in Table 1 and
    Appendix E.6. The saved analysis and accepted data contain **316** questions,
    **221** connected families, after two input exclusions. Table 1's numerical
@@ -126,10 +138,14 @@ original experiment stack, which is separate from the CPU analysis requirement.
    318 questions; these are different analysis denominators.
 2. Table 22 prints the Qwen3-14B supporting-evidence lower CI as **−1.96** pp.
    The saved five-seed analysis and independent recomputation give **−1.92** pp.
-3. The local `paper/main.tex` and `appendix.tex` predate the supplied final PDF.
+3. Appendix E.6 needs to state that the updating study uses separate 50-round
+   runs with five seeds, whereas the accuracy study uses 300 rounds and three
+   seeds. It also needs the five-draw averaging, exact-stability tolerance,
+   221-family bootstrap, conditional interval scope and AI-only material review.
+4. The local `paper/main.tex` and `appendix.tex` predate the supplied final PDF.
    Obtain the final LaTeX source before describing this as an exact final-paper
    source archive. Existing `make paper` builds the older local manuscript.
-4. Full training and activation reconstruction are outside the checks performed
+5. Full training and activation reconstruction are outside the checks performed
    here. Historical absolute paths and machine-specific launchers remain in the
    preserved experiment source. The portable release tools and updating check
    work separately from those launchers.
@@ -147,6 +163,15 @@ rerun from this public subset.
 python -m pip install -r release/requirements-checks.txt
 python -m pytest -q release/tests
 ```
+
+In a downloaded code checkout, set `SOCIAL_SIM_DATA_ROOT=/path/to/data` to run
+the six results-data tests against the published dataset. Generic exporter and
+integrity tests run without the scientific data; missing results-data tests are
+explicitly marked skipped. `release/collect_supporting_data.py` validates the
+additional final-paper diagnostic inputs before planning. Regenerate the public
+result index with `release/prepare_results.py --out NEW_DIRECTORY`; its default
+output is `release/derived/results`, and the current publication selection uses
+`release/derived/results-browser`.
 
 These checks exercise export integrity, traversal/symlink rejection, changed
 inputs, interrupted staging, duplicate members, credential detection and the

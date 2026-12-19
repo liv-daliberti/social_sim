@@ -53,6 +53,19 @@ def test_components_verify_when_distributed_separately(candidate, tmp_path):
         m.verify_component(data)
 
 
+def test_huggingface_download_metadata_is_not_research_data(candidate):
+    root, plan, bundle = candidate
+    m.build(root, plan, bundle)
+    data = bundle / "data"
+    metadata = data / ".cache/huggingface/download"
+    metadata.mkdir(parents=True)
+    (metadata / "tasks.jsonl.metadata").write_text("download metadata")
+    assert m.verify_component(data)["component"] == "data"
+    (data / ".cache/other-file").write_text("unexpected research payload")
+    with pytest.raises(ValueError, match="member mismatch"):
+        m.verify_component(data)
+
+
 def test_component_metadata_must_match_bundle_authority(candidate):
     root, plan, bundle = candidate
     m.build(root, plan, bundle)

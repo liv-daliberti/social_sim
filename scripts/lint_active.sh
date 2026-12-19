@@ -45,7 +45,19 @@ formatted_python=(
   release/manage.py
   release/reproduce_updating.py
   release/prepare_hf.py
+  release/prepare_results.py
+  release/collect_supporting_data.py
   release/tests/test_export.py
+  release/tests/test_results.py
+  experiments/common.py
+  experiments/download_data.py
+  experiments/exp1_updating/summarize.py
+  experiments/exp2_context/summarize.py
+  experiments/exp3_transfer/summarize.py
+  experiments/exp4_markets/summarize.py
+  paper/manuscript_checks.py
+  paper/verify_transfer_table.py
+  paper/generate_final_updating_tables.py
   paper/generate_coin_city_appendix_tables.py
   paper/generate_coin_city_split_figures.py
   paper/generate_figures.py

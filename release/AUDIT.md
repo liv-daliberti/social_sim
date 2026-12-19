@@ -2,7 +2,12 @@
 
 The target is the supplied final `forecasting-49.pdf`, identified by SHA-256 in
 `policy.json`. The package is a local candidate for GitHub code and Hugging Face
-data. No remote repository has been changed.
+data. The initial candidate was published to
+https://github.com/liv-daliberti/social_sim and
+https://huggingface.co/datasets/od2961/inductive-forecasting-data.
+This follow-up fixes the manuscript checks, organizes four paper-aligned public
+entry points, expands the supporting diagnostic data and adds a browsable results
+index. Final-paper corrections are prepared for application to the final source.
 
 ## Verified
 
@@ -10,9 +15,28 @@ data. No remote repository has been changed.
   forecasts: 316 eligible questions, 221 connected families, seeds 42–46,
   five forecasts per condition, and 100,000 paired family bootstrap resamples.
   The actual output is saved in `updating_reproduction.json`.
+- All eight cells of the current Qwen3-4B/8B transfer table reproduce from
+  hash-verified endpoint scores, including the original 95% bounds and the
+  90% bounds printed in the current manuscript.
+- Corrected final Tables 1/22 are generated from the frozen five-seed authority;
+  their numerical test independently reruns the 100,000-draw family bootstrap
+  from saved forecasts. Replacement final-source text is in
+  `paper/final_version_corrections.md`.
 - All five Hugging Face configurations load with networking disabled: updating
   preview 5,688 rows; historical train 1,736; development 512; original test
   1,024; separate scale holdout 318. Each configuration uses its own schema.
+- The additional default `paper_results` configuration loads 2,812 source-linked
+  numerical rows across 15 analyses and 38 frozen result authorities. CSV and
+  readable Markdown tables carry the same values; every source pointer and
+  source hash is tested. Confidence levels are explicitly labeled.
+- The supporting-data registry follows and verifies 218 final-paper diagnostic
+  inputs, including earlier context-reversal forecasts, supervised component
+  outputs, gain-intervention predictions, shuffled-target score files and donor
+  maps. This closes the earlier release's gaps in supporting diagnostic outputs.
+- All four `experiments/expN_*/summarize.py` entry points reproduce their selected
+  CSV/JSONL rows from an isolated data directory. Download metadata under
+  `.cache/huggingface` is excluded from research-file membership checks; other
+  unexpected files and modified scientific files remain errors.
 - Registered transfer score/ledger inputs and final updating inputs are selected
   by their frozen checksum mappings. Context-reversal response files are selected
   by the independent audit's exact checksum map, rather than mutable directory
@@ -25,7 +49,8 @@ data. No remote repository has been changed.
 
 ## Full workspace review
 
-`make review` reports **798 passed, 16 failed, 1 skipped** across the maintained
+The initial review reported **798 passed, 16 failed, 1 skipped**. After the
+manuscript and public-entry-point fixes, `make review` reports **822 passed, 2 failed, 1 skipped** across the maintained
 test suites. It exits nonzero. The test runner now includes previously omitted
 suites and collects every suite's outcome instead of stopping at the first
 failure. The one skip recognizes a completed historical cohort; the synthetic
@@ -36,7 +61,6 @@ The unresolved failures are:
 | Suite | Count | Reason |
 | --- | --- | --- |
 | Structural-OOD mechanism tests | 2 | A registered original adapter weight file is absent; a separate Qwen3-14B local model reference does not match the pinned commit. |
-| Manuscript tests | 14 | Local manuscript/table assertions, compiled-input archive checks, page-limit checks and workshop wording do not all agree with the current local sources/build artifacts. Final LaTeX sources are not available in the supplied attachment. |
 
 The two model-dependent tests are
 `test_launcher_resolves_registered_pilot_without_submitting` and
@@ -44,12 +68,25 @@ The two model-dependent tests are
 identity protections were retained. Missing weights were not replaced with
 different checkpoints.
 
-The manuscript failures span `test_layout.py`,
-`test_mechanistic_probe_extension.py`, `test_result_claims.py`, and
-`test_socialagent_workshop.py` under `paper/tests/`. They remain failures;
-assertions were not removed to make the review pass. Five scale-figure tests
-that initially failed because of the October directory relocation pass after
-mapping historical paths to the current root while retaining checksum checks.
+All **57 manuscript tests pass**. The obsolete checks required removed prose,
+inlining comments, unused table files or old three-seed claims. Their replacements
+check the active LaTeX inputs, current tables and eight-seed numerical authority.
+Frozen numerical assertions for the original study are retained as checks on
+that original analysis; they no longer require those results to be the current
+main-text headline. PDF heading matching handles small-cap typography. The page
+limit remains nine pages, and the complete discussion fits on page nine.
+
+The mechanistic-summary check now validates 24 pinned lightweight artifacts
+without requiring excluded activation tensors. The generator's full-audit API
+still requires feature hashes; its summary-rendering CLI has an explicit
+`--verify-hidden-states` option. Negative tests check summary tampering and the
+strict full-audit path. LaTeX builds and archive checks now run in a temporary
+copy, so reviewing the paper does not rewrite tracked PDFs, bibliography files
+or archive manifests. Recorder paths are normalized before archiving.
+
+Five scale-figure tests that initially failed because of the October directory
+relocation also pass after mapping historical paths to the current root while
+retaining checksum checks.
 
 The repository-boundary tests pass after changing the remaining publication
 entry point to the canonical manuscript directory. Synthetic budget tests use
@@ -66,9 +103,15 @@ test checks the generated files rather than an obsolete file count.
    frozen analysis and independent recomputation both give −1.92 pp.
 3. Local manuscript sources predate the final supplied PDF. `make paper` does
    not reproduce that final PDF.
+4. The final PDF's updating section needs to disclose separate 50-round,
+   five-seed runs, rather than implying the same 300-round, three-seed checkpoints
+   as the accuracy experiment. It also needs the five-draw scoring, stability
+   tolerance, 221-family conditional bootstrap and AI-only material review.
 
-These issues are recorded in package metadata. Frozen data and published
-numerical authorities were not rewritten.
+These issues are recorded in package metadata. The exact final-source edits and
+generated table bodies are prepared, but cannot be applied to the final PDF
+without its actual LaTeX source. The older local source does not contain the
+final updating section. Frozen data and numerical authorities were not rewritten.
 
 ## Environment and scope
 

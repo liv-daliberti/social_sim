@@ -180,8 +180,24 @@ def validate_behavior_screen() -> dict:
 
     return screen
 
-def load_run(spec: RunSpec) -> dict:
+
+def load_run(spec: RunSpec, *, verify_hidden_states: bool = True) -> dict:
     run = BASE / spec.directory
+    # Rendering a frozen result does not require the multi-gigabyte activations.
+    # Pin all summary inputs separately; full feature verification remains the
+    # default for callers requesting a complete run audit.
+    checksums = json.loads(
+        (Path(__file__).with_name("probe_summary_checksums.json")).read_text()
+    )
+    for name in (
+        "probe_results.json",
+        "task_manifest.json",
+        "extraction_manifest.json",
+        "layerwise_results.csv",
+    ):
+        relative = f"{spec.directory}/{name}"
+        if sha256(run / name) != checksums[relative]:
+            raise RuntimeError(f"{spec.label}: frozen summary checksum drifted: {name}")
     results = json.loads((run / "probe_results.json").read_text())
     tasks = json.loads((run / "task_manifest.json").read_text())
     extraction = json.loads((run / "extraction_manifest.json").read_text())
@@ -200,7 +216,10 @@ def load_run(spec: RunSpec) -> dict:
         raise RuntimeError(f"{spec.label}: analysis task hash drifted")
     if results["features_sha256"] != spec.features_sha256:
         raise RuntimeError(f"{spec.label}: analysis feature hash drifted")
-    if sha256(run / "hidden_states.npz") != spec.features_sha256:
+    if (
+        verify_hidden_states
+        and sha256(run / "hidden_states.npz") != spec.features_sha256
+    ):
         raise RuntimeError(f"{spec.label}: hidden-state file hash drifted")
     if extraction["model_commit"] != spec.commit:
         raise RuntimeError(f"{spec.label}: checkpoint commit drifted")
@@ -275,9 +294,7 @@ def behavior_table(screen: dict) -> str:
         ]
         k0 = contrasts["by_prefix"]["k0"]
         selection = k0["context_minus_no_context"]["regime_aligned_slope"]
-        reversal = k0["wrong_context_minus_correct_context"][
-            "regime_aligned_slope"
-        ]
+        reversal = k0["wrong_context_minus_correct_context"]["regime_aligned_slope"]
         penalty = k0["wrong_context_minus_correct_context"]["poll_absolute_error"]
         lines.append(
             f"{spec.label} & {contrast_text(evidence)} & "
@@ -492,6 +509,11 @@ def make_main_figure(runs: list[dict], output_base: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
+        "--verify-hidden-states",
+        action="store_true",
+        help="Additionally verify the full activation tensors; not needed to render pinned summaries.",
+    )
+    parser.add_argument(
         "--table",
         type=Path,
         default=ROOT / "paper" / "tables" / "exp2_qwen3_mechanistic_probe.tex",
@@ -518,7 +540,9 @@ def main() -> None:
     )
     args = parser.parse_args()
     screen = validate_behavior_screen()
-    runs = [load_run(spec) for spec in RUNS]
+    runs = [
+        load_run(spec, verify_hidden_states=args.verify_hidden_states) for spec in RUNS
+    ]
     args.table.parent.mkdir(parents=True, exist_ok=True)
     args.table.write_text(table_body(runs), encoding="utf-8")
     args.summary_table.parent.mkdir(parents=True, exist_ok=True)

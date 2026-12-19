@@ -91,7 +91,7 @@ def test_exp3_moves_the_cross_scale_qwen_synthesis_to_the_appendix() -> None:
         "equal-weight synthesis across the Qwen3 family",
         "eight of nine size--seed estimates",
         "11 of 12 size--cell estimates",
-        "not scale invariance",
+        "the eight-seed extension does not sustain that cross-size transfer conclusion",
     ):
         assert required in appendix
     assert "Full cell estimates, intervals" in transfer

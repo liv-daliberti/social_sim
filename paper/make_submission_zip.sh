@@ -33,7 +33,7 @@ echo "==> Resolving file list"
   awk -F': ' '/The style file:|Database file #/{print $2}' main.blg
   # main.bbl ships so the archive compiles without a bibtex pass.
   echo main.bbl
-} | sed 's#^\./##' \
+} | sed -E 's#^\./##; s#/{2,}#/#g' \
   | grep -v '^/' \
   | grep -vE '^_archive/' \
   | grep -vE '^main\.(aux|log|out|fls|fdb_latexmk|blg|pdf)$' \

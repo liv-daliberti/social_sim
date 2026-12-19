@@ -8,7 +8,8 @@
     "Table 22 prints the 14B supporting-evidence lower CI as -1.96 pp; the saved five-seed result is -1.92 pp.",
     "The checked-in manuscript sources predate the supplied final PDF; obtain final LaTeX sources before claiming manuscript reproducibility.",
     "Full training and activation reconstruction have not been run by this release workflow; historical absolute paths and environment requirements remain in experiment code.",
-    "Workspace-wide review still has model-dependent and manuscript assertions that do not pass; see release/AUDIT.md."
+    "Appendix E.6 must disclose the separate 50-round, five-seed updating runs, AI-only material review and conditional family-bootstrap procedure; replacement text is in paper/final_version_corrections.md.",
+    "Two model-dependent integration checks still require unavailable original adapter weights or the exact pinned model reference; manuscript checks pass."
   ],
   "licenses": {
     "authored_code": "MIT",
@@ -30,8 +31,8 @@
       "path": ".gitignore",
       "source": ".gitignore",
       "group": "maintained_source",
-      "bytes": 3993,
-      "sha256": "b621355d3369995952463173e0c62fcc8cc486e8d0ea5e0df8503796a0544ce6",
+      "bytes": 4075,
+      "sha256": "8903f8185bb4fa35b693497ec2e59c961a4501cd4903dd641bd03a314576aa54",
       "executable": false
     },
     {
@@ -57,8 +58,8 @@
       "path": "Makefile",
       "source": "Makefile",
       "group": "maintained_source",
-      "bytes": 1798,
-      "sha256": "7194a14a51ade74fac57a31143d3cdd0df333fada58b16904992a152456889ea",
+      "bytes": 2042,
+      "sha256": "1f834675798c99da268df5eb214d327ac1e677859949262ef6675c1267dcd63f",
       "executable": false
     },
     {
@@ -66,8 +67,8 @@
       "path": "README.md",
       "source": "release/CODE_README.md",
       "group": "distribution_metadata",
-      "bytes": 2317,
-      "sha256": "46fd5cce8af12ce5515ac0a7defc162477299ea0dee681c1649625af29f110da",
+      "bytes": 6019,
+      "sha256": "3a52869eca38d1eebbbfc6807ccd70b8be7dd51dfb3d437db5c4c030ed39fb7f",
       "executable": false
     },
     {
@@ -10125,11 +10126,119 @@
     },
     {
       "component": "code",
+      "path": "experiments/README.md",
+      "source": "experiments/README.md",
+      "group": "maintained_source",
+      "bytes": 3040,
+      "sha256": "5415d137c5084d5d86ac5185475f35837e0a3317f8ae4ad7e9ed1aa59ac308e8",
+      "executable": false
+    },
+    {
+      "component": "code",
+      "path": "experiments/common.py",
+      "source": "experiments/common.py",
+      "group": "maintained_source",
+      "bytes": 1282,
+      "sha256": "0d5595af13e13f57512458caf89e5aedac1660728b60984ce555bc14c7e31ea3",
+      "executable": false
+    },
+    {
+      "component": "code",
+      "path": "experiments/download_data.py",
+      "source": "experiments/download_data.py",
+      "group": "maintained_source",
+      "bytes": 695,
+      "sha256": "b127119512f96336f61e09735ae934e3965d8849f6fc2476bce7d5ee719c3f98",
+      "executable": false
+    },
+    {
+      "component": "code",
+      "path": "experiments/exp1_updating/README.md",
+      "source": "experiments/exp1_updating/README.md",
+      "group": "maintained_source",
+      "bytes": 1392,
+      "sha256": "937596d463d5606edddea6d1f0853cbad578cb5961b9fbe35983ac9a867226da",
+      "executable": false
+    },
+    {
+      "component": "code",
+      "path": "experiments/exp1_updating/summarize.py",
+      "source": "experiments/exp1_updating/summarize.py",
+      "group": "maintained_source",
+      "bytes": 212,
+      "sha256": "f7f30b7d0f000edc4ef443d7134cce76a5c5b56e661dfe9f07af2a8b267e55e7",
+      "executable": false
+    },
+    {
+      "component": "code",
+      "path": "experiments/exp2_context/README.md",
+      "source": "experiments/exp2_context/README.md",
+      "group": "maintained_source",
+      "bytes": 1484,
+      "sha256": "2f096864d7ea63fc5f252a86dd23ca9ea107af74986c92e1ab96393855287b87",
+      "executable": false
+    },
+    {
+      "component": "code",
+      "path": "experiments/exp2_context/summarize.py",
+      "source": "experiments/exp2_context/summarize.py",
+      "group": "maintained_source",
+      "bytes": 212,
+      "sha256": "76a36b404c4d1980c02f3ed40704253d1366d5abe9e803fc4d7bce943477f2a8",
+      "executable": false
+    },
+    {
+      "component": "code",
+      "path": "experiments/exp3_transfer/README.md",
+      "source": "experiments/exp3_transfer/README.md",
+      "group": "maintained_source",
+      "bytes": 1737,
+      "sha256": "4444db8b926275044524c88d1ca0ab249cc2aa55510e1beb37da3bc510eab090",
+      "executable": false
+    },
+    {
+      "component": "code",
+      "path": "experiments/exp3_transfer/summarize.py",
+      "source": "experiments/exp3_transfer/summarize.py",
+      "group": "maintained_source",
+      "bytes": 212,
+      "sha256": "4f1bdcfc1a4dc2dc7f5364c66627bc002d4253d2d2371a97f842cb7bf711df9c",
+      "executable": false
+    },
+    {
+      "component": "code",
+      "path": "experiments/exp4_markets/README.md",
+      "source": "experiments/exp4_markets/README.md",
+      "group": "maintained_source",
+      "bytes": 2010,
+      "sha256": "38baef026a0c38f93ebb352797f994c36b4dee718c72e28f1286d93940cf12c5",
+      "executable": false
+    },
+    {
+      "component": "code",
+      "path": "experiments/exp4_markets/summarize.py",
+      "source": "experiments/exp4_markets/summarize.py",
+      "group": "maintained_source",
+      "bytes": 212,
+      "sha256": "ec16195ce49c84d947d022308ec6ad5927bb6085b49ee6af4e43911c8cfe28b8",
+      "executable": false
+    },
+    {
+      "component": "code",
+      "path": "experiments/requirements.txt",
+      "source": "experiments/requirements.txt",
+      "group": "maintained_source",
+      "bytes": 38,
+      "sha256": "822b1018d9a3b776e7fc9e01d804182cfb86b6af0b2b096ded39536f4b5bf1d7",
+      "executable": false
+    },
+    {
+      "component": "code",
       "path": "paper/README.md",
       "source": "paper/README.md",
       "group": "maintained_source",
-      "bytes": 4089,
-      "sha256": "6342c74ee46a91ab248eac9c562d1f821f7fe00645b41842facc466dbc56a29b",
+      "bytes": 4521,
+      "sha256": "3fdc5dea056a5177c7c7ab93c8d70437218ede73d725b5c97718371abe202c53",
       "executable": false
     },
     {
@@ -10827,6 +10936,15 @@
     },
     {
       "component": "code",
+      "path": "paper/final_version_corrections.md",
+      "source": "paper/final_version_corrections.md",
+      "group": "maintained_source",
+      "bytes": 5781,
+      "sha256": "d432c109e10c39509ad9d3a47c9094c0605ad40b9b00a9f0668816a5bf31d452",
+      "executable": false
+    },
+    {
+      "component": "code",
       "path": "paper/generate_coin_city_appendix_tables.py",
       "source": "paper/generate_coin_city_appendix_tables.py",
       "group": "maintained_source",
@@ -10866,8 +10984,8 @@
       "path": "paper/generate_coin_city_mechanistic_comparison.py",
       "source": "paper/generate_coin_city_mechanistic_comparison.py",
       "group": "maintained_source",
-      "bytes": 20005,
-      "sha256": "658471a4478c1ac21ad01835fd69664967faad3cb061dc6c31c5f73ef58079ce",
+      "bytes": 21006,
+      "sha256": "726aa3f3b5e40902c9b2833dae0b471b8f5679651c05334a4aa278e74afcdc09",
       "executable": false
     },
     {
@@ -10998,6 +11116,15 @@
     },
     {
       "component": "code",
+      "path": "paper/generate_final_updating_tables.py",
+      "source": "paper/generate_final_updating_tables.py",
+      "group": "maintained_source",
+      "bytes": 2852,
+      "sha256": "e875665a8c1265d31c98585ee3f7e1725f170c8a61cd725103e30e1c24ab8b4c",
+      "executable": false
+    },
+    {
+      "component": "code",
       "path": "paper/generate_paper_figures.py",
       "source": "paper/generate_paper_figures.py",
       "group": "maintained_source",
@@ -11109,9 +11236,18 @@
       "path": "paper/make_submission_zip.sh",
       "source": "paper/make_submission_zip.sh",
       "group": "maintained_source",
-      "bytes": 2097,
-      "sha256": "75e7c4aabbeaa4ecd7ad920c337d7d25ec983f40292bd2139d488189bfa1933d",
+      "bytes": 2113,
+      "sha256": "a24df496c8da696ed049add1ea28aae1df89acdd4bf12d6c0c0f2727cc4e8254",
       "executable": true
+    },
+    {
+      "component": "code",
+      "path": "paper/manuscript_checks.py",
+      "source": "paper/manuscript_checks.py",
+      "group": "maintained_source",
+      "bytes": 2237,
+      "sha256": "dbe3cd4e34d5d57bd8632241f0a1def3fe13c1273403aad308aee9a6c2deffc7",
+      "executable": false
     },
     {
       "component": "code",
@@ -11120,6 +11256,15 @@
       "group": "maintained_source",
       "bytes": 10778,
       "sha256": "b0449dd1152154d3c32087fd2c39a7aae0e72d772c1c20bd6a13ba8834cedd29",
+      "executable": false
+    },
+    {
+      "component": "code",
+      "path": "paper/probe_summary_checksums.json",
+      "source": "paper/probe_summary_checksums.json",
+      "group": "maintained_source",
+      "bytes": 2721,
+      "sha256": "8584f73b755f11e9a85a546fff8a1b4cad00d1a8bf1a737a796e962eb86eae1f",
       "executable": false
     },
     {
@@ -12024,6 +12169,24 @@
     },
     {
       "component": "code",
+      "path": "paper/tables/final_updating_intervals.tex",
+      "source": "paper/tables/final_updating_intervals.tex",
+      "group": "maintained_source",
+      "bytes": 571,
+      "sha256": "df886fcade504a6aaa3e59ee6f7a552507119c2eae2aa62ab510222c191f7a27",
+      "executable": false
+    },
+    {
+      "component": "code",
+      "path": "paper/tables/final_updating_main.tex",
+      "source": "paper/tables/final_updating_main.tex",
+      "group": "maintained_source",
+      "bytes": 462,
+      "sha256": "7bcd181d1ad1f16f314237562ba57696115812f79533bbae57826c4821d3f008",
+      "executable": false
+    },
+    {
+      "component": "code",
       "path": "paper/tests/test_exp4_scale_figure.py",
       "source": "paper/tests/test_exp4_scale_figure.py",
       "group": "maintained_source",
@@ -12033,11 +12196,20 @@
     },
     {
       "component": "code",
+      "path": "paper/tests/test_final_updating_tables.py",
+      "source": "paper/tests/test_final_updating_tables.py",
+      "group": "maintained_source",
+      "bytes": 2305,
+      "sha256": "6d5f3569e2d7b061a61ccc9918956166c4889b944cf0a3e248c384c8ccad48ec",
+      "executable": false
+    },
+    {
+      "component": "code",
       "path": "paper/tests/test_layout.py",
       "source": "paper/tests/test_layout.py",
       "group": "maintained_source",
-      "bytes": 19114,
-      "sha256": "540eaa26391cd2f5f714076f7beacff262473d4d04019781b12a7791140382df",
+      "bytes": 14137,
+      "sha256": "80ee8368f20087d95326c7475e62bbf770ccc46210b9ad8c2a75a80b25195caa",
       "executable": false
     },
     {
@@ -12045,8 +12217,8 @@
       "path": "paper/tests/test_mechanistic_probe_extension.py",
       "source": "paper/tests/test_mechanistic_probe_extension.py",
       "group": "maintained_source",
-      "bytes": 4448,
-      "sha256": "b58bf0d423df3bfd0d240e4ac165a5b4431426eeac662e4e1d9d08a11e8b6ef6",
+      "bytes": 5290,
+      "sha256": "36fe3d52b2ec27c4b7c1cc0133cb7c85ad8cd70ee647cd76ad84c48744db838e",
       "executable": false
     },
     {
@@ -12054,8 +12226,8 @@
       "path": "paper/tests/test_result_claims.py",
       "source": "paper/tests/test_result_claims.py",
       "group": "maintained_source",
-      "bytes": 43841,
-      "sha256": "622cd8a9ea75a49800787107b79ed564659b55eca6306899d0b4081ea3ec391d",
+      "bytes": 38442,
+      "sha256": "e04dcdb6e74b73ec588176201df3eaf707ea7c0bed2df6e20ef10941e8f0c15f",
       "executable": false
     },
     {
@@ -12063,8 +12235,17 @@
       "path": "paper/tests/test_socialagent_workshop.py",
       "source": "paper/tests/test_socialagent_workshop.py",
       "group": "maintained_source",
-      "bytes": 24240,
-      "sha256": "f15975d7361d052118702571e3fe36a1cedc7df8beb0156feeb49fa4c4f5deda",
+      "bytes": 24297,
+      "sha256": "e742e8a1bdb5b904babf15437dc4663c3eaf5df4a32ebd81b576849f270af29c",
+      "executable": false
+    },
+    {
+      "component": "code",
+      "path": "paper/verify_transfer_table.py",
+      "source": "paper/verify_transfer_table.py",
+      "group": "maintained_source",
+      "bytes": 4482,
+      "sha256": "2118c0debfb90871718e1374a3cf29444cfa8d5f5f6a0aa39bcc4a37c26cf7c3",
       "executable": false
     },
     {
@@ -12117,8 +12298,8 @@
       "path": "release/AUDIT.md",
       "source": "release/AUDIT.md",
       "group": "maintained_source",
-      "bytes": 5073,
-      "sha256": "f769d1ad23d2a6e7fecb61bd36859aa30c7f9e884252f2e267bbfac08f342800",
+      "bytes": 8019,
+      "sha256": "073432797c158f563218476eaecb5330833e31ca87e0412f8336bf160469c84c",
       "executable": false
     },
     {
@@ -12126,8 +12307,8 @@
       "path": "release/CODE_README.md",
       "source": "release/CODE_README.md",
       "group": "maintained_source",
-      "bytes": 2317,
-      "sha256": "46fd5cce8af12ce5515ac0a7defc162477299ea0dee681c1649625af29f110da",
+      "bytes": 6019,
+      "sha256": "3a52869eca38d1eebbbfc6807ccd70b8be7dd51dfb3d437db5c4c030ed39fb7f",
       "executable": false
     },
     {
@@ -12135,8 +12316,8 @@
       "path": "release/HF_DATASET_CARD.md",
       "source": "release/HF_DATASET_CARD.md",
       "group": "maintained_source",
-      "bytes": 5438,
-      "sha256": "fd8c10d9d61c9d363087f478f4c6a2b265faae42b15abde1c23308f2757cc333",
+      "bytes": 7074,
+      "sha256": "b103d12c5a150e86bcdd7f2ebe68358b4e48bebd06da3e6db80a45d049e9cee3",
       "executable": false
     },
     {
@@ -12162,8 +12343,17 @@
       "path": "release/README.md",
       "source": "release/README.md",
       "group": "maintained_source",
-      "bytes": 9010,
-      "sha256": "65296f5098a7ce008b5a35b1a5db662e5896ea47d20fda3cc9fdd2ec1f58eccf",
+      "bytes": 10677,
+      "sha256": "868d3d52dc610e8a3c30f810f9acfcf55b74a50a18711a95b7800b84bda1c1dc",
+      "executable": false
+    },
+    {
+      "component": "code",
+      "path": "release/collect_supporting_data.py",
+      "source": "release/collect_supporting_data.py",
+      "group": "maintained_source",
+      "bytes": 6425,
+      "sha256": "4459718b730f1f2540ed93d2b9efac13ec525df0553b9c5200a99a7810c919ad",
       "executable": false
     },
     {
@@ -12180,8 +12370,8 @@
       "path": "release/manage.py",
       "source": "release/manage.py",
       "group": "maintained_source",
-      "bytes": 21366,
-      "sha256": "72ba2024983f7265fdc340da8be31c8ac394a068a4e7b1e7c53f0bafe0207634",
+      "bytes": 22740,
+      "sha256": "66a949a02461cda019f64c2711729238bc844fbcc1f186057b3c6541bdb03480",
       "executable": false
     },
     {
@@ -12189,8 +12379,8 @@
       "path": "release/policy.json",
       "source": "release/policy.json",
       "group": "maintained_source",
-      "bytes": 8191,
-      "sha256": "3d29b438b65e3263146a70d538a9ea0aef1215f7fe2402e97fcf03713bcda04d",
+      "bytes": 10906,
+      "sha256": "2567e325d4cb429379fccf1cb51937c80aadd0bfc1ed50cd8fb4604378cad0db",
       "executable": false
     },
     {
@@ -12200,6 +12390,15 @@
       "group": "maintained_source",
       "bytes": 3829,
       "sha256": "e6464c0a16b4b56d9c061aebd564b576185c49b4e6cf828b6fdd16fa740727cf",
+      "executable": false
+    },
+    {
+      "component": "code",
+      "path": "release/prepare_results.py",
+      "source": "release/prepare_results.py",
+      "group": "maintained_source",
+      "bytes": 26153,
+      "sha256": "6f3a05a32a9971ef977b28ae8b811de1d9073391a11f3db20b85375d60d418b7",
       "executable": false
     },
     {
@@ -12231,11 +12430,29 @@
     },
     {
       "component": "code",
+      "path": "release/supporting_data.json",
+      "source": "release/supporting_data.json",
+      "group": "maintained_source",
+      "bytes": 44741,
+      "sha256": "9753bd7d296c3e6e1d7b6317954109480e2a30e57acedbb1d0997cbe37dd0e9c",
+      "executable": false
+    },
+    {
+      "component": "code",
       "path": "release/tests/test_export.py",
       "source": "release/tests/test_export.py",
       "group": "maintained_source",
-      "bytes": 6006,
-      "sha256": "76bd01c2052401e5a6329e704e7bdf595036d143bedc7c5599becded2ab257b6",
+      "bytes": 6559,
+      "sha256": "58302839a14263db69ac47b00d4c7ad3e68689cfe12f65e95571826f953e064a",
+      "executable": false
+    },
+    {
+      "component": "code",
+      "path": "release/tests/test_results.py",
+      "source": "release/tests/test_results.py",
+      "group": "maintained_source",
+      "bytes": 4926,
+      "sha256": "4c7d53271987ff288729927f103ef2bd00d3e4cb976111fe527609bc44dd0c4a",
       "executable": false
     },
     {
@@ -12288,8 +12505,8 @@
       "path": "scripts/lint_active.sh",
       "source": "scripts/lint_active.sh",
       "group": "maintained_source",
-      "bytes": 2017,
-      "sha256": "be1b61850062dddb1efc0f6c74a8da17396f43723a01d9de72a6ac73847e4778",
+      "bytes": 2436,
+      "sha256": "2331bdc5ee8e0c7eef0bc88a629d85cc8222fbbd8ac40340d7f0c2dfe8cbff19",
       "executable": true
     },
     {

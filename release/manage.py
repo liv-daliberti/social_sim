@@ -352,6 +352,29 @@ def selection(root, policy):
             != preview["output_sha256"]
         ):
             raise ValueError("Modified Hugging Face preview")
+    if policy.get("supporting_registry"):
+        registry = read_json(regular_file(root, policy["supporting_registry"]))
+        for relative, expected in registry["files"].items():
+            if not allowed_data(Path(relative)):
+                raise ValueError(f"Disallowed supporting data: {relative}")
+            if digest(regular_file(root, relative)) != expected:
+                raise ValueError(f"Supporting data checksum mismatch: {relative}")
+            selected[("data", relative)] = "final_paper_supporting_data"
+    if policy.get("results_provenance"):
+        provenance = read_json(regular_file(root, policy["results_provenance"]))
+        for relative, expected in provenance["sources"].items():
+            if digest(regular_file(root, relative)) != expected:
+                raise ValueError(f"Stale results-index input: {relative}")
+        if (
+            digest(regular_file(root, policy["results_data"]))
+            != provenance["output_sha256"]
+        ):
+            raise ValueError("Modified results index")
+        if (
+            digest(root / "release/prepare_results.py")
+            != provenance["generator_sha256"]
+        ):
+            raise ValueError("Results index needs regeneration after generator changes")
     # Keep a path in one component only: data overlays the code tree on unpack.
     for component, path in list(selected):
         if component == "data":
@@ -494,6 +517,8 @@ def verify_component(directory):
                 raise ValueError("Unexpected symlink in component")
         if Path(base) == directory:
             dirs[:] = [name for name in dirs if name != ".git"]
+        if Path(base) == directory / ".cache":
+            dirs[:] = [name for name in dirs if name != "huggingface"]
         for name in names:
             path = (Path(base) / name).relative_to(directory).as_posix()
             if path != "release_component.json":

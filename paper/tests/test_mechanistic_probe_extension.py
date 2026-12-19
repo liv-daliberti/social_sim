@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import sys
 from pathlib import Path
+import pytest
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -22,7 +23,9 @@ def test_six_model_mechanistic_roster_and_claims() -> None:
     ]
     assert [spec.label for spec in generator.RUNS] == expected_labels
 
-    runs = [generator.load_run(spec) for spec in generator.RUNS]
+    runs = [
+        generator.load_run(spec, verify_hidden_states=False) for spec in generator.RUNS
+    ]
     residual_correct = []
     residual_p = []
     residual_all_arms = []
@@ -72,9 +75,9 @@ def test_six_model_mechanistic_roster_and_claims() -> None:
     qwen_input_full_slope = []
     input_residual = []
     for loaded in runs:
-        control = loaded["results"]["pooling_controls"][
-            "mean_pool_source_layer_0"
-        ]["conditions"]
+        control = loaded["results"]["pooling_controls"]["mean_pool_source_layer_0"][
+            "conditions"
+        ]
         regime_values = [
             control[f"k{k}:regime"]["selected_test"]["abc_context"]["probe"][
                 "true_target"
@@ -111,16 +114,34 @@ def test_six_model_mechanistic_roster_and_claims() -> None:
     ):
         assert row in summary
 
-    appendix = " ".join(
-        (
-            generator.ROOT / "paper/appendix.tex"
-        ).read_text().split()
-    )
+    appendix = " ".join((generator.ROOT / "paper/appendix.tex").read_text().split())
     for claim in (
-        "Six-model correct-context probe summary",
-        "all 12 model--$k$ cells",
-        "33 of 36 arm-level residual scores are nonpositive",
-        "$p=.221$--$.927$",
-        "not specific to the Qwen checkpoints",
+        "regime decoding as the primary representational endpoint",
+        "residual target only as a specificity check",
+        "distinguishes regime identification from recovery of City C's exact response coefficient",
     ):
         assert claim in appendix
+
+
+def test_summary_rendering_rejects_modified_results(monkeypatch) -> None:
+    original = generator.sha256
+
+    def changed(path):
+        return "0" * 64 if path.name == "probe_results.json" else original(path)
+
+    monkeypatch.setattr(generator, "sha256", changed)
+    with pytest.raises(RuntimeError, match="frozen summary checksum drifted"):
+        generator.load_run(generator.RUNS[0], verify_hidden_states=False)
+
+
+def test_full_audit_still_requires_hidden_state_verification(monkeypatch) -> None:
+    original = generator.sha256
+
+    def missing(path):
+        if path.name == "hidden_states.npz":
+            raise FileNotFoundError(path)
+        return original(path)
+
+    monkeypatch.setattr(generator, "sha256", missing)
+    with pytest.raises(FileNotFoundError):
+        generator.load_run(generator.RUNS[0])

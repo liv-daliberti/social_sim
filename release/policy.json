@@ -14,7 +14,8 @@
     "viewer",
     "scripts",
     "tests",
-    "release"
+    "release",
+    "experiments"
   ],
   "root_files": [
     "README.md",
@@ -129,6 +130,17 @@
         "exp3_training_transfer/polymarket/runs/exp4_qwen32_registration_20260827T015925Z.json",
         "exp3_training_transfer/polymarket/runs/exp4_architecture_provider_sweep_registration_20260825T203304Z.json"
       ]
+    },
+    {
+      "id": "pinned_probe_curves",
+      "patterns": [
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/mechanistic_probe/qwen3_4b_probe_v1/layerwise_results.csv",
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/mechanistic_probe/qwen3_8b_toy_v1/layerwise_results.csv",
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/mechanistic_probe/llama3_1_8b_probe_v1/layerwise_results.csv",
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/mechanistic_probe/qwen3_14b_probe_v1/layerwise_results.csv",
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/mechanistic_probe/qwen3_32b_probe_v1/layerwise_results.csv",
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/mechanistic_probe/qwen2_5_72b_probe_v1/layerwise_results.csv"
+      ]
     }
   ],
   "score_authorities": [
@@ -144,14 +156,15 @@
     "Table 22 prints the 14B supporting-evidence lower CI as -1.96 pp; the saved five-seed result is -1.92 pp.",
     "The checked-in manuscript sources predate the supplied final PDF; obtain final LaTeX sources before claiming manuscript reproducibility.",
     "Full training and activation reconstruction have not been run by this release workflow; historical absolute paths and environment requirements remain in experiment code.",
-    "Workspace-wide review still has model-dependent and manuscript assertions that do not pass; see release/AUDIT.md."
+    "Appendix E.6 must disclose the separate 50-round, five-seed updating runs, AI-only material review and conditional family-bootstrap procedure; replacement text is in paper/final_version_corrections.md.",
+    "Two model-dependent integration checks still require unavailable original adapter weights or the exact pinned model reference; manuscript checks pass."
   ],
   "excluded": [
     "Upstream raw market scrapes and mutable collection snapshots",
     "Credentials, local environments, scheduler logs and caches",
     "Model/optimizer weights and hidden-state arrays",
     "Individual human-review ratings, reviewer IDs, timestamps and databases",
-    "Failed runs, corrupt backups, development pilots and historical archives"
+    "Failed runs, corrupt backups, unreported pilots and historical archives"
   ],
   "code_json_patterns": [
     "release/*.json",
@@ -160,7 +173,8 @@
     "**/protocol/*.json",
     "**/config*.json",
     "exp3_training_transfer/overnight_diagnostics_20260921/learnability/forecast_*.json",
-    "exp3_training_transfer/overnight_diagnostics_20260921/native_cells/native_*.json"
+    "exp3_training_transfer/overnight_diagnostics_20260921/native_cells/native_*.json",
+    "paper/probe_summary_checksums.json"
   ],
   "publish_files": [
     {
@@ -187,6 +201,51 @@
       "component": "data",
       "path": "THIRD_PARTY.md",
       "source": "THIRD_PARTY.md"
+    },
+    {
+      "component": "data",
+      "path": "RESULTS.md",
+      "source": "release/derived/results-browser/RESULTS.md"
+    },
+    {
+      "component": "data",
+      "path": "results/paper_results.jsonl",
+      "source": "release/derived/results-browser/paper_results.jsonl"
+    },
+    {
+      "component": "data",
+      "path": "results/paper_results.csv",
+      "source": "release/derived/results-browser/paper_results.csv"
+    },
+    {
+      "component": "data",
+      "path": "results/provenance.json",
+      "source": "release/derived/results-browser/provenance.json"
+    },
+    {
+      "component": "data",
+      "path": "SUPPORTING_DATA.json",
+      "source": "release/supporting_data.json"
+    },
+    {
+      "component": "data",
+      "path": "PAPER_CORRECTIONS.md",
+      "source": "paper/final_version_corrections.md"
+    },
+    {
+      "component": "data",
+      "path": "human_review_aggregate.json",
+      "source": "release/human_review_aggregate.json"
+    },
+    {
+      "component": "data",
+      "path": "results/tables/final_updating_main.tex",
+      "source": "paper/tables/final_updating_main.tex"
+    },
+    {
+      "component": "data",
+      "path": "results/tables/final_updating_intervals.tex",
+      "source": "paper/tables/final_updating_intervals.tex"
     }
   ],
   "response_authorities": [
@@ -203,5 +262,8 @@
     "authored_code": "MIT",
     "authored_data": "CC-BY-4.0",
     "third_party": "Original terms retained; see THIRD_PARTY.md"
-  }
+  },
+  "supporting_registry": "release/supporting_data.json",
+  "results_provenance": "release/derived/results-browser/provenance.json",
+  "results_data": "release/derived/results-browser/paper_results.jsonl"
 }

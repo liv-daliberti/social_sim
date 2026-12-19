@@ -4,7 +4,7 @@ OUTPUT ?=
 RELEASE_PLAN ?= build/release-plan.json
 RELEASE_DIR ?= build/release-candidate
 
-.PHONY: help lint test review paper workshop submission release-preview release-plan release-build release-verify release-check
+.PHONY: help lint test review paper workshop submission release-preview release-results release-plan release-build release-verify release-check
 
 help:
 	@printf '%s\n' \
@@ -16,6 +16,7 @@ help:
 	  '  make submission  Build the ICLR source archive (OUTPUT=path.zip optional)' \
 	  '  make release-plan    Audit and pin the local release selection' \
 	  '  make release-preview Prepare the Hugging Face updating preview (once)' \
+	  '  make release-results Collect supporting inputs and generate the public results index' \
 	  '  make release-build   Export the pinned code/data candidate' \
 	  '  make release-verify  Verify exported membership and checksums' \
 	  '  make release-check   Run release-tool regression tests'
@@ -43,6 +44,10 @@ release-plan:
 
 release-preview:
 	python release/prepare_hf.py
+
+release-results:
+	python release/collect_supporting_data.py
+	python release/prepare_results.py --out release/derived/results-browser
 
 release-build:
 	python release/manage.py build --plan $(RELEASE_PLAN) --out $(RELEASE_DIR)
