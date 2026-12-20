@@ -4,12 +4,14 @@ OUTPUT ?=
 RELEASE_PLAN ?= build/release-plan.json
 RELEASE_DIR ?= build/release-candidate
 
-.PHONY: help lint test review paper workshop submission release-preview release-results release-plan release-build release-verify release-check
+.PHONY: help lint test review review-release test-model-free model-check paper workshop submission release-preview release-results release-plan release-build release-verify release-check
 
 help:
 	@printf '%s\n' \
 	  'Repository review commands:' \
-	  '  make review      Run lint checks and every maintained test' \
+	  '  make review      Run lint checks and every maintained test (includes local model artifacts)' \
+	  '  make review-release  Run lint and maintained tests without excluded model artifacts' \
+	  '  make model-check     Check the original local model artifacts explicitly' \
 	  '  make lint        Run static checks over maintained source' \
 	  '  make test        Run every maintained test suite' \
 	  '  make paper       Build the canonical anonymous ICLR PDF\n  make workshop    Build the anonymous NeurIPS SocialAgent workshop PDF' \
@@ -28,6 +30,14 @@ test:
 	./scripts/test_active.sh
 
 review: lint test
+
+review-release: lint test-model-free
+
+test-model-free:
+	SOCIAL_SIM_MODEL_FREE=1 ./scripts/test_active.sh
+
+model-check:
+	python -m pytest -q -m model_artifacts exp3_training_transfer/mechanism_family/tests
 
 paper:
 	cd paper && latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex

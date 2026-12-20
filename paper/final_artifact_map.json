@@ -1,0 +1,481 @@
+{
+  "schema_version": 1,
+  "reference_pdf_sha256": "cd2e66a15c5b27044cea6d50bf3563f4b97cc0449d1735aebc378fb4705963ef",
+  "objects": [
+    {
+      "id": "Table 1",
+      "kind": "Table",
+      "number": 1,
+      "title": "Separate fixed-history updating diagnostic",
+      "role": "result",
+      "inputs": [
+        "paper/wcug_five_seed_updating_20261112.json"
+      ],
+      "command": "python release/reproduce_updating.py --data-root DATA --intervals",
+      "local_table_label": null,
+      "local_asset": "paper/tables/final_updating_main.tex",
+      "notes": "Correct denominator to 316; disclose separate 50-round/five-seed runs. All nine effects independently reproduced."
+    },
+    {
+      "id": "Table 2",
+      "kind": "Table",
+      "number": 2,
+      "title": "Descriptive coin-flip forecasts",
+      "role": "result",
+      "inputs": [
+        "exp2_simulated_worlds/biased_news/data/coin_probe/coin_probe_2026-06-30.jsonl"
+      ],
+      "command": "python -m pytest -q paper/tests/test_result_claims.py -k figure1",
+      "local_table_label": "carnival-coin-probe",
+      "local_asset": null,
+      "notes": ""
+    },
+    {
+      "id": "Table 3",
+      "kind": "Table",
+      "number": 3,
+      "title": "Experiment 1 deployment roster",
+      "role": "configuration",
+      "inputs": [
+        "exp1_prospective/agent/run_forecast.py"
+      ],
+      "command": "Inspect Table 3 against the provider-specific agent configurations",
+      "local_table_label": "agent-roster",
+      "local_asset": null,
+      "notes": "Requested repetitions are protocol quantities, not observed counts."
+    },
+    {
+      "id": "Table 4",
+      "kind": "Table",
+      "number": 4,
+      "title": "Evidence-packet taxonomy",
+      "role": "design",
+      "inputs": [
+        "exp1_prospective/data/counterfactuals/counterfactuals_2026-06-10.jsonl"
+      ],
+      "command": "Inspect the nine packet slots and construction protocol",
+      "local_table_label": "slot-taxonomy",
+      "local_asset": null,
+      "notes": ""
+    },
+    {
+      "id": "Table 5",
+      "kind": "Table",
+      "number": 5,
+      "title": "Revision frequency and conditional magnitude",
+      "role": "result",
+      "inputs": [
+        "exp1_prospective/data/results/orthogonal_abstention.json"
+      ],
+      "command": "python exp1_prospective/agent/audit_orthogonal_abstention.py",
+      "local_table_label": "exp1-abstention",
+      "local_asset": null,
+      "notes": "Final printed bounds are 90%; original generator and saved authority carry 95%. Final 90% generation provenance is not established by matching local LaTeX."
+    },
+    {
+      "id": "Table 6",
+      "kind": "Table",
+      "number": 6,
+      "title": "Finite-rule reversal with thinking on/off",
+      "role": "result",
+      "inputs": [
+        "exp1_prospective/context_reversal/results/fresh_evaluation_v1/disabled.json",
+        "exp1_prospective/context_reversal/results/fresh_evaluation_v1/enabled.json"
+      ],
+      "command": "python exp1_prospective/context_reversal/fresh/analyze.py --help",
+      "local_table_label": "exp1-fresh-performance",
+      "local_asset": null,
+      "notes": "Saved summaries contain both ci90 and ci95. 80 scenarios; eight recurring mechanisms; unavailable answers remain failures."
+    },
+    {
+      "id": "Table 7",
+      "kind": "Table",
+      "number": 7,
+      "title": "Relational-depth diagnostic",
+      "role": "result",
+      "inputs": [
+        "exp1_prospective/context_reversal/results/ladder_dev_v1/ladder_calibration.json"
+      ],
+      "command": "python exp1_prospective/context_reversal/ladder/make_table.py",
+      "local_table_label": "exp1-ladder",
+      "local_asset": null,
+      "notes": "Development-only diagnostic; 16 triples per rung."
+    },
+    {
+      "id": "Table 8",
+      "kind": "Table",
+      "number": 8,
+      "title": "Coin City design",
+      "role": "design",
+      "inputs": [
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/design/validation.json"
+      ],
+      "command": "Inspect the frozen design and simulator parameters",
+      "local_table_label": "coin-city-design",
+      "local_asset": null,
+      "notes": ""
+    },
+    {
+      "id": "Table 9",
+      "kind": "Table",
+      "number": 9,
+      "title": "Primary deployment settings and usable responses",
+      "role": "configuration",
+      "inputs": [
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/analysis/multimodel_results.json"
+      ],
+      "command": "python paper/generate_coin_city_split_figures.py --output-dir OUTPUT",
+      "local_table_label": "coin-city-execution",
+      "local_asset": null,
+      "notes": "Numerical row comparison includes token limits and parse counts; provider settings differ across models."
+    },
+    {
+      "id": "Table 10",
+      "kind": "Table",
+      "number": 10,
+      "title": "Zero-shot semantic-context forecasts",
+      "role": "result",
+      "inputs": [
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/analysis/multimodel_results.json"
+      ],
+      "command": "python paper/generate_coin_city_split_figures.py --output-dir OUTPUT",
+      "local_table_label": "coin-city-zero-shot",
+      "local_asset": null,
+      "notes": ""
+    },
+    {
+      "id": "Table 11",
+      "kind": "Table",
+      "number": 11,
+      "title": "Arbitrary-label contrasts across 15 models",
+      "role": "result",
+      "inputs": [
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/analysis/symbol_context_model_comparison_20260824.json"
+      ],
+      "command": "python paper/generate_coin_city_symbol_context_tables.py",
+      "local_table_label": "coin-city-symbol-context",
+      "local_asset": null,
+      "notes": "Final 90% printed bounds differ from the original generator's ci_95 inputs; point estimates can be checked directly."
+    },
+    {
+      "id": "Table 12",
+      "kind": "Table",
+      "number": 12,
+      "title": "Arbitrary-label regime probes",
+      "role": "result",
+      "inputs": [
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/mechanistic_probe/qwen3_4b_symbol_probe_v2/probe_results.json",
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/mechanistic_probe/qwen3_8b_symbol_probe_v2/probe_results.json",
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/mechanistic_probe/qwen3_14b_symbol_probe_v2/probe_results.json",
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/mechanistic_probe/qwen2_5_32b_symbol_probe_v2/probe_results.json",
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/mechanistic_probe/qwen2_5_72b_symbol_probe_v2/probe_results.json",
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/mechanistic_probe/llama3_1_8b_symbol_probe_v2/probe_results.json",
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/mechanistic_probe/llama3_1_70b_symbol_probe_v2/probe_results.json"
+      ],
+      "command": "python paper/generate_coin_city_probe_power_table.py",
+      "local_table_label": "coin-city-probe-power",
+      "local_asset": null,
+      "notes": "Full activation reconstruction requires excluded tensors and model files; saved probe results are distributed."
+    },
+    {
+      "id": "Table 13",
+      "kind": "Table",
+      "number": 13,
+      "title": "Fixed-window label-position intervention",
+      "role": "result",
+      "inputs": [
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/mechanistic_probe/fixed_window_confirmation_v1/results.json"
+      ],
+      "command": "Inspect the preregistered fixed-window results and Holm-adjusted tests",
+      "local_table_label": "coin-city-fixed-window",
+      "local_asset": null,
+      "notes": "88 fresh episodes; four primary tests; one-sided p-value bounds are printed in scientific notation."
+    },
+    {
+      "id": "Table 14",
+      "kind": "Table",
+      "number": 14,
+      "title": "Generator-population robustness",
+      "role": "result",
+      "inputs": [
+        "exp2_v2/biased_news/data/coin_city_population_075_040_sd010_v1/analysis/population_robustness_results_v1.json"
+      ],
+      "command": "python paper/generate_coin_city_robustness_tables.py",
+      "local_table_label": "coin-city-generator-robustness",
+      "local_asset": null,
+      "notes": "Final 90% printed bounds differ from the legacy generator's 95% source intervals."
+    },
+    {
+      "id": "Table 15",
+      "kind": "Table",
+      "number": 15,
+      "title": "Training and transfer conditions",
+      "role": "design",
+      "inputs": [
+        "exp3_training_transfer/coin_city_structural/protocol/coin_city_structural_manifest.json"
+      ],
+      "command": "Inspect the training/evaluation domain-by-structure grid",
+      "local_table_label": "exp3-domain-contrast",
+      "local_asset": null,
+      "notes": ""
+    },
+    {
+      "id": "Table 16",
+      "kind": "Table",
+      "number": 16,
+      "title": "Eight-seed transfer contrasts",
+      "role": "result",
+      "inputs": [
+        "exp3_training_transfer/coin_city_structural/reports/qwen3_8b_step300_stochastic_eight_seed.json",
+        "exp3_training_transfer/coin_city_structural/reports/qwen3_4b_step300_stochastic_eight_seed.json"
+      ],
+      "command": "python experiments/exp3_transfer/summarize.py --data-root DATA --out OUTPUT",
+      "local_table_label": "exp3-transfer-summary",
+      "local_asset": null,
+      "notes": "Both original 95% intervals and final 90% intervals independently reproduced from exact registered endpoint scores."
+    },
+    {
+      "id": "Table 17",
+      "kind": "Table",
+      "number": 17,
+      "title": "Gain-change tracking",
+      "role": "result",
+      "inputs": [
+        "exp3_training_transfer/overnight_diagnostics_20260921/evidence_use/analysis_ext/summary.json"
+      ],
+      "command": "python paper/generate_exp3_diagnostic_tables.py",
+      "local_table_label": "exp3-gain-evidence",
+      "local_asset": null,
+      "notes": "Five seeds per arm; final table has 90% intervals and omits the base column, while the legacy generator emits 95% intervals and a base column."
+    },
+    {
+      "id": "Table 18",
+      "kind": "Table",
+      "number": 18,
+      "title": "Historical-market training configuration",
+      "role": "configuration",
+      "inputs": [
+        "exp3_training_transfer/polymarket/data/exp3b_registered/manifest.json"
+      ],
+      "command": "Inspect frozen split counts and training/evaluation settings",
+      "local_table_label": "exp3b-hparams",
+      "local_asset": null,
+      "notes": ""
+    },
+    {
+      "id": "Table 19",
+      "kind": "Table",
+      "number": 19,
+      "title": "Original 1,024-market test",
+      "role": "result",
+      "inputs": [
+        "exp3_training_transfer/polymarket/reports/exp3b_locked_test_j30505540.summary.json",
+        "exp3_training_transfer/polymarket/reports/exp3b_qwen3_8b_locked_test_j30856250.summary.json",
+        "exp3_training_transfer/polymarket/reports/exp3b_llama3_1_8b_locked_test_j30856254.summary.json"
+      ],
+      "command": "python experiments/exp4_markets/summarize.py --data-root DATA --out OUTPUT",
+      "local_table_label": "exp4-endpoint-results",
+      "local_asset": null,
+      "notes": "Three fitted seeds; final printed intervals are 90%, while original frozen comparisons also retain 95% bounds."
+    },
+    {
+      "id": "Table 20",
+      "kind": "Table",
+      "number": 20,
+      "title": "318-market Qwen3 scale comparison",
+      "role": "result",
+      "inputs": [
+        "exp3_training_transfer/polymarket/reports/exp4_scale_latest.summary.json",
+        "exp3_training_transfer/polymarket/reports/exp4_scale_qwen3_32b_stochastic_j30913533.summary.json"
+      ],
+      "command": "python paper/generate_exp4_scale_figure.py",
+      "local_table_label": "exp4-qwen-scale-results",
+      "local_asset": null,
+      "notes": "Distinct 318-market accuracy holdout; seeds 42\u201344; five forecasts averaged per question."
+    },
+    {
+      "id": "Table 21",
+      "kind": "Table",
+      "number": 21,
+      "title": "Price-history ablation",
+      "role": "result",
+      "inputs": [
+        "exp3_training_transfer/polymarket/reports/exp4_price_ablation_qwen3_1_7b_test1024_greedy_no_price_j31509808.summary.json",
+        "exp3_training_transfer/polymarket/reports/exp4_price_ablation_qwen3_1_7b_test1024_greedy_with_price_j31509808.summary.json",
+        "exp3_training_transfer/polymarket/reports/exp4_price_ablation_qwen3_14b_test1024_greedy_no_price_j31509810.summary.json",
+        "exp3_training_transfer/polymarket/reports/exp4_price_ablation_qwen3_14b_test1024_greedy_with_price_j31509810.summary.json",
+        "exp3_training_transfer/polymarket/reports/exp4_price_ablation_qwen3_32b_test1024_greedy_no_price_j31509811.summary.json",
+        "exp3_training_transfer/polymarket/reports/exp4_price_ablation_qwen3_32b_test1024_greedy_with_price_j31509811.summary.json",
+        "exp3_training_transfer/polymarket/reports/exp4_price_ablation_qwen3_1_7b_test1024_greedy_no_price_j31509808.jsonl",
+        "exp3_training_transfer/polymarket/reports/exp4_price_ablation_qwen3_1_7b_test1024_greedy_with_price_j31509808.jsonl",
+        "exp3_training_transfer/polymarket/reports/exp4_price_ablation_qwen3_14b_test1024_greedy_no_price_j31509810.jsonl",
+        "exp3_training_transfer/polymarket/reports/exp4_price_ablation_qwen3_14b_test1024_greedy_with_price_j31509810.jsonl",
+        "exp3_training_transfer/polymarket/reports/exp4_price_ablation_qwen3_32b_test1024_greedy_no_price_j31509811.jsonl",
+        "exp3_training_transfer/polymarket/reports/exp4_price_ablation_qwen3_32b_test1024_greedy_with_price_j31509811.jsonl"
+      ],
+      "command": "python experiments/exp4_markets/summarize.py --data-root DATA --out OUTPUT",
+      "local_table_label": "exp4-price-ablation",
+      "local_asset": null,
+      "notes": "1,024 markets, temperature-zero decoding; averaged per-seed Brier scores; no retraining for ablation. Correct Qwen3-32B with-price Brier from .1151 to .1150, independently reproduced from all 1,024 saved forecasts for each seed."
+    },
+    {
+      "id": "Table 22",
+      "kind": "Table",
+      "number": 22,
+      "title": "Updating changes with confidence intervals",
+      "role": "result",
+      "inputs": [
+        "paper/wcug_five_seed_updating_20261112.json"
+      ],
+      "command": "python release/reproduce_updating.py --data-root DATA --intervals",
+      "local_table_label": null,
+      "local_asset": "paper/tables/final_updating_intervals.tex",
+      "notes": "Qwen3-14B supporting lower bound must be \u22121.92, not \u22121.96; all nine 95% intervals independently reproduced."
+    },
+    {
+      "id": "Table 23",
+      "kind": "Table",
+      "number": 23,
+      "title": "Shared optimization configuration",
+      "role": "configuration",
+      "inputs": [
+        "exp3_training_transfer/polymarket/scripts/polymarket_rl.sh"
+      ],
+      "command": "Inspect trainer arguments and updating completion receipts",
+      "local_table_label": "exp3-oat-common",
+      "local_asset": null,
+      "notes": "Add an explicit exception for 50 rounds / 400 optimizer steps / seeds 42\u201346 in the updating diagnostic."
+    },
+    {
+      "id": "Figure 1",
+      "kind": "Figure",
+      "number": 1,
+      "title": "Descriptive coin-flip illustration",
+      "role": "illustration",
+      "inputs": [
+        "exp2_simulated_worlds/biased_news/data/coin_probe/coin_probe_2026-06-30.jsonl"
+      ],
+      "command": "python -m pytest -q paper/tests/test_result_claims.py -k figure1",
+      "local_table_label": null,
+      "local_asset": "paper/figures/teaser_motivated.pdf",
+      "notes": "Illustrative graphic; empirical pooled mean is checked against 24 saved calls."
+    },
+    {
+      "id": "Figure 2",
+      "kind": "Figure",
+      "number": 2,
+      "title": "Prospective-updating procedure",
+      "role": "schematic",
+      "inputs": [
+        "exp1_prospective/data/counterfactuals/counterfactuals_2026-06-10.jsonl"
+      ],
+      "command": "Inspect the three evidence branches and fixed-history protocol",
+      "local_table_label": null,
+      "local_asset": "paper/figures/exp1_protocol_four_panels.pdf",
+      "notes": ""
+    },
+    {
+      "id": "Figure 3",
+      "kind": "Figure",
+      "number": 3,
+      "title": "Evidence-selective forecast revisions",
+      "role": "result",
+      "inputs": [
+        "exp1_prospective/data/results/clustered_movement_uncertainty.json",
+        "exp1_prospective/data/results/orthogonal_abstention.json",
+        "exp1_prospective/data/results/threshold_robustness.json"
+      ],
+      "command": "python paper/generate_figures.py",
+      "local_table_label": null,
+      "local_asset": "paper/figures/exp1_direction_selective_updating.pdf",
+      "notes": "Final embedded drawing differs from the released asset; exact final figure source is still needed."
+    },
+    {
+      "id": "Figure 4",
+      "kind": "Figure",
+      "number": 4,
+      "title": "Coin City prompt illustration",
+      "role": "schematic",
+      "inputs": [
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/design/episodes.jsonl",
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/design/scoring_key.jsonl"
+      ],
+      "command": "python paper/generate_coin_city_prompt_stack_figure.py",
+      "local_table_label": null,
+      "local_asset": "paper/figures/exp2_coin_city_prompt_stack.pdf",
+      "notes": "Final embedded drawing stream exactly matches the local asset."
+    },
+    {
+      "id": "Figure 5",
+      "kind": "Figure",
+      "number": 5,
+      "title": "Context effects across evidence depths",
+      "role": "result",
+      "inputs": [
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/analysis/multimodel_results.json",
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/analysis/symbol_context_model_comparison_20260824.json"
+      ],
+      "command": "python paper/generate_coin_city_split_figures.py --output-dir OUTPUT",
+      "local_table_label": null,
+      "local_asset": "paper/figures/exp2_coin_city_results.pdf",
+      "notes": "Final embedded drawing differs from the local asset; data/curve authority is released."
+    },
+    {
+      "id": "Figure 6",
+      "kind": "Figure",
+      "number": 6,
+      "title": "Representation patching",
+      "role": "result",
+      "inputs": [
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/mechanistic_probe/qwen3_14b_symbol_relational_v2/relational_probe_results.json"
+      ],
+      "command": "python paper/generate_coin_city_patch_swap_figure.py --output-dir OUTPUT --model qwen3_14b",
+      "local_table_label": null,
+      "local_asset": "paper/figures/exp2_causal_patch_swap.pdf",
+      "notes": "Development illustration uses the selected-window study; confirmatory inference is separately reported in Table 13. Final embedded drawing differs from the local asset."
+    },
+    {
+      "id": "Figure 7",
+      "kind": "Figure",
+      "number": 7,
+      "title": "Domain-by-structure transfer",
+      "role": "result",
+      "inputs": [
+        "exp3_training_transfer/coin_city_structural/reports/qwen3_8b_step300_stochastic_eight_seed.json"
+      ],
+      "command": "python experiments/exp3_transfer/summarize.py --data-root DATA --out OUTPUT",
+      "local_table_label": null,
+      "local_asset": "paper/tables/exp3_coin_qwen3_8b_stochastic_data.tex",
+      "notes": "Inline TikZ graphic; eight-seed numerical macros and Table 16 share registered endpoint scores."
+    },
+    {
+      "id": "Figure 8",
+      "kind": "Figure",
+      "number": 8,
+      "title": "Historical forecasting across scale",
+      "role": "result",
+      "inputs": [
+        "exp3_training_transfer/polymarket/reports/exp4_scale_latest.summary.json",
+        "exp3_training_transfer/polymarket/reports/exp4_scale_qwen3_32b_stochastic_j30913533.summary.json"
+      ],
+      "command": "python paper/generate_exp4_scale_figure.py",
+      "local_table_label": null,
+      "local_asset": "paper/figures/exp4_qwen_scale_results.pdf",
+      "notes": "Final embedded drawing differs from the local asset; current generator and numerical authorities have dedicated tests."
+    },
+    {
+      "id": "Figure 9",
+      "kind": "Figure",
+      "number": 9,
+      "title": "Reference selection conditional on regime",
+      "role": "result",
+      "inputs": [
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/analysis/reference_selection_results.json"
+      ],
+      "command": "python paper/generate_coin_city_reference_selection_figure.py",
+      "local_table_label": null,
+      "local_asset": "paper/figures/exp2_reference_selection.pdf",
+      "notes": "Final caption specifies 90%; local generator reads ci_95 and its drawing differs. Recreating final 90% whiskers needs the final figure source or a new explicit 90% computation."
+    }
+  ]
+}

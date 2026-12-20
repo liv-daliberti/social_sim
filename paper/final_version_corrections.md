@@ -4,13 +4,17 @@ Reference: `/n/fs/resemble/forecasting-49.pdf` (SHA-256
 `cd2e66a15c5b27044cea6d50bf3563f4b97cc0449d1735aebc378fb4705963ef`).
 The local `main.tex` and `appendix.tex` predate this PDF and do not contain its
 updating section. Apply the replacements below to the final LaTeX/Overleaf
-source. They do not change the frozen forecasts or the point estimates.
+source. The updating corrections do not change frozen forecasts or updating point estimates.
+The complete page-by-page handoff, including the additional Table 21 rounding
+correction, is in [OVERLEAF_CHECKLIST.md](OVERLEAF_CHECKLIST.md).
 
 ## 1. Correct the updating denominator
 
 In Table 1's caption (PDF p. 8), replace **“318 held-out questions”** with
 **“316 eligible held-out questions”**. The 318-market scale-accuracy holdout in
-Experiment 4 and Appendix E.4 remains correct.
+Experiment 4 and Appendix E.4 remains correct. Also change the page 9 updating
+paragraph from “Across 318 held-out questions” to “Across 316 eligible held-out
+questions in these separate 50-round runs”.
 
 Replace the opening paragraph of Appendix E.6 (PDF p. 44) with:
 
@@ -112,3 +116,20 @@ The final LaTeX source is still needed to apply these changes to the final PDF
 and check the complete revised manuscript. The old local manuscript's tests
 provide checks for that local source; they do not certify identity with the
 supplied final PDF.
+
+## 5. Correct Table 21 rounding and finish the final-source handoff
+
+On PDF page 44, change Qwen3-32B's with-price Brier from `.1151` to `.1150`,
+both in Table 21 and the adjacent prose. The matched with-price summary gives
+0.11504794376627724, which independent recomputation from all 1,024 saved
+forecasts per seed reproduces under the registered scoring rule (including its
+10⁻⁶ probability clamp). The older local appendix has been corrected.
+
+Page 45's shared training configuration should explicitly except the separate
+50-round, 400-optimizer-step, seeds-42–46 updating diagnostic.
+
+The user will apply final-paper changes in Overleaf. The complete
+[artifact audit](https://github.com/liv-daliberti/social_sim/blob/main/paper/FINAL_ARTIFACT_AUDIT.md) maps all 23 tables and nine figures,
+checks 98 numeric rows, and distinguishes exact printed-cell agreement from
+unresolved final-figure and 90%-interval provenance. Export final source/assets
+so those remaining reproduction items can be closed before versioning.

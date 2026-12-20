@@ -1,0 +1,3050 @@
+{
+  "schema_version": 1,
+  "reference_pdf_sha256": "cd2e66a15c5b27044cea6d50bf3563f4b97cc0449d1735aebc378fb4705963ef",
+  "status": "audit_completed_with_open_reproduction_items",
+  "final_paper_ready": false,
+  "objects": [
+    {
+      "id": "Table 1",
+      "kind": "Table",
+      "number": 1,
+      "title": "Separate fixed-history updating diagnostic",
+      "role": "result",
+      "inputs": [
+        "paper/wcug_five_seed_updating_20261112.json"
+      ],
+      "command": "python release/reproduce_updating.py --data-root DATA --intervals",
+      "local_table_label": null,
+      "local_asset": "paper/tables/final_updating_main.tex",
+      "notes": "Correct denominator to 316; disclose separate 50-round/five-seed runs. All nine effects independently reproduced.",
+      "pdf_page": 8,
+      "inputs_sha256": {
+        "paper/wcug_five_seed_updating_20261112.json": "7ae7a5ec05956519f6063bc5906fddc1398f122fa9cc4e1139c14e0ec2b9dfdb"
+      },
+      "row_checks": [
+        {
+          "row": "Qwen3-4B",
+          "expected": [
+            -2.72,
+            3.61,
+            7.97
+          ],
+          "observed": [
+            -2.72,
+            3.61,
+            7.97
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Qwen3-8B",
+          "expected": [
+            -0.95,
+            0.82,
+            6.14
+          ],
+          "observed": [
+            -0.95,
+            0.82,
+            6.14
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Qwen3-14B",
+          "expected": [
+            -0.63,
+            0.25,
+            2.22
+          ],
+          "observed": [
+            -0.63,
+            0.25,
+            2.22
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        }
+      ],
+      "denominator_correction": {
+        "printed": 318,
+        "verified_eligible": 316
+      },
+      "local_asset_sha256": "7bcd181d1ad1f16f314237562ba57696115812f79533bbae57826c4821d3f008"
+    },
+    {
+      "id": "Table 2",
+      "kind": "Table",
+      "number": 2,
+      "title": "Descriptive coin-flip forecasts",
+      "role": "result",
+      "inputs": [
+        "exp2_simulated_worlds/biased_news/data/coin_probe/coin_probe_2026-06-30.jsonl"
+      ],
+      "command": "python -m pytest -q paper/tests/test_result_claims.py -k figure1",
+      "local_table_label": "carnival-coin-probe",
+      "local_asset": null,
+      "notes": "",
+      "pdf_page": 16,
+      "inputs_sha256": {
+        "exp2_simulated_worlds/biased_news/data/coin_probe/coin_probe_2026-06-30.jsonl": "3ea2ccdbe6d09521956a64b440a3f6b39d70e9668a7e952d57e238f83ca6c5d3"
+      },
+      "row_checks": [
+        {
+          "row": "GPT-5.4",
+          "expected": [
+            0.644,
+            0.67,
+            0.6,
+            0.67
+          ],
+          "observed": [
+            0.644,
+            0.67,
+            0.6,
+            0.67
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Claude Opus 4.8",
+          "expected": [
+            0.681,
+            0.675,
+            0.65,
+            0.75
+          ],
+          "observed": [
+            0.681,
+            0.675,
+            0.65,
+            0.75
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "DeepSeek V4-Pro",
+          "expected": [
+            0.712,
+            0.75,
+            0.6,
+            0.75
+          ],
+          "observed": [
+            0.712,
+            0.75,
+            0.6,
+            0.75
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Pooled (n=24)",
+          "expected": [
+            0.679,
+            0.67,
+            0.6,
+            0.75
+          ],
+          "observed": [
+            0.679,
+            0.67,
+            0.6,
+            0.75
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        }
+      ]
+    },
+    {
+      "id": "Table 3",
+      "kind": "Table",
+      "number": 3,
+      "title": "Experiment 1 deployment roster",
+      "role": "configuration",
+      "inputs": [
+        "exp1_prospective/agent/run_forecast.py"
+      ],
+      "command": "Inspect Table 3 against the provider-specific agent configurations",
+      "local_table_label": "agent-roster",
+      "local_asset": null,
+      "notes": "Requested repetitions are protocol quantities, not observed counts.",
+      "pdf_page": 18,
+      "inputs_sha256": {
+        "exp1_prospective/agent/run_forecast.py": "4ab9282fdbc831e89301e29cedef18faafd680998373d47f04cff35fd5370b3d"
+      },
+      "check_scope": "Mapped design/configuration or figure inputs; not a claim of full model rerunning."
+    },
+    {
+      "id": "Table 4",
+      "kind": "Table",
+      "number": 4,
+      "title": "Evidence-packet taxonomy",
+      "role": "design",
+      "inputs": [
+        "exp1_prospective/data/counterfactuals/counterfactuals_2026-06-10.jsonl"
+      ],
+      "command": "Inspect the nine packet slots and construction protocol",
+      "local_table_label": "slot-taxonomy",
+      "local_asset": null,
+      "notes": "",
+      "pdf_page": 19,
+      "inputs_sha256": {
+        "exp1_prospective/data/counterfactuals/counterfactuals_2026-06-10.jsonl": "6741be0afd69cb7a3e7e42b2ddf55719c6f93c495a77facea6b40eb1b8796d36"
+      },
+      "check_scope": "Mapped design/configuration or figure inputs; not a claim of full model rerunning."
+    },
+    {
+      "id": "Table 5",
+      "kind": "Table",
+      "number": 5,
+      "title": "Revision frequency and conditional magnitude",
+      "role": "result",
+      "inputs": [
+        "exp1_prospective/data/results/orthogonal_abstention.json"
+      ],
+      "command": "python exp1_prospective/agent/audit_orthogonal_abstention.py",
+      "local_table_label": "exp1-abstention",
+      "local_asset": null,
+      "notes": "Final printed bounds are 90%; original generator and saved authority carry 95%. Final 90% generation provenance is not established by matching local LaTeX.",
+      "pdf_page": 22,
+      "inputs_sha256": {
+        "exp1_prospective/data/results/orthogonal_abstention.json": "13633db8e7cc65970f29c1fb600f02b4cf2e2f442853da0c3730cc544ec325cc"
+      },
+      "row_checks": [
+        {
+          "row": "Claude Opus 4.8",
+          "expected": [
+            71.4,
+            65.0,
+            77.4,
+            1.6,
+            11.2,
+            7.0,
+            5.7,
+            8.7,
+            24.2,
+            18.2,
+            34.3
+          ],
+          "observed": [
+            71.4,
+            65.0,
+            77.4,
+            1.6,
+            11.2,
+            7.0,
+            5.7,
+            8.7,
+            24.2,
+            18.2,
+            34.3
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "GPT-5.4",
+          "expected": [
+            8.4,
+            5.6,
+            11.3,
+            1.3,
+            9.6,
+            7.5,
+            6.8,
+            8.4,
+            8.2,
+            7.4,
+            9.1
+          ],
+          "observed": [
+            8.4,
+            5.6,
+            11.3,
+            1.3,
+            9.6,
+            7.5,
+            6.8,
+            8.4,
+            8.2,
+            7.4,
+            9.1
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "DeepSeek V4-Pro",
+          "expected": [
+            44.4,
+            39.8,
+            49.0,
+            2.6,
+            12.7,
+            4.9,
+            4.5,
+            5.4,
+            8.9,
+            8.1,
+            9.7
+          ],
+          "observed": [
+            44.4,
+            39.8,
+            49.0,
+            2.6,
+            12.7,
+            4.9,
+            4.5,
+            5.4,
+            8.9,
+            8.1,
+            9.7
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Qwen2.5-72B",
+          "expected": [
+            24.2,
+            20.3,
+            28.1,
+            3.9,
+            12.6,
+            3.2,
+            3.0,
+            3.4,
+            4.2,
+            4.0,
+            4.5
+          ],
+          "observed": [
+            24.2,
+            20.3,
+            28.1,
+            3.9,
+            12.6,
+            3.2,
+            3.0,
+            3.4,
+            4.2,
+            4.0,
+            4.5
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Llama-3.3-70B",
+          "expected": [
+            10.7,
+            7.6,
+            14.1,
+            2.6,
+            14.6,
+            5.7,
+            5.3,
+            6.1,
+            6.4,
+            5.9,
+            6.9
+          ],
+          "observed": [
+            10.7,
+            7.6,
+            14.1,
+            2.6,
+            14.6,
+            5.7,
+            5.3,
+            6.1,
+            6.4,
+            5.9,
+            6.9
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Llama-3.1-70B",
+          "expected": [
+            2.5,
+            1.0,
+            4.6,
+            3.4,
+            15.2,
+            4.5,
+            4.2,
+            4.7,
+            4.6,
+            4.3,
+            4.9
+          ],
+          "observed": [
+            2.5,
+            1.0,
+            4.6,
+            3.4,
+            15.2,
+            4.5,
+            4.2,
+            4.7,
+            4.6,
+            4.3,
+            4.9
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Qwen2.5-32B",
+          "expected": [
+            11.1,
+            8.4,
+            14.0,
+            4.5,
+            12.6,
+            2.8,
+            2.7,
+            3.0,
+            3.2,
+            3.0,
+            3.4
+          ],
+          "observed": [
+            11.1,
+            8.4,
+            14.0,
+            4.5,
+            12.6,
+            2.8,
+            2.7,
+            3.0,
+            3.2,
+            3.0,
+            3.4
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Qwen2.5-14B",
+          "expected": [
+            26.1,
+            21.4,
+            31.0,
+            5.5,
+            11.9,
+            2.2,
+            2.0,
+            2.3,
+            2.9,
+            2.6,
+            3.2
+          ],
+          "observed": [
+            26.1,
+            21.4,
+            31.0,
+            5.5,
+            11.9,
+            2.2,
+            2.0,
+            2.3,
+            2.9,
+            2.6,
+            3.2
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Llama-3.1-8B",
+          "expected": [
+            1.1,
+            0.6,
+            1.7,
+            6.0,
+            11.6,
+            1.9,
+            1.8,
+            2.0,
+            1.9,
+            1.9,
+            2.0
+          ],
+          "observed": [
+            1.1,
+            0.6,
+            1.7,
+            6.0,
+            11.6,
+            1.9,
+            1.8,
+            2.0,
+            1.9,
+            1.9,
+            2.0
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        }
+      ]
+    },
+    {
+      "id": "Table 6",
+      "kind": "Table",
+      "number": 6,
+      "title": "Finite-rule reversal with thinking on/off",
+      "role": "result",
+      "inputs": [
+        "exp1_prospective/context_reversal/results/fresh_evaluation_v1/disabled.json",
+        "exp1_prospective/context_reversal/results/fresh_evaluation_v1/enabled.json"
+      ],
+      "command": "python exp1_prospective/context_reversal/fresh/analyze.py --help",
+      "local_table_label": "exp1-fresh-performance",
+      "local_asset": null,
+      "notes": "Saved summaries contain both ci90 and ci95. 80 scenarios; eight recurring mechanisms; unavailable answers remain failures.",
+      "pdf_page": 25,
+      "inputs_sha256": {
+        "exp1_prospective/context_reversal/results/fresh_evaluation_v1/disabled.json": "7eb222532068cba972d8d434119aa10c01334a1552629b6e90b4a1b159859f6d",
+        "exp1_prospective/context_reversal/results/fresh_evaluation_v1/enabled.json": "7480291cceff0ab5550b47a7e927922e41f693087f5bb2e52b8334714dad4b5d"
+      },
+      "row_checks": [
+        {
+          "row": "Off Base",
+          "expected": [
+            84.0,
+            160.0,
+            14.0,
+            80.0,
+            10.0,
+            25.0,
+            4.2,
+            3.1,
+            5.4,
+            80.0,
+            80.0
+          ],
+          "observed": [
+            84.0,
+            160.0,
+            14.0,
+            80.0,
+            10.0,
+            25.0,
+            4.2,
+            3.1,
+            5.4,
+            80.0,
+            80.0
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Off Renamed",
+          "expected": [
+            86.0,
+            160.0,
+            14.0,
+            80.0,
+            11.2,
+            25.0,
+            2.7,
+            1.9,
+            3.5,
+            80.0,
+            80.0
+          ],
+          "observed": [
+            86.0,
+            160.0,
+            14.0,
+            80.0,
+            11.2,
+            25.0,
+            2.7,
+            1.9,
+            3.5,
+            80.0,
+            80.0
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Off Paraphrased",
+          "expected": [
+            81.0,
+            160.0,
+            12.0,
+            80.0,
+            8.8,
+            21.2,
+            2.1,
+            1.5,
+            2.9,
+            80.0,
+            80.0
+          ],
+          "observed": [
+            81.0,
+            160.0,
+            12.0,
+            80.0,
+            8.8,
+            21.2,
+            2.1,
+            1.5,
+            2.9,
+            80.0,
+            80.0
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Off Same-text resample",
+          "expected": [
+            83.0,
+            160.0,
+            11.0,
+            80.0,
+            7.5,
+            20.0,
+            3.3,
+            2.5,
+            4.2,
+            80.0,
+            80.0
+          ],
+          "observed": [
+            83.0,
+            160.0,
+            11.0,
+            80.0,
+            7.5,
+            20.0,
+            3.3,
+            2.5,
+            4.2,
+            80.0,
+            80.0
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "On Base",
+          "expected": [
+            157.0,
+            160.0,
+            77.0,
+            80.0,
+            92.5,
+            98.8,
+            0.2,
+            0.0,
+            0.5,
+            80.0,
+            80.0
+          ],
+          "observed": [
+            157.0,
+            160.0,
+            77.0,
+            80.0,
+            92.5,
+            98.8,
+            0.2,
+            0.0,
+            0.5,
+            80.0,
+            80.0
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "On Renamed",
+          "expected": [
+            159.0,
+            160.0,
+            79.0,
+            80.0,
+            96.2,
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            79.0,
+            80.0
+          ],
+          "observed": [
+            159.0,
+            160.0,
+            79.0,
+            80.0,
+            96.2,
+            100.0,
+            0.0,
+            0.0,
+            0.0,
+            79.0,
+            80.0
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "On Paraphrased",
+          "expected": [
+            154.0,
+            160.0,
+            74.0,
+            80.0,
+            87.5,
+            97.5,
+            0.0,
+            0.0,
+            0.0,
+            79.0,
+            80.0
+          ],
+          "observed": [
+            154.0,
+            160.0,
+            74.0,
+            80.0,
+            87.5,
+            97.5,
+            0.0,
+            0.0,
+            0.0,
+            79.0,
+            80.0
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "On Same-text resample",
+          "expected": [
+            155.0,
+            160.0,
+            75.0,
+            80.0,
+            88.8,
+            97.5,
+            0.1,
+            0.0,
+            0.2,
+            78.0,
+            80.0
+          ],
+          "observed": [
+            155.0,
+            160.0,
+            75.0,
+            80.0,
+            88.8,
+            97.5,
+            0.1,
+            0.0,
+            0.2,
+            78.0,
+            80.0
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        }
+      ]
+    },
+    {
+      "id": "Table 7",
+      "kind": "Table",
+      "number": 7,
+      "title": "Relational-depth diagnostic",
+      "role": "result",
+      "inputs": [
+        "exp1_prospective/context_reversal/results/ladder_dev_v1/ladder_calibration.json"
+      ],
+      "command": "python exp1_prospective/context_reversal/ladder/make_table.py",
+      "local_table_label": "exp1-ladder",
+      "local_asset": null,
+      "notes": "Development-only diagnostic; 16 triples per rung.",
+      "pdf_page": 26,
+      "inputs_sha256": {
+        "exp1_prospective/context_reversal/results/ladder_dev_v1/ladder_calibration.json": "743de2a3a1cfed9751918dd03054fd05c7af1a71c731ef769055ca96cc94b0d0"
+      },
+      "row_checks": [
+        {
+          "row": "Direct statement",
+          "expected": [
+            16.0,
+            16.0,
+            48.0,
+            48.0,
+            44.0,
+            48.0,
+            0.011
+          ],
+          "observed": [
+            16.0,
+            16.0,
+            48.0,
+            48.0,
+            44.0,
+            48.0,
+            0.011
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "One step, via permits",
+          "expected": [
+            15.0,
+            16.0,
+            46.0,
+            48.0,
+            44.0,
+            48.0,
+            0.007
+          ],
+          "observed": [
+            15.0,
+            16.0,
+            46.0,
+            48.0,
+            44.0,
+            48.0,
+            0.007
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Two steps, via permits and offices",
+          "expected": [
+            16.0,
+            16.0,
+            48.0,
+            48.0,
+            45.0,
+            48.0,
+            0.05
+          ],
+          "observed": [
+            16.0,
+            16.0,
+            48.0,
+            48.0,
+            45.0,
+            48.0,
+            0.05
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Two steps, plus inert relations",
+          "expected": [
+            14.0,
+            16.0,
+            46.0,
+            48.0,
+            41.0,
+            48.0,
+            0.32
+          ],
+          "observed": [
+            14.0,
+            16.0,
+            46.0,
+            48.0,
+            41.0,
+            48.0,
+            0.32
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        }
+      ]
+    },
+    {
+      "id": "Table 8",
+      "kind": "Table",
+      "number": 8,
+      "title": "Coin City design",
+      "role": "design",
+      "inputs": [
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/design/validation.json"
+      ],
+      "command": "Inspect the frozen design and simulator parameters",
+      "local_table_label": "coin-city-design",
+      "local_asset": null,
+      "notes": "",
+      "pdf_page": 27,
+      "inputs_sha256": {
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/design/validation.json": "a3bd35914ff108e21b283ed0eeef7446ff95e95b4e56975810e70f55b72bc2e5"
+      },
+      "check_scope": "Mapped design/configuration or figure inputs; not a claim of full model rerunning."
+    },
+    {
+      "id": "Table 9",
+      "kind": "Table",
+      "number": 9,
+      "title": "Primary deployment settings and usable responses",
+      "role": "configuration",
+      "inputs": [
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/analysis/multimodel_results.json"
+      ],
+      "command": "python paper/generate_coin_city_split_figures.py --output-dir OUTPUT",
+      "local_table_label": "coin-city-execution",
+      "local_asset": null,
+      "notes": "Numerical row comparison includes token limits and parse counts; provider settings differ across models.",
+      "pdf_page": 28,
+      "inputs_sha256": {
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/analysis/multimodel_results.json": "bddba9bdf11ccd2a25845a008e84c8a42fedb16f250c9460231b6ccc2997029d"
+      },
+      "row_checks": [
+        {
+          "row": "Claude Opus 4.8",
+          "expected": [
+            0.0,
+            512.0,
+            3750.0
+          ],
+          "observed": [
+            0.0,
+            512.0,
+            3750.0
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "GPT-5.6",
+          "expected": [
+            4096.0,
+            3749.0
+          ],
+          "observed": [
+            4096.0,
+            3749.0
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "DeepSeek V4-Pro",
+          "expected": [
+            0.0,
+            4096.0,
+            3750.0
+          ],
+          "observed": [
+            0.0,
+            4096.0,
+            3750.0
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Kimi K3",
+          "expected": [
+            0.0,
+            16384.0,
+            3750.0
+          ],
+          "observed": [
+            0.0,
+            16384.0,
+            3750.0
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Gemini 3.6 Flash",
+          "expected": [
+            0.0,
+            16384.0,
+            3750.0
+          ],
+          "observed": [
+            0.0,
+            16384.0,
+            3750.0
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Claude Opus 5",
+          "expected": [
+            4096.0,
+            3748.0
+          ],
+          "observed": [
+            4096.0,
+            3748.0
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        }
+      ]
+    },
+    {
+      "id": "Table 10",
+      "kind": "Table",
+      "number": 10,
+      "title": "Zero-shot semantic-context forecasts",
+      "role": "result",
+      "inputs": [
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/analysis/multimodel_results.json"
+      ],
+      "command": "python paper/generate_coin_city_split_figures.py --output-dir OUTPUT",
+      "local_table_label": "coin-city-zero-shot",
+      "local_asset": null,
+      "notes": "",
+      "pdf_page": 30,
+      "inputs_sha256": {
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/analysis/multimodel_results.json": "bddba9bdf11ccd2a25845a008e84c8a42fedb16f250c9460231b6ccc2997029d"
+      },
+      "row_checks": [
+        {
+          "row": "Claude Opus 4.8",
+          "expected": [
+            2.651,
+            -0.063,
+            1.817,
+            0.7,
+            4.2,
+            -0.66
+          ],
+          "observed": [
+            2.651,
+            -0.063,
+            1.817,
+            0.7,
+            4.2,
+            -0.66
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "GPT-5.6",
+          "expected": [
+            2.518,
+            -0.041,
+            1.596,
+            0.678,
+            4.23,
+            -0.68
+          ],
+          "observed": [
+            2.518,
+            -0.041,
+            1.596,
+            0.678,
+            4.23,
+            -0.68
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "DeepSeek V4-Pro",
+          "expected": [
+            2.841,
+            -0.027,
+            2.474,
+            0.523,
+            4.36,
+            -0.62
+          ],
+          "observed": [
+            2.841,
+            -0.027,
+            2.474,
+            0.523,
+            4.36,
+            -0.62
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Kimi K3",
+          "expected": [
+            2.548,
+            -0.021,
+            1.886,
+            0.593,
+            4.31,
+            -0.62
+          ],
+          "observed": [
+            2.548,
+            -0.021,
+            1.886,
+            0.593,
+            4.31,
+            -0.62
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Gemini 3.6 Flash",
+          "expected": [
+            2.552,
+            0.078,
+            2.174,
+            0.559,
+            4.29,
+            -0.5
+          ],
+          "observed": [
+            2.552,
+            0.078,
+            2.174,
+            0.559,
+            4.29,
+            -0.5
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Claude Opus 5",
+          "expected": [
+            2.619,
+            -0.007,
+            1.764,
+            0.617,
+            4.25,
+            -0.62
+          ],
+          "observed": [
+            2.619,
+            -0.007,
+            1.764,
+            0.617,
+            4.25,
+            -0.62
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        }
+      ]
+    },
+    {
+      "id": "Table 11",
+      "kind": "Table",
+      "number": 11,
+      "title": "Arbitrary-label contrasts across 15 models",
+      "role": "result",
+      "inputs": [
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/analysis/symbol_context_model_comparison_20260824.json"
+      ],
+      "command": "python paper/generate_coin_city_symbol_context_tables.py",
+      "local_table_label": "coin-city-symbol-context",
+      "local_asset": null,
+      "notes": "Final 90% printed bounds differ from the original generator's ci_95 inputs; point estimates can be checked directly.",
+      "pdf_page": 30,
+      "inputs_sha256": {
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/analysis/symbol_context_model_comparison_20260824.json": "df2e8c5e1fbd119d2e57a7b9681ab78c074e3dfaa7f3dea1630c1bd693774d37"
+      },
+      "row_checks": [
+        {
+          "row": "Qwen3-4B",
+          "expected": [
+            250.0,
+            -0.005,
+            -0.074,
+            0.063,
+            0.095,
+            -0.037,
+            0.215,
+            0.016,
+            -0.004,
+            0.04
+          ],
+          "observed": [
+            250.0,
+            -0.005,
+            -0.074,
+            0.063,
+            0.095,
+            -0.037,
+            0.215,
+            0.016,
+            -0.004,
+            0.04
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Qwen2.5-7B",
+          "expected": [
+            250.0,
+            0.338,
+            0.071,
+            0.616,
+            0.264,
+            0.137,
+            0.385,
+            0.072,
+            0.024,
+            0.116
+          ],
+          "observed": [
+            250.0,
+            0.338,
+            0.071,
+            0.616,
+            0.264,
+            0.137,
+            0.385,
+            0.072,
+            0.024,
+            0.116
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Qwen3-8B",
+          "expected": [
+            250.0,
+            -0.011,
+            -0.197,
+            0.175,
+            0.023,
+            -0.105,
+            0.146,
+            0.024,
+            -0.008,
+            0.056
+          ],
+          "observed": [
+            250.0,
+            -0.011,
+            -0.197,
+            0.175,
+            0.023,
+            -0.105,
+            0.146,
+            0.024,
+            -0.008,
+            0.056
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Qwen2.5-14B",
+          "expected": [
+            250.0,
+            0.105,
+            -0.134,
+            0.345,
+            0.236,
+            0.128,
+            0.336,
+            0.088,
+            0.032,
+            0.144
+          ],
+          "observed": [
+            250.0,
+            0.105,
+            -0.134,
+            0.345,
+            0.236,
+            0.128,
+            0.336,
+            0.088,
+            0.032,
+            0.144
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Qwen3-14B",
+          "expected": [
+            250.0,
+            0.18,
+            -0.122,
+            0.492,
+            0.398,
+            0.276,
+            0.52,
+            0.164,
+            0.1,
+            0.228
+          ],
+          "observed": [
+            250.0,
+            0.18,
+            -0.122,
+            0.492,
+            0.398,
+            0.276,
+            0.52,
+            0.164,
+            0.1,
+            0.228
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Qwen3-32B",
+          "expected": [
+            250.0,
+            0.432,
+            0.169,
+            0.696,
+            0.302,
+            0.201,
+            0.41,
+            0.132,
+            0.072,
+            0.184
+          ],
+          "observed": [
+            250.0,
+            0.432,
+            0.169,
+            0.696,
+            0.302,
+            0.201,
+            0.41,
+            0.132,
+            0.072,
+            0.184
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Qwen2.5-32B",
+          "expected": [
+            250.0,
+            0.529,
+            0.224,
+            0.842,
+            0.372,
+            0.255,
+            0.488,
+            0.148,
+            0.1,
+            0.2
+          ],
+          "observed": [
+            250.0,
+            0.529,
+            0.224,
+            0.842,
+            0.372,
+            0.255,
+            0.488,
+            0.148,
+            0.1,
+            0.2
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Qwen2.5-72B",
+          "expected": [
+            250.0,
+            0.924,
+            0.624,
+            1.241,
+            0.381,
+            0.269,
+            0.488,
+            0.116,
+            0.068,
+            0.164
+          ],
+          "observed": [
+            250.0,
+            0.924,
+            0.624,
+            1.241,
+            0.381,
+            0.269,
+            0.488,
+            0.116,
+            0.068,
+            0.164
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Llama-3.1-8B",
+          "expected": [
+            242.0,
+            0.492,
+            0.094,
+            0.903,
+            0.045,
+            -0.097,
+            0.216,
+            0.045,
+            -0.017,
+            0.107
+          ],
+          "observed": [
+            242.0,
+            0.492,
+            0.094,
+            0.903,
+            0.045,
+            -0.097,
+            0.216,
+            0.045,
+            -0.017,
+            0.107
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Llama-3.1-70B",
+          "expected": [
+            250.0,
+            0.448,
+            0.096,
+            0.802,
+            0.424,
+            0.33,
+            0.525,
+            0.092,
+            0.044,
+            0.14
+          ],
+          "observed": [
+            250.0,
+            0.448,
+            0.096,
+            0.802,
+            0.424,
+            0.33,
+            0.525,
+            0.092,
+            0.044,
+            0.14
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "DeepSeek V4-Pro",
+          "expected": [
+            250.0,
+            0.107,
+            -0.171,
+            0.408,
+            0.436,
+            0.343,
+            0.535,
+            0.172,
+            0.112,
+            0.232
+          ],
+          "observed": [
+            250.0,
+            0.107,
+            -0.171,
+            0.408,
+            0.436,
+            0.343,
+            0.535,
+            0.172,
+            0.112,
+            0.232
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Kimi K3",
+          "expected": [
+            250.0,
+            -0.497,
+            -0.732,
+            -0.262,
+            0.633,
+            0.539,
+            0.728,
+            0.336,
+            0.284,
+            0.392
+          ],
+          "observed": [
+            250.0,
+            -0.497,
+            -0.732,
+            -0.262,
+            0.633,
+            0.539,
+            0.728,
+            0.336,
+            0.284,
+            0.392
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Claude Opus 4.8",
+          "expected": [
+            250.0,
+            -0.584,
+            -0.823,
+            -0.359,
+            0.623,
+            0.515,
+            0.729,
+            0.312,
+            0.252,
+            0.372
+          ],
+          "observed": [
+            250.0,
+            -0.584,
+            -0.823,
+            -0.359,
+            0.623,
+            0.515,
+            0.729,
+            0.312,
+            0.252,
+            0.372
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Claude Opus 5",
+          "expected": [
+            250.0,
+            -0.603,
+            -0.819,
+            -0.385,
+            0.591,
+            0.499,
+            0.681,
+            0.284,
+            0.232,
+            0.34
+          ],
+          "observed": [
+            250.0,
+            -0.603,
+            -0.819,
+            -0.385,
+            0.591,
+            0.499,
+            0.681,
+            0.284,
+            0.232,
+            0.34
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "GPT-5.6",
+          "expected": [
+            250.0,
+            -0.774,
+            -0.98,
+            -0.561,
+            0.696,
+            0.614,
+            0.788,
+            0.372,
+            0.32,
+            0.424
+          ],
+          "observed": [
+            250.0,
+            -0.774,
+            -0.98,
+            -0.561,
+            0.696,
+            0.614,
+            0.788,
+            0.372,
+            0.32,
+            0.424
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        }
+      ]
+    },
+    {
+      "id": "Table 12",
+      "kind": "Table",
+      "number": 12,
+      "title": "Arbitrary-label regime probes",
+      "role": "result",
+      "inputs": [
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/mechanistic_probe/qwen3_4b_symbol_probe_v2/probe_results.json",
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/mechanistic_probe/qwen3_8b_symbol_probe_v2/probe_results.json",
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/mechanistic_probe/qwen3_14b_symbol_probe_v2/probe_results.json",
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/mechanistic_probe/qwen2_5_32b_symbol_probe_v2/probe_results.json",
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/mechanistic_probe/qwen2_5_72b_symbol_probe_v2/probe_results.json",
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/mechanistic_probe/llama3_1_8b_symbol_probe_v2/probe_results.json",
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/mechanistic_probe/llama3_1_70b_symbol_probe_v2/probe_results.json"
+      ],
+      "command": "python paper/generate_coin_city_probe_power_table.py",
+      "local_table_label": "coin-city-probe-power",
+      "local_asset": null,
+      "notes": "Full activation reconstruction requires excluded tensors and model files; saved probe results are distributed.",
+      "pdf_page": 33,
+      "inputs_sha256": {
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/mechanistic_probe/qwen3_4b_symbol_probe_v2/probe_results.json": "6739b82221107f38f9d5136bb4df8f6b8bf18ca8b95681af13d5602dd957180f",
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/mechanistic_probe/qwen3_8b_symbol_probe_v2/probe_results.json": "41cf77b81872738764940d0827fbedae6999b9c590ffee259577e47d291c25ff",
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/mechanistic_probe/qwen3_14b_symbol_probe_v2/probe_results.json": "b02aafe3a5d2012e1bafade81f2622b077bc9f9e74cd8209b30e471902ca45a2",
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/mechanistic_probe/qwen2_5_32b_symbol_probe_v2/probe_results.json": "6765f87631161e6d14dd85126a5565e4db2b09f8984b5a1b8725095e99984314",
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/mechanistic_probe/qwen2_5_72b_symbol_probe_v2/probe_results.json": "b5b003a0a3af99cbe27891b02ad26093e37df1db5952946512b85d48ad2fdad9",
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/mechanistic_probe/llama3_1_8b_symbol_probe_v2/probe_results.json": "642bbf474ed898823da3b977a5bb4c2fc3a5a515c483bbc2dce4565afb26afee",
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/mechanistic_probe/llama3_1_70b_symbol_probe_v2/probe_results.json": "b59ac310960620169f5e94d9c619156df59b40f7d4adf1b8b1c92a4e64499b94"
+      },
+      "row_checks": [
+        {
+          "row": "Qwen3-4B",
+          "expected": [
+            0.52,
+            0.498,
+            0.376,
+            0.095
+          ],
+          "observed": [
+            0.52,
+            0.498,
+            0.376,
+            0.095
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Qwen3-8B",
+          "expected": [
+            0.566,
+            0.534,
+            0.147,
+            0.023
+          ],
+          "observed": [
+            0.566,
+            0.534,
+            0.147,
+            0.023
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Qwen3-14B",
+          "expected": [
+            0.678,
+            0.555,
+            0.0016,
+            0.398
+          ],
+          "observed": [
+            0.678,
+            0.555,
+            0.0016,
+            0.398
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Qwen2.5-32B",
+          "expected": [
+            0.778,
+            0.55,
+            0.001,
+            0.372
+          ],
+          "observed": [
+            0.778,
+            0.55,
+            0.001,
+            0.372
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Qwen2.5-72B",
+          "expected": [
+            0.662,
+            0.556,
+            0.0026,
+            0.381
+          ],
+          "observed": [
+            0.662,
+            0.556,
+            0.0026,
+            0.381
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Llama-3.1-8B",
+          "expected": [
+            0.423,
+            0.539,
+            0.893,
+            0.045
+          ],
+          "observed": [
+            0.423,
+            0.539,
+            0.893,
+            0.045
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Llama-3.1-70B",
+          "expected": [
+            0.728,
+            0.495,
+            0.001,
+            0.424
+          ],
+          "observed": [
+            0.728,
+            0.495,
+            0.001,
+            0.424
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        }
+      ]
+    },
+    {
+      "id": "Table 13",
+      "kind": "Table",
+      "number": 13,
+      "title": "Fixed-window label-position intervention",
+      "role": "result",
+      "inputs": [
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/mechanistic_probe/fixed_window_confirmation_v1/results.json"
+      ],
+      "command": "Inspect the preregistered fixed-window results and Holm-adjusted tests",
+      "local_table_label": "coin-city-fixed-window",
+      "local_asset": null,
+      "notes": "88 fresh episodes; four primary tests; one-sided p-value bounds are printed in scientific notation.",
+      "pdf_page": 34,
+      "inputs_sha256": {
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/mechanistic_probe/fixed_window_confirmation_v1/results.json": "5fde9a435cb764d381edf09cde39d812977564e4760841138c56e21bd40d324b"
+      },
+      "row_checks": [
+        {
+          "row": "Outputs 19--21",
+          "expected": [
+            0.0,
+            0.452,
+            0.343,
+            0.562,
+            5.0,
+            10.0,
+            -6.0,
+            0.641,
+            0.503,
+            0.778,
+            5.0,
+            10.0,
+            -6.0
+          ],
+          "observed": [
+            0.0,
+            0.452,
+            0.343,
+            0.562,
+            5.0,
+            10.0,
+            0.641,
+            0.503,
+            0.778,
+            5.0,
+            10.0
+          ],
+          "status": "matches",
+          "superscript_layout_checked": true
+        },
+        {
+          "row": "Outputs 19--21",
+          "expected": [
+            4.0,
+            -0.016,
+            -0.094,
+            0.059,
+            0.634,
+            0.074,
+            0.021,
+            0.129,
+            0.012
+          ],
+          "observed": [
+            4.0,
+            -0.016,
+            -0.094,
+            0.059,
+            0.634,
+            0.074,
+            0.021,
+            0.129,
+            0.012
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Late window",
+          "expected": [
+            0.0,
+            0.044,
+            0.01,
+            0.082,
+            0.022,
+            -0.013,
+            -0.026,
+            -0.001,
+            0.955
+          ],
+          "observed": [
+            0.0,
+            0.044,
+            0.01,
+            0.082,
+            0.022,
+            -0.013,
+            -0.026,
+            -0.001,
+            0.955
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "19--21 minus late",
+          "expected": [
+            0.0,
+            0.376,
+            0.28,
+            0.475,
+            5.0,
+            10.0,
+            -6.0,
+            0.654,
+            0.516,
+            0.792,
+            5.0,
+            10.0,
+            -6.0
+          ],
+          "observed": [
+            0.0,
+            0.376,
+            0.28,
+            0.475,
+            5.0,
+            10.0,
+            -6.0,
+            0.654,
+            0.516,
+            0.792,
+            5.0,
+            10.0,
+            -6.0
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        }
+      ]
+    },
+    {
+      "id": "Table 14",
+      "kind": "Table",
+      "number": 14,
+      "title": "Generator-population robustness",
+      "role": "result",
+      "inputs": [
+        "exp2_v2/biased_news/data/coin_city_population_075_040_sd010_v1/analysis/population_robustness_results_v1.json"
+      ],
+      "command": "python paper/generate_coin_city_robustness_tables.py",
+      "local_table_label": "coin-city-generator-robustness",
+      "local_asset": null,
+      "notes": "Final 90% printed bounds differ from the legacy generator's 95% source intervals.",
+      "pdf_page": 35,
+      "inputs_sha256": {
+        "exp2_v2/biased_news/data/coin_city_population_075_040_sd010_v1/analysis/population_robustness_results_v1.json": "8148579de6249449a29d45454728b118ac524b3bc6df3fea161d5d33c6c0eaa6"
+      },
+      "row_checks": [
+        {
+          "row": "Qwen3-4B",
+          "expected": [
+            0.095,
+            -0.037,
+            0.215,
+            0.05,
+            -0.058,
+            0.178
+          ],
+          "observed": [
+            0.095,
+            -0.037,
+            0.215,
+            0.05,
+            -0.058,
+            0.178
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Qwen3-8B",
+          "expected": [
+            0.023,
+            -0.105,
+            0.146,
+            0.231,
+            0.101,
+            0.345
+          ],
+          "observed": [
+            0.023,
+            -0.105,
+            0.146,
+            0.231,
+            0.101,
+            0.345
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Qwen3-14B",
+          "expected": [
+            0.398,
+            0.276,
+            0.52,
+            0.155,
+            0.023,
+            0.281
+          ],
+          "observed": [
+            0.398,
+            0.276,
+            0.52,
+            0.155,
+            0.023,
+            0.281
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Qwen3-32B",
+          "expected": [
+            0.302,
+            0.201,
+            0.41,
+            0.193,
+            0.085,
+            0.301
+          ],
+          "observed": [
+            0.302,
+            0.201,
+            0.41,
+            0.193,
+            0.085,
+            0.301
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Qwen2.5-7B",
+          "expected": [
+            0.264,
+            0.137,
+            0.385,
+            0.149,
+            0.03,
+            0.259
+          ],
+          "observed": [
+            0.264,
+            0.137,
+            0.385,
+            0.149,
+            0.03,
+            0.259
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Qwen2.5-14B",
+          "expected": [
+            0.236,
+            0.128,
+            0.336,
+            0.133,
+            0.026,
+            0.233
+          ],
+          "observed": [
+            0.236,
+            0.128,
+            0.336,
+            0.133,
+            0.026,
+            0.233
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Qwen2.5-32B",
+          "expected": [
+            0.372,
+            0.255,
+            0.488,
+            0.247,
+            0.131,
+            0.361
+          ],
+          "observed": [
+            0.372,
+            0.255,
+            0.488,
+            0.247,
+            0.131,
+            0.361
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Qwen2.5-72B",
+          "expected": [
+            0.381,
+            0.269,
+            0.488,
+            0.336,
+            0.226,
+            0.444
+          ],
+          "observed": [
+            0.381,
+            0.269,
+            0.488,
+            0.336,
+            0.226,
+            0.444
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Llama-3.1-8B",
+          "expected": [
+            0.045,
+            -0.097,
+            0.216,
+            -0.077,
+            -0.193,
+            0.056
+          ],
+          "observed": [
+            0.045,
+            -0.097,
+            0.216,
+            -0.077,
+            -0.193,
+            0.056
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Llama-3.1-70B",
+          "expected": [
+            0.424,
+            0.33,
+            0.525,
+            0.242,
+            0.139,
+            0.347
+          ],
+          "observed": [
+            0.424,
+            0.33,
+            0.525,
+            0.242,
+            0.139,
+            0.347
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        }
+      ]
+    },
+    {
+      "id": "Table 15",
+      "kind": "Table",
+      "number": 15,
+      "title": "Training and transfer conditions",
+      "role": "design",
+      "inputs": [
+        "exp3_training_transfer/coin_city_structural/protocol/coin_city_structural_manifest.json"
+      ],
+      "command": "Inspect the training/evaluation domain-by-structure grid",
+      "local_table_label": "exp3-domain-contrast",
+      "local_asset": null,
+      "notes": "",
+      "pdf_page": 37,
+      "inputs_sha256": {
+        "exp3_training_transfer/coin_city_structural/protocol/coin_city_structural_manifest.json": "5c502fe0e8ca7465a3d78f06730ac77d9a8d5fb061d1eb63a303b8c2ee3849bf"
+      },
+      "check_scope": "Mapped design/configuration or figure inputs; not a claim of full model rerunning."
+    },
+    {
+      "id": "Table 16",
+      "kind": "Table",
+      "number": 16,
+      "title": "Eight-seed transfer contrasts",
+      "role": "result",
+      "inputs": [
+        "exp3_training_transfer/coin_city_structural/reports/qwen3_8b_step300_stochastic_eight_seed.json",
+        "exp3_training_transfer/coin_city_structural/reports/qwen3_4b_step300_stochastic_eight_seed.json"
+      ],
+      "command": "python experiments/exp3_transfer/summarize.py --data-root DATA --out OUTPUT",
+      "local_table_label": "exp3-transfer-summary",
+      "local_asset": null,
+      "notes": "Both original 95% intervals and final 90% intervals independently reproduced from exact registered endpoint scores.",
+      "pdf_page": 38,
+      "inputs_sha256": {
+        "exp3_training_transfer/coin_city_structural/reports/qwen3_8b_step300_stochastic_eight_seed.json": "82827fa74da9cf291350ceb35693a32ee9af44d909b8187b3fd8ab4a4413089e",
+        "exp3_training_transfer/coin_city_structural/reports/qwen3_4b_step300_stochastic_eight_seed.json": "72933b43e40b935068adcb9ee7c1821938a479982217f5a0fa6d65374d638078"
+      },
+      "row_checks": [
+        {
+          "row": "In distribution",
+          "expected": [
+            0.06,
+            0.023,
+            0.103,
+            0.067,
+            -0.037,
+            0.171
+          ],
+          "observed": [
+            0.06,
+            0.023,
+            0.103,
+            0.067,
+            -0.037,
+            0.171
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Domain shift",
+          "expected": [
+            0.11,
+            -0.006,
+            0.242,
+            0.087,
+            -0.061,
+            0.232
+          ],
+          "observed": [
+            0.11,
+            -0.006,
+            0.242,
+            0.087,
+            -0.061,
+            0.232
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Structure shift",
+          "expected": [
+            -0.003,
+            -0.046,
+            0.035,
+            0.052,
+            -0.055,
+            0.159
+          ],
+          "observed": [
+            -0.003,
+            -0.046,
+            0.035,
+            0.052,
+            -0.055,
+            0.159
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Joint shift",
+          "expected": [
+            0.126,
+            0.018,
+            0.242,
+            0.136,
+            -0.005,
+            0.275
+          ],
+          "observed": [
+            0.126,
+            0.018,
+            0.242,
+            0.136,
+            -0.005,
+            0.275
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        }
+      ]
+    },
+    {
+      "id": "Table 17",
+      "kind": "Table",
+      "number": 17,
+      "title": "Gain-change tracking",
+      "role": "result",
+      "inputs": [
+        "exp3_training_transfer/overnight_diagnostics_20260921/evidence_use/analysis_ext/summary.json"
+      ],
+      "command": "python paper/generate_exp3_diagnostic_tables.py",
+      "local_table_label": "exp3-gain-evidence",
+      "local_asset": null,
+      "notes": "Five seeds per arm; final table has 90% intervals and omits the base column, while the legacy generator emits 95% intervals and a base column.",
+      "pdf_page": 40,
+      "inputs_sha256": {
+        "exp3_training_transfer/overnight_diagnostics_20260921/evidence_use/analysis_ext/summary.json": "4614641e0666553f0fcef8ba012fc3fab1aac1e43b81a37921ae7372c0dcfa70"
+      },
+      "row_checks": [
+        {
+          "row": "Disclosed Seen",
+          "expected": [
+            1.25,
+            1.512,
+            1.591,
+            0.323,
+            0.084,
+            0.262,
+            0.22,
+            0.308
+          ],
+          "observed": [
+            1.25,
+            1.512,
+            1.591,
+            0.323,
+            0.084,
+            0.262,
+            0.22,
+            0.308
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Disclosed Held out",
+          "expected": [
+            0.898,
+            0.874,
+            0.826,
+            0.122,
+            0.049,
+            -0.024,
+            -0.069,
+            0.019
+          ],
+          "observed": [
+            0.898,
+            0.874,
+            0.826,
+            0.122,
+            0.049,
+            -0.024,
+            -0.069,
+            0.019
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Undisclosed Seen",
+          "expected": [
+            1.115,
+            1.488,
+            1.591,
+            0.461,
+            0.107,
+            0.373,
+            0.326,
+            0.418
+          ],
+          "observed": [
+            1.115,
+            1.488,
+            1.591,
+            0.461,
+            0.107,
+            0.373,
+            0.326,
+            0.418
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Undisclosed Held out",
+          "expected": [
+            0.878,
+            0.862,
+            0.826,
+            0.238,
+            0.06,
+            -0.016,
+            -0.055,
+            0.02
+          ],
+          "observed": [
+            0.878,
+            0.862,
+            0.826,
+            0.238,
+            0.06,
+            -0.016,
+            -0.055,
+            0.02
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        }
+      ]
+    },
+    {
+      "id": "Table 18",
+      "kind": "Table",
+      "number": 18,
+      "title": "Historical-market training configuration",
+      "role": "configuration",
+      "inputs": [
+        "exp3_training_transfer/polymarket/data/exp3b_registered/manifest.json"
+      ],
+      "command": "Inspect frozen split counts and training/evaluation settings",
+      "local_table_label": "exp3b-hparams",
+      "local_asset": null,
+      "notes": "",
+      "pdf_page": 42,
+      "inputs_sha256": {
+        "exp3_training_transfer/polymarket/data/exp3b_registered/manifest.json": "91ee617aff7e8629ed2d17fd7165d80c01e4c78384ef4520e9d184ef8618de6d"
+      },
+      "check_scope": "Mapped design/configuration or figure inputs; not a claim of full model rerunning."
+    },
+    {
+      "id": "Table 19",
+      "kind": "Table",
+      "number": 19,
+      "title": "Original 1,024-market test",
+      "role": "result",
+      "inputs": [
+        "exp3_training_transfer/polymarket/reports/exp3b_locked_test_j30505540.summary.json",
+        "exp3_training_transfer/polymarket/reports/exp3b_qwen3_8b_locked_test_j30856250.summary.json",
+        "exp3_training_transfer/polymarket/reports/exp3b_llama3_1_8b_locked_test_j30856254.summary.json"
+      ],
+      "command": "python experiments/exp4_markets/summarize.py --data-root DATA --out OUTPUT",
+      "local_table_label": "exp4-endpoint-results",
+      "local_asset": null,
+      "notes": "Three fitted seeds; final printed intervals are 90%, while original frozen comparisons also retain 95% bounds.",
+      "pdf_page": 42,
+      "inputs_sha256": {
+        "exp3_training_transfer/polymarket/reports/exp3b_locked_test_j30505540.summary.json": "f003ea5218fc1f7dccc461707a2a0b2d152fe85cbfe31df8ea1131f60d043b1a",
+        "exp3_training_transfer/polymarket/reports/exp3b_qwen3_8b_locked_test_j30856250.summary.json": "ef0cea8a35b1fe44876ea379f80706e8fda0ded911ceba09b9121b630c4b82a3",
+        "exp3_training_transfer/polymarket/reports/exp3b_llama3_1_8b_locked_test_j30856254.summary.json": "41169ee8937302d14a4e708ba4fd68c67fcdb815643bc8629aea2ed73e886a8c"
+      },
+      "row_checks": [
+        {
+          "row": "Qwen3-4B",
+          "expected": [
+            0.1316,
+            0.1159,
+            -0.0157,
+            -0.02355,
+            -0.00809
+          ],
+          "observed": [
+            0.1316,
+            0.1159,
+            -0.0157,
+            -0.02355,
+            -0.00809
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Qwen3-8B",
+          "expected": [
+            0.1287,
+            0.1164,
+            -0.0123,
+            -0.01825,
+            -0.00684
+          ],
+          "observed": [
+            0.1287,
+            0.1164,
+            -0.0123,
+            -0.01825,
+            -0.00684
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Llama-3.1-8B",
+          "expected": [
+            0.152,
+            0.115,
+            -0.037,
+            -0.05095,
+            -0.02449
+          ],
+          "observed": [
+            0.152,
+            0.115,
+            -0.037,
+            -0.05095,
+            -0.02449
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        }
+      ]
+    },
+    {
+      "id": "Table 20",
+      "kind": "Table",
+      "number": 20,
+      "title": "318-market Qwen3 scale comparison",
+      "role": "result",
+      "inputs": [
+        "exp3_training_transfer/polymarket/reports/exp4_scale_latest.summary.json",
+        "exp3_training_transfer/polymarket/reports/exp4_scale_qwen3_32b_stochastic_j30913533.summary.json"
+      ],
+      "command": "python paper/generate_exp4_scale_figure.py",
+      "local_table_label": "exp4-qwen-scale-results",
+      "local_asset": null,
+      "notes": "Distinct 318-market accuracy holdout; seeds 42\u201344; five forecasts averaged per question.",
+      "pdf_page": 43,
+      "inputs_sha256": {
+        "exp3_training_transfer/polymarket/reports/exp4_scale_latest.summary.json": "d8a6361b86a0aad2d8d15216383fe48e0d74c05a2dc4e7a9e3e83596d51473c8",
+        "exp3_training_transfer/polymarket/reports/exp4_scale_qwen3_32b_stochastic_j30913533.summary.json": "408ef7bb125ecd25b30c55b11a7ce57f5ee4fae00769da9469c0fb4c4fd919ab"
+      },
+      "row_checks": [
+        {
+          "row": "Qwen3-1.7B",
+          "expected": [
+            0.2253,
+            0.1248,
+            -0.1005
+          ],
+          "observed": [
+            0.2253,
+            0.1248,
+            -0.1005
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Qwen3-4B-Instruct-2507",
+          "expected": [
+            0.1522,
+            0.1366,
+            -0.0156
+          ],
+          "observed": [
+            0.1522,
+            0.1366,
+            -0.0156
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Qwen3-8B",
+          "expected": [
+            0.1369,
+            0.1286,
+            -0.0083
+          ],
+          "observed": [
+            0.1369,
+            0.1286,
+            -0.0083
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Qwen3-14B",
+          "expected": [
+            0.1281,
+            0.127,
+            -0.0012
+          ],
+          "observed": [
+            0.1281,
+            0.127,
+            -0.0012
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Qwen3-32B",
+          "expected": [
+            0.1266,
+            0.1265,
+            -0.0001
+          ],
+          "observed": [
+            0.1266,
+            0.1265,
+            -0.0001
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        }
+      ]
+    },
+    {
+      "id": "Table 21",
+      "kind": "Table",
+      "number": 21,
+      "title": "Price-history ablation",
+      "role": "result",
+      "inputs": [
+        "exp3_training_transfer/polymarket/reports/exp4_price_ablation_qwen3_1_7b_test1024_greedy_no_price_j31509808.summary.json",
+        "exp3_training_transfer/polymarket/reports/exp4_price_ablation_qwen3_1_7b_test1024_greedy_with_price_j31509808.summary.json",
+        "exp3_training_transfer/polymarket/reports/exp4_price_ablation_qwen3_14b_test1024_greedy_no_price_j31509810.summary.json",
+        "exp3_training_transfer/polymarket/reports/exp4_price_ablation_qwen3_14b_test1024_greedy_with_price_j31509810.summary.json",
+        "exp3_training_transfer/polymarket/reports/exp4_price_ablation_qwen3_32b_test1024_greedy_no_price_j31509811.summary.json",
+        "exp3_training_transfer/polymarket/reports/exp4_price_ablation_qwen3_32b_test1024_greedy_with_price_j31509811.summary.json",
+        "exp3_training_transfer/polymarket/reports/exp4_price_ablation_qwen3_1_7b_test1024_greedy_no_price_j31509808.jsonl",
+        "exp3_training_transfer/polymarket/reports/exp4_price_ablation_qwen3_1_7b_test1024_greedy_with_price_j31509808.jsonl",
+        "exp3_training_transfer/polymarket/reports/exp4_price_ablation_qwen3_14b_test1024_greedy_no_price_j31509810.jsonl",
+        "exp3_training_transfer/polymarket/reports/exp4_price_ablation_qwen3_14b_test1024_greedy_with_price_j31509810.jsonl",
+        "exp3_training_transfer/polymarket/reports/exp4_price_ablation_qwen3_32b_test1024_greedy_no_price_j31509811.jsonl",
+        "exp3_training_transfer/polymarket/reports/exp4_price_ablation_qwen3_32b_test1024_greedy_with_price_j31509811.jsonl"
+      ],
+      "command": "python experiments/exp4_markets/summarize.py --data-root DATA --out OUTPUT",
+      "local_table_label": "exp4-price-ablation",
+      "local_asset": null,
+      "notes": "1,024 markets, temperature-zero decoding; averaged per-seed Brier scores; no retraining for ablation. Correct Qwen3-32B with-price Brier from .1151 to .1150, independently reproduced from all 1,024 saved forecasts for each seed.",
+      "pdf_page": 44,
+      "inputs_sha256": {
+        "exp3_training_transfer/polymarket/reports/exp4_price_ablation_qwen3_1_7b_test1024_greedy_no_price_j31509808.summary.json": "3b0e9b24b0f138661f5a32fef7b0bd7cabcfdba1221b7b15902ab8de121ad279",
+        "exp3_training_transfer/polymarket/reports/exp4_price_ablation_qwen3_1_7b_test1024_greedy_with_price_j31509808.summary.json": "540b13cc9aedccbf9df547685ca93e27325941b86039998972d7f0fd583e334b",
+        "exp3_training_transfer/polymarket/reports/exp4_price_ablation_qwen3_14b_test1024_greedy_no_price_j31509810.summary.json": "f3811141f6a435a6ff302701fdb9e086618b7b305c07924ffe9ca25171e7e4de",
+        "exp3_training_transfer/polymarket/reports/exp4_price_ablation_qwen3_14b_test1024_greedy_with_price_j31509810.summary.json": "dddbe3dc68c9b688ad1eebcb67338b616c1c965e300d90dcef650d7a09ae302f",
+        "exp3_training_transfer/polymarket/reports/exp4_price_ablation_qwen3_32b_test1024_greedy_no_price_j31509811.summary.json": "493fef2b198f5f7323a61e6260582c12deb098c11749fadfc4202380804c8eb1",
+        "exp3_training_transfer/polymarket/reports/exp4_price_ablation_qwen3_32b_test1024_greedy_with_price_j31509811.summary.json": "f50dfb5d105efca6d2fe3ff16f765c404e45d1553b62274f38f58c1df22ceeac",
+        "exp3_training_transfer/polymarket/reports/exp4_price_ablation_qwen3_1_7b_test1024_greedy_no_price_j31509808.jsonl": "de6369042b29c6679266c677769eb448dc80bb430a78f559a78b01e7e5bb57bb",
+        "exp3_training_transfer/polymarket/reports/exp4_price_ablation_qwen3_1_7b_test1024_greedy_with_price_j31509808.jsonl": "e6099b8c3d679e5de4294704c7f318035f5a551a18811a25402134d33857d87c",
+        "exp3_training_transfer/polymarket/reports/exp4_price_ablation_qwen3_14b_test1024_greedy_no_price_j31509810.jsonl": "b3c5f90ee44b6dcc3f667e0a32bf9e6fb8432b7838b0fee46ceed81ce652da85",
+        "exp3_training_transfer/polymarket/reports/exp4_price_ablation_qwen3_14b_test1024_greedy_with_price_j31509810.jsonl": "3125ff047f6e776ca3fbd13f17d3667d6e8ced5dd675f504aa648edea7881539",
+        "exp3_training_transfer/polymarket/reports/exp4_price_ablation_qwen3_32b_test1024_greedy_no_price_j31509811.jsonl": "7ab39e736e09c44efdcdac173ef2bf1f29fa0e511d9be4c3387a986583e6095e",
+        "exp3_training_transfer/polymarket/reports/exp4_price_ablation_qwen3_32b_test1024_greedy_with_price_j31509811.jsonl": "c8c07d9d97235493c6989281fe07cd0bdb423b7c22db4b4a7a91bb7503e6aff8"
+      },
+      "row_checks": [
+        {
+          "row": "Qwen3-1.7B",
+          "expected": [
+            0.2611,
+            0.2468,
+            0.1183
+          ],
+          "observed": [
+            0.2611,
+            0.2468,
+            0.1183
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Qwen3-14B",
+          "expected": [
+            0.2381,
+            0.2413,
+            0.1147
+          ],
+          "observed": [
+            0.2381,
+            0.2413,
+            0.1147
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Qwen3-32B",
+          "expected": [
+            0.2935,
+            0.2933,
+            0.115
+          ],
+          "observed": [
+            0.2935,
+            0.2933,
+            0.1151
+          ],
+          "status": "known_rounding_correction",
+          "superscript_layout_checked": false
+        }
+      ]
+    },
+    {
+      "id": "Table 22",
+      "kind": "Table",
+      "number": 22,
+      "title": "Updating changes with confidence intervals",
+      "role": "result",
+      "inputs": [
+        "paper/wcug_five_seed_updating_20261112.json"
+      ],
+      "command": "python release/reproduce_updating.py --data-root DATA --intervals",
+      "local_table_label": null,
+      "local_asset": "paper/tables/final_updating_intervals.tex",
+      "notes": "Qwen3-14B supporting lower bound must be \u22121.92, not \u22121.96; all nine 95% intervals independently reproduced.",
+      "pdf_page": 44,
+      "inputs_sha256": {
+        "paper/wcug_five_seed_updating_20261112.json": "7ae7a5ec05956519f6063bc5906fddc1398f122fa9cc4e1139c14e0ec2b9dfdb"
+      },
+      "row_checks": [
+        {
+          "row": "Qwen3-4B",
+          "expected": [
+            -2.72,
+            -5.32,
+            -0.06,
+            3.61,
+            0.49,
+            6.81,
+            7.97,
+            4.7,
+            11.23
+          ],
+          "observed": [
+            -2.72,
+            -5.32,
+            -0.06,
+            3.61,
+            0.49,
+            6.81,
+            7.97,
+            4.7,
+            11.23
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Qwen3-8B",
+          "expected": [
+            -0.95,
+            -2.53,
+            0.48,
+            0.82,
+            -1.9,
+            3.65,
+            6.14,
+            3.39,
+            9.02
+          ],
+          "observed": [
+            -0.95,
+            -2.53,
+            0.48,
+            0.82,
+            -1.9,
+            3.65,
+            6.14,
+            3.39,
+            9.02
+          ],
+          "status": "matches",
+          "superscript_layout_checked": false
+        },
+        {
+          "row": "Qwen3-14B",
+          "expected": [
+            -0.63,
+            -1.92,
+            0.62,
+            0.25,
+            -1.72,
+            2.31,
+            2.22,
+            -0.26,
+            4.7
+          ],
+          "observed": [
+            -0.63,
+            -1.96,
+            0.62,
+            0.25,
+            -1.72,
+            2.31,
+            2.22,
+            -0.26,
+            4.7
+          ],
+          "status": "known_ci_correction",
+          "superscript_layout_checked": false
+        }
+      ],
+      "local_asset_sha256": "df886fcade504a6aaa3e59ee6f7a552507119c2eae2aa62ab510222c191f7a27"
+    },
+    {
+      "id": "Table 23",
+      "kind": "Table",
+      "number": 23,
+      "title": "Shared optimization configuration",
+      "role": "configuration",
+      "inputs": [
+        "exp3_training_transfer/polymarket/scripts/polymarket_rl.sh"
+      ],
+      "command": "Inspect trainer arguments and updating completion receipts",
+      "local_table_label": "exp3-oat-common",
+      "local_asset": null,
+      "notes": "Add an explicit exception for 50 rounds / 400 optimizer steps / seeds 42\u201346 in the updating diagnostic.",
+      "pdf_page": 45,
+      "inputs_sha256": {
+        "exp3_training_transfer/polymarket/scripts/polymarket_rl.sh": "30875fdcfbbc3b666ad424975ae6e91ed3927a22f3957277172010c5e69ca58a"
+      },
+      "check_scope": "Mapped design/configuration or figure inputs; not a claim of full model rerunning."
+    },
+    {
+      "id": "Figure 1",
+      "kind": "Figure",
+      "number": 1,
+      "title": "Descriptive coin-flip illustration",
+      "role": "illustration",
+      "inputs": [
+        "exp2_simulated_worlds/biased_news/data/coin_probe/coin_probe_2026-06-30.jsonl"
+      ],
+      "command": "python -m pytest -q paper/tests/test_result_claims.py -k figure1",
+      "local_table_label": null,
+      "local_asset": "paper/figures/teaser_motivated.pdf",
+      "notes": "Illustrative graphic; empirical pooled mean is checked against 24 saved calls.",
+      "pdf_page": 1,
+      "inputs_sha256": {
+        "exp2_simulated_worlds/biased_news/data/coin_probe/coin_probe_2026-06-30.jsonl": "3ea2ccdbe6d09521956a64b440a3f6b39d70e9668a7e952d57e238f83ca6c5d3"
+      },
+      "check_scope": "Mapped design/configuration or figure inputs; not a claim of full model rerunning.",
+      "local_asset_sha256": "810d648b608c4bde3242736558a50a226d12cfe3d9a83f9a5063ca76353149fe"
+    },
+    {
+      "id": "Figure 2",
+      "kind": "Figure",
+      "number": 2,
+      "title": "Prospective-updating procedure",
+      "role": "schematic",
+      "inputs": [
+        "exp1_prospective/data/counterfactuals/counterfactuals_2026-06-10.jsonl"
+      ],
+      "command": "Inspect the three evidence branches and fixed-history protocol",
+      "local_table_label": null,
+      "local_asset": "paper/figures/exp1_protocol_four_panels.pdf",
+      "notes": "",
+      "pdf_page": 3,
+      "inputs_sha256": {
+        "exp1_prospective/data/counterfactuals/counterfactuals_2026-06-10.jsonl": "6741be0afd69cb7a3e7e42b2ddf55719c6f93c495a77facea6b40eb1b8796d36"
+      },
+      "check_scope": "Mapped design/configuration or figure inputs; not a claim of full model rerunning.",
+      "local_asset_sha256": "51d4e8b630ac7b04ab8f004c3581695af3a0392b07f4e30e4b3e18e23da8f6db"
+    },
+    {
+      "id": "Figure 3",
+      "kind": "Figure",
+      "number": 3,
+      "title": "Evidence-selective forecast revisions",
+      "role": "result",
+      "inputs": [
+        "exp1_prospective/data/results/clustered_movement_uncertainty.json",
+        "exp1_prospective/data/results/orthogonal_abstention.json",
+        "exp1_prospective/data/results/threshold_robustness.json"
+      ],
+      "command": "python paper/generate_figures.py",
+      "local_table_label": null,
+      "local_asset": "paper/figures/exp1_direction_selective_updating.pdf",
+      "notes": "Final embedded drawing differs from the released asset; exact final figure source is still needed.",
+      "pdf_page": 4,
+      "inputs_sha256": {
+        "exp1_prospective/data/results/clustered_movement_uncertainty.json": "0d69cc3ede8d9bb46376435c55669ad01c13156fa4f8922e0705181f4c2ac7f7",
+        "exp1_prospective/data/results/orthogonal_abstention.json": "13633db8e7cc65970f29c1fb600f02b4cf2e2f442853da0c3730cc544ec325cc",
+        "exp1_prospective/data/results/threshold_robustness.json": "3feeb38d0ea4f6877804f92587c7e88b869fcc92b8bc759ab65a4589b28ebae2"
+      },
+      "check_scope": "Mapped design/configuration or figure inputs; not a claim of full model rerunning.",
+      "local_asset_sha256": "c34e3ce37d90726620e11035a7d4f1215dff94199e41078803d579fd3b352c3c",
+      "figure_stream_comparison": {
+        "reference_pdf_object": 155,
+        "exact_match": false,
+        "final_stream_sha256": "aabed011b55089439ebdbebdf4233898b9e16b01847414f3686258ba6bb3393d",
+        "local_stream_sha256": "c6b2a4f6cb59b06827dd62b8ee9b0ca26fb604392ffd855d074179e5fb4e4a3b",
+        "scope": "Drawing commands only; mismatch does not establish a numerical difference."
+      }
+    },
+    {
+      "id": "Figure 4",
+      "kind": "Figure",
+      "number": 4,
+      "title": "Coin City prompt illustration",
+      "role": "schematic",
+      "inputs": [
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/design/episodes.jsonl",
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/design/scoring_key.jsonl"
+      ],
+      "command": "python paper/generate_coin_city_prompt_stack_figure.py",
+      "local_table_label": null,
+      "local_asset": "paper/figures/exp2_coin_city_prompt_stack.pdf",
+      "notes": "Final embedded drawing stream exactly matches the local asset.",
+      "pdf_page": 4,
+      "inputs_sha256": {
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/design/episodes.jsonl": "c1d9ea5a2ae17010f7d34ce11bc02b4d1bf7bfed462b0f81b64495c994db3f5f",
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/design/scoring_key.jsonl": "030c761560e3212be1327687f6719b7a47dd48ef495539af2b339d8727a9928f"
+      },
+      "check_scope": "Mapped design/configuration or figure inputs; not a claim of full model rerunning.",
+      "local_asset_sha256": "7b4015d78104c44404c194801013e5c0efd32f25581b8afafb85af84abd10e48",
+      "figure_stream_comparison": {
+        "reference_pdf_object": 173,
+        "exact_match": true,
+        "final_stream_sha256": "ee9060d3eed87825faf148125eeedd8380c8aeb43171d74a5e25341772af9893",
+        "local_stream_sha256": "ee9060d3eed87825faf148125eeedd8380c8aeb43171d74a5e25341772af9893",
+        "scope": "Drawing commands only; mismatch does not establish a numerical difference."
+      }
+    },
+    {
+      "id": "Figure 5",
+      "kind": "Figure",
+      "number": 5,
+      "title": "Context effects across evidence depths",
+      "role": "result",
+      "inputs": [
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/analysis/multimodel_results.json",
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/analysis/symbol_context_model_comparison_20260824.json"
+      ],
+      "command": "python paper/generate_coin_city_split_figures.py --output-dir OUTPUT",
+      "local_table_label": null,
+      "local_asset": "paper/figures/exp2_coin_city_results.pdf",
+      "notes": "Final embedded drawing differs from the local asset; data/curve authority is released.",
+      "pdf_page": 6,
+      "inputs_sha256": {
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/analysis/multimodel_results.json": "bddba9bdf11ccd2a25845a008e84c8a42fedb16f250c9460231b6ccc2997029d",
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/analysis/symbol_context_model_comparison_20260824.json": "df2e8c5e1fbd119d2e57a7b9681ab78c074e3dfaa7f3dea1630c1bd693774d37"
+      },
+      "check_scope": "Mapped design/configuration or figure inputs; not a claim of full model rerunning.",
+      "local_asset_sha256": "6a257d1f9f6970a0ef7cc60ca84536a93fa95c19a77a61b85be4c5fb561a00d4",
+      "figure_stream_comparison": {
+        "reference_pdf_object": 209,
+        "exact_match": false,
+        "final_stream_sha256": "235cb948a9f5c6abd8da2c60da589686e3525a6243c4ed3718c2065df71fd1d7",
+        "local_stream_sha256": "7edf45e5c7be0782c79622b392aaa8b5f183d723398118b76914c2816153fa02",
+        "scope": "Drawing commands only; mismatch does not establish a numerical difference."
+      }
+    },
+    {
+      "id": "Figure 6",
+      "kind": "Figure",
+      "number": 6,
+      "title": "Representation patching",
+      "role": "result",
+      "inputs": [
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/mechanistic_probe/qwen3_14b_symbol_relational_v2/relational_probe_results.json"
+      ],
+      "command": "python paper/generate_coin_city_patch_swap_figure.py --output-dir OUTPUT --model qwen3_14b",
+      "local_table_label": null,
+      "local_asset": "paper/figures/exp2_causal_patch_swap.pdf",
+      "notes": "Development illustration uses the selected-window study; confirmatory inference is separately reported in Table 13. Final embedded drawing differs from the local asset.",
+      "pdf_page": 5,
+      "inputs_sha256": {
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/mechanistic_probe/qwen3_14b_symbol_relational_v2/relational_probe_results.json": "249a07a54ddd1fe8478eea40a127cf421c8d92926d6b9ec8e8ad997f96bbba78"
+      },
+      "check_scope": "Mapped design/configuration or figure inputs; not a claim of full model rerunning.",
+      "local_asset_sha256": "bf00ea5c993537b8f29c4f438dec77d6519d814cdcf6f7fea6166047e7214646",
+      "figure_stream_comparison": {
+        "reference_pdf_object": 182,
+        "exact_match": false,
+        "final_stream_sha256": "cd831fd46f4741c55f4d076bbd32b2d0fbfddde118fe8f27e4e8cd538a4dfe7f",
+        "local_stream_sha256": "8f72fc370c65f58985b7415e451879521eaf70039eebdab11ff7360261b3323e",
+        "scope": "Drawing commands only; mismatch does not establish a numerical difference."
+      }
+    },
+    {
+      "id": "Figure 7",
+      "kind": "Figure",
+      "number": 7,
+      "title": "Domain-by-structure transfer",
+      "role": "result",
+      "inputs": [
+        "exp3_training_transfer/coin_city_structural/reports/qwen3_8b_step300_stochastic_eight_seed.json"
+      ],
+      "command": "python experiments/exp3_transfer/summarize.py --data-root DATA --out OUTPUT",
+      "local_table_label": null,
+      "local_asset": "paper/tables/exp3_coin_qwen3_8b_stochastic_data.tex",
+      "notes": "Inline TikZ graphic; eight-seed numerical macros and Table 16 share registered endpoint scores.",
+      "pdf_page": 7,
+      "inputs_sha256": {
+        "exp3_training_transfer/coin_city_structural/reports/qwen3_8b_step300_stochastic_eight_seed.json": "82827fa74da9cf291350ceb35693a32ee9af44d909b8187b3fd8ab4a4413089e"
+      },
+      "check_scope": "Mapped design/configuration or figure inputs; not a claim of full model rerunning.",
+      "local_asset_sha256": "1148a660688d54a9a2e425db84a1121eb4632fa46c035bad3d62c179fad677a7"
+    },
+    {
+      "id": "Figure 8",
+      "kind": "Figure",
+      "number": 8,
+      "title": "Historical forecasting across scale",
+      "role": "result",
+      "inputs": [
+        "exp3_training_transfer/polymarket/reports/exp4_scale_latest.summary.json",
+        "exp3_training_transfer/polymarket/reports/exp4_scale_qwen3_32b_stochastic_j30913533.summary.json"
+      ],
+      "command": "python paper/generate_exp4_scale_figure.py",
+      "local_table_label": null,
+      "local_asset": "paper/figures/exp4_qwen_scale_results.pdf",
+      "notes": "Final embedded drawing differs from the local asset; current generator and numerical authorities have dedicated tests.",
+      "pdf_page": 9,
+      "inputs_sha256": {
+        "exp3_training_transfer/polymarket/reports/exp4_scale_latest.summary.json": "d8a6361b86a0aad2d8d15216383fe48e0d74c05a2dc4e7a9e3e83596d51473c8",
+        "exp3_training_transfer/polymarket/reports/exp4_scale_qwen3_32b_stochastic_j30913533.summary.json": "408ef7bb125ecd25b30c55b11a7ce57f5ee4fae00769da9469c0fb4c4fd919ab"
+      },
+      "check_scope": "Mapped design/configuration or figure inputs; not a claim of full model rerunning.",
+      "local_asset_sha256": "dbb5163f9afa06d5b0b4a2396ab3830800d75ad6192737c1e57323369c62ef4b",
+      "figure_stream_comparison": {
+        "reference_pdf_object": 239,
+        "exact_match": false,
+        "final_stream_sha256": "770c5cfad70b81ffcf546081dc3cee7a3d2419e2b38fb0064965424cd091e5e2",
+        "local_stream_sha256": "accae0ac4c99fdd86f82d88270193351a25d04f524664402078d78f562ca5635",
+        "scope": "Drawing commands only; mismatch does not establish a numerical difference."
+      }
+    },
+    {
+      "id": "Figure 9",
+      "kind": "Figure",
+      "number": 9,
+      "title": "Reference selection conditional on regime",
+      "role": "result",
+      "inputs": [
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/analysis/reference_selection_results.json"
+      ],
+      "command": "python paper/generate_coin_city_reference_selection_figure.py",
+      "local_table_label": null,
+      "local_asset": "paper/figures/exp2_reference_selection.pdf",
+      "notes": "Final caption specifies 90%; local generator reads ci_95 and its drawing differs. Recreating final 90% whiskers needs the final figure source or a new explicit 90% computation.",
+      "pdf_page": 31,
+      "inputs_sha256": {
+        "exp2_v2/biased_news/data/coin_city_stable_relationship_claude_n250_v4/analysis/reference_selection_results.json": "804ec483340e91cd5fe5ef481840a6669473d3d1c74223b9b27b2417d666edde"
+      },
+      "check_scope": "Mapped design/configuration or figure inputs; not a claim of full model rerunning.",
+      "local_asset_sha256": "6a29d51fcde95113d8e5580b1f3552e2bebc4169b3f0fd9e574002ba32010215",
+      "figure_stream_comparison": {
+        "reference_pdf_object": 292,
+        "exact_match": false,
+        "final_stream_sha256": "3527913f7acf44a806d28a50a8fd3e5e74c9363a47a9f1ef3a2d34f85eb90f94",
+        "local_stream_sha256": "be205aeae926f3541e68ca91557244a0680f015a7613c939e84c2ae55d00fc8c",
+        "scope": "Drawing commands only; mismatch does not establish a numerical difference."
+      }
+    }
+  ],
+  "object_counts": {
+    "Table": 23,
+    "Figure": 9
+  },
+  "numeric_rows_checked": 98,
+  "matching_numeric_rows": 96,
+  "known_ci_corrections": 1,
+  "known_rounding_corrections": 1,
+  "unexpected_row_mismatches": [],
+  "additional_authority_checks": [
+    "Table 2 / gpt-5.4",
+    "Table 2 / claude-opus-4-8",
+    "Table 2 / DeepSeek-V4-Pro",
+    "Table 7 / L0_direct",
+    "Table 7 / L1_permit",
+    "Table 7 / L2_office",
+    "Table 7 / L3_office_distractor",
+    "Table 21 / raw Brier recomputation / 1_7b/no_price",
+    "Table 21 / raw Brier recomputation / 1_7b/with_price",
+    "Table 21 / Qwen3-1.7B",
+    "Table 21 / raw Brier recomputation / 14b/no_price",
+    "Table 21 / raw Brier recomputation / 14b/with_price",
+    "Table 21 / Qwen3-14B",
+    "Table 21 / raw Brier recomputation / 32b/no_price",
+    "Table 21 / raw Brier recomputation / 32b/with_price",
+    "Table 21 / Qwen3-32B"
+  ],
+  "remaining": [
+    "Actual final LaTeX source is required to apply corrections and rebuild the supplied final version.",
+    "Tables 1/22 and the main-text updating paragraph need 316 eligible questions, the corrected CI bound and separate training-budget disclosure.",
+    "Table 21 and its paragraph need Qwen3-32B with-price Brier 0.1150; saved per-question forecasts reproduce 0.11504794376627724. The older local source is corrected; the supplied final PDF is not.",
+    "Several final 90% intervals cannot be regenerated by the legacy 95% generators without an explicit final-analysis procedure; matching printed LaTeX alone is insufficient.",
+    "Five compared final figure streams differ from local assets; exact final rendering requires the final source/assets. Numerical error must not be inferred from a drawing-stream mismatch."
+  ]
+}

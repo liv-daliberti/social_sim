@@ -182,3 +182,29 @@ Authored software uses the [MIT license](../LICENSE). Authored data use
 [CC BY 4.0](LICENSE_DATA_CC_BY_4_0.txt); upstream and bundled third-party material
 retains its own terms. The CC text was retrieved from [Creative Commons
 maintained license text](https://github.com/creativecommons/team-open/blob/main/LICENSE).
+
+## Final-paper readiness and independent-reader handoff
+
+The [Overleaf checklist](../paper/OVERLEAF_CHECKLIST.md) is the user's manuscript
+edit list. The [full artifact audit](../paper/FINAL_ARTIFACT_AUDIT.md) covers all
+23 tables and nine figures, with 98 numeric-row comparisons and explicit remaining
+figure/90%-interval provenance gaps. Matching the local table cells is separate
+from independently deriving all interval endpoints.
+
+For the maintained research workspace, `make review-release` runs lint and every
+model-free suite; the two live artifact checks are explicitly deselected.
+`make model-check` retains their original fail-closed checks. `make review` still
+includes them. These broad workspace suites require the research inputs at their
+original paths; the public offline commands and release tests are the separate
+downloaded-data interface.
+
+To rerun the artifact audit against the supplied reference PDF:
+
+```bash
+python paper/audit_final_artifacts.py --pdf /path/to/forecasting-49.pdf --data-root data --out results/artifact-audit
+```
+
+Add `--compare-figures` after installing `paper/requirements-audit.txt` to compare
+embedded drawing streams. Poppler's `pdftotext` is required. `--require-ready`
+returns a failure while final-source/interval/figure items remain open. The audit
+never overwrites its output directory.

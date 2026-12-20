@@ -1,11 +1,16 @@
 from __future__ import annotations
 
 import importlib.util
+import contextlib
+import io
 import json
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
+
+import pytest
 from pathlib import Path
 
 
@@ -31,13 +36,66 @@ def render(stage: str) -> list[str]:
         capture_output=True,
         text=True,
     )
-    return [line for line in completed.stdout.splitlines() if line.startswith("sbatch ")]
+    return [
+        line for line in completed.stdout.splitlines() if line.startswith("sbatch ")
+    ]
+
+
+def load_launcher():
+    spec = importlib.util.spec_from_file_location("scale_release_launcher", LAUNCHER)
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    with patch.object(sys, "path", [str(EXTENSION), *sys.path]):
+        spec.loader.exec_module(module)
+    return module
+
+
+def render_synthetic_plan(stage: str) -> list[str]:
+    """Exercise rendering with explicitly synthetic filesystem model fixtures."""
+    launcher = load_launcher()
+    with tempfile.TemporaryDirectory() as directory:
+        hub = Path(directory)
+        for model in launcher.MODELS.values():
+            cache = hub / ("models--" + model["id"].replace("/", "--"))
+            (cache / "snapshots" / model["commit"]).mkdir(parents=True)
+            (cache / "refs").mkdir()
+            (cache / "refs/main").write_text(model["commit"])
+        output = io.StringIO()
+        with patch.object(launcher, "HF_HUB", hub), contextlib.redirect_stdout(output):
+            if stage == "canary":
+                launcher.canary_stage(False)
+            else:
+                launcher.render_full()
+        return [
+            line
+            for line in output.getvalue().splitlines()
+            if line.startswith("sbatch ")
+        ]
+
+
+@pytest.mark.model_artifacts
+def test_registered_large_model_cli_preflight():
+    """Retain the original live-cache identity checks as an explicit integration test."""
+    assert len(render("canary")) == 12
+    assert len(render("full-render")) == 36
+
+
+def test_snapshot_preflight_rejects_wrong_ref(tmp_path):
+    launcher = load_launcher()
+    item = launcher.MODELS["qwen3_14b"]
+    cache = tmp_path / ("models--" + item["id"].replace("/", "--"))
+    (cache / "snapshots" / item["commit"]).mkdir(parents=True)
+    (cache / "refs").mkdir()
+    (cache / "refs/main").write_text("different-revision")
+    with patch.object(launcher, "HF_HUB", tmp_path):
+        with pytest.raises(SystemExit, match="model ref does not match pinned commit"):
+            launcher.snapshot_path(item["id"], item["commit"])
 
 
 class ScaleExtensionV21Tests(unittest.TestCase):
     def test_dry_run_freezes_exact_large_model_rosters_and_resources(self):
-        canary = render("canary")
-        full = render("full-render")
+        canary = render_synthetic_plan("canary")
+        full = render_synthetic_plan("full-render")
         self.assertEqual(len(canary), 12)
         self.assertEqual(len(full), 36)
 
@@ -49,13 +107,16 @@ class ScaleExtensionV21Tests(unittest.TestCase):
         for model, (count, gpu_flag, time_flag) in expected.items():
             cells = [line for line in full if f"MODEL_KEY={model}" in line]
             self.assertEqual(len(cells), count)
-            self.assertTrue(all(gpu_flag in line and time_flag in line for line in cells))
+            self.assertTrue(
+                all(gpu_flag in line and time_flag in line for line in cells)
+            )
 
         for disclosure in ("disclosed", "undisclosed"):
             for arm in ("causal_family", "population_prior"):
                 for seed in (42, 43, 44):
                     cells = [
-                        line for line in full
+                        line
+                        for line in full
                         if f"DISCLOSURE={disclosure}" in line
                         and f"ARM={arm}" in line
                         and f"SEED={seed}" in line
@@ -101,8 +162,12 @@ class ScaleExtensionV21Tests(unittest.TestCase):
                     scores.mkdir(parents=True)
                     (adapter / "adapter_config.json").write_text("{}\n")
                     (adapter / "adapter_model.safetensors").write_bytes(b"adapter")
-                    (scores / "step_10.scores.summary.json").write_text(json.dumps(summary))
-                    (root / "stochastic_n1.scores.summary.json").write_text(json.dumps(summary))
+                    (scores / "step_10.scores.summary.json").write_text(
+                        json.dumps(summary)
+                    )
+                    (root / "stochastic_n1.scores.summary.json").write_text(
+                        json.dumps(summary)
+                    )
                     (root / "train.log").write_text(
                         "actor reward 0.1\n'actor/no_eos_count': 0\nactor reward 0.3\n"
                     )
@@ -122,8 +187,12 @@ class ScaleExtensionV21Tests(unittest.TestCase):
                     )
                     root = reports / f"scale_v2_1_base_{disclosure}_{model}_j{job_id}"
                     root.mkdir()
-                    (root / "greedy.scores.summary.json").write_text(json.dumps(summary))
-                    (root / "stochastic_n5.scores.summary.json").write_text(json.dumps(summary))
+                    (root / "greedy.scores.summary.json").write_text(
+                        json.dumps(summary)
+                    )
+                    (root / "stochastic_n5.scores.summary.json").write_text(
+                        json.dumps(summary)
+                    )
 
             ledger = {
                 "protocol": "c3_mechanism_scale_v2_1",

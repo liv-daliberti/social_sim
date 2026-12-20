@@ -5,7 +5,8 @@ and Manoel Horta Ribeiro.
 
 **[Browse the results and data on Hugging Face](https://huggingface.co/datasets/od2961/inductive-forecasting-data)** ·
 **[Readable results tables](https://huggingface.co/datasets/od2961/inductive-forecasting-data/blob/main/RESULTS.md)** ·
-**[Paper corrections](paper/final_version_corrections.md)**
+**[Overleaf checklist](paper/OVERLEAF_CHECKLIST.md)** ·
+**[Full artifact audit](paper/FINAL_ARTIFACT_AUDIT.md)**
 
 ## Code in paper order
 
@@ -62,7 +63,8 @@ After downloading, they appear beneath your local `data/` directory.
 | `SUPPORTING_DATA.json` | Exact provenance-linked supporting diagnostic inputs |
 | `human_review_aggregate.json` | Pooled descriptive human-materials check |
 | `release_component.json` | Complete distributed file list, byte sizes and SHA-256 checksums |
-| `PAPER_CORRECTIONS.md` and `results/tables/` | Exact final-paper corrections and generated corrected Tables 1/22 |
+| `PAPER_CORRECTIONS.md`, `OVERLEAF_CHECKLIST.md` and `results/tables/` | Final-paper corrections, page-by-page edits and generated corrected Tables 1/22 |
+| `ARTIFACT_AUDIT.md` and `results/artifact_audit.json` | Complete table/figure map, printed-cell comparisons, source checksums and unresolved reproduction items |
 
 Individual human-review records, bulk upstream scrapes, model/optimizer weights,
 activation tensors, caches and failed pilots are excluded. The public data
@@ -80,8 +82,14 @@ The second command checks the saved updating forecasts and all nine changes and
 100,000-draw confidence intervals. Experiment 3’s summary command recomputes the
 eight current transfer cells and their 90% intervals from saved scores.
 
-The manuscript suite passes 57 tests. Two model-dependent integration checks
-still require missing original weights or the exact pinned model reference.
+In the maintained research workspace, `make review-release` runs lint and the
+model-free test suites. `make model-check` runs the two original model-artifact
+integrations explicitly; missing original weights and a mismatched pinned model
+reference remain unresolved. `make review` continues to include both checks.
+These broader workspace suites require their research inputs at their original
+paths. For a public download, use the four summary commands above and
+`SOCIAL_SIM_DATA_ROOT=data python -m pytest -q release/tests` after installing
+`release/requirements-checks.txt`.
 See [the audit](release/AUDIT.md) for the tested scope. The local LaTeX source
 predates the supplied final PDF, so passing local manuscript tests does not
 establish an exact rebuild of that final version.
@@ -89,8 +97,12 @@ establish an exact rebuild of that final version.
 The updating study uses **316 eligible questions, five seeds and 50 rounds**;
 the accuracy-scale holdout uses **318 questions, three seeds and 300 rounds**.
 The [correction guide](paper/final_version_corrections.md) documents the final
-PDF’s denominator, CI-bound and methods changes. These edits still need to be
-applied to its final LaTeX source.
+PDF’s denominator, CI-bound and methods changes. The [Overleaf checklist](paper/OVERLEAF_CHECKLIST.md) also corrects Table 21's
+Qwen3-32B with-price rounding to .1150. The user will apply final-source edits in
+Overleaf. The full audit maps 23 tables and nine figures, checks 98 numeric rows,
+and documents the remaining final-figure and 90%-interval provenance items.
+Matching printed table cells does not independently certify every confidence
+bound or reproduce the final PDF.
 
 Authored code uses [MIT](LICENSE); authored data use CC BY 4.0. Third-party
 material retains its [original terms](THIRD_PARTY.md). Please cite the paper

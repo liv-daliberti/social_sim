@@ -71,6 +71,10 @@ def test_results_cover_all_experiments_and_both_holdout_denominators():
         "Supervised learnability",
         "Distribution-matched shuffled-target control",
         "Hosted model references",
+        "Relational-depth diagnostic",
+        "Reference-selection analysis",
+        "Generator-population robustness",
+        "Price-history ablation",
     } <= analyses
     updating = [
         r for r in data if r["analysis"] == "Fixed-history updating (Tables 1/22)"
@@ -88,6 +92,13 @@ def test_results_cover_all_experiments_and_both_holdout_denominators():
         if r["analysis"] == "318-market scale holdout" and r["metric"] == "base_brier"
     ]
     assert len(scale) == 7 and {r["n_observations"] for r in scale} == {318}
+    robustness = {
+        r["condition"]: r["n_observations"]
+        for r in data
+        if r["analysis"] == "Generator-population robustness"
+        and r["model"] == "Llama-3.1-8B-Instruct"
+    }
+    assert robustness == {"original_population": 242, "harder_population": 229}
     with (PREVIEW / "paper_results.csv").open() as stream:
         csv_rows = list(csv.DictReader(stream))
     assert len(csv_rows) == len(data)

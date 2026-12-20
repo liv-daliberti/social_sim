@@ -88,3 +88,11 @@ The former named-author `main.tex` is retained under
 `_archive/manuscript_snapshots/` for provenance. `paper/ICLR` is now only the
 compatibility symlink described above; the retired duplicate tree remains
 recoverable from Git history rather than as a second live manuscript.
+
+## Final-paper handoff
+
+[OVERLEAF_CHECKLIST.md](OVERLEAF_CHECKLIST.md) is the page-by-page edit list for
+the user to apply in Overleaf. [FINAL_ARTIFACT_AUDIT.md](FINAL_ARTIFACT_AUDIT.md)
+maps all 23 tables and nine figures and distinguishes 98 printed-row comparisons
+from independent numerical reproduction and unresolved figure/interval provenance.
+The final-PDF edits have not been applied to its unavailable source.

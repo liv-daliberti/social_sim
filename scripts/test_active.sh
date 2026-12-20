@@ -3,6 +3,11 @@ set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 failed_suites=0
+pytest_selection=()
+if [[ "${SOCIAL_SIM_MODEL_FREE:-0}" == 1 ]]; then
+  pytest_selection=(-m 'not model_artifacts')
+  printf '%s\n' 'Model-free review: live model-artifact checks are deselected; run make model-check separately.'
+fi
 
 run_suite() {
   local label="$1"
@@ -11,7 +16,7 @@ run_suite() {
   printf '\n==> %s\n' "$label"
   if (
     cd "$REPO_ROOT/$directory"
-    python -m pytest -q "$@"
+    python -m pytest -q "${pytest_selection[@]}" "$@"
   ); then
     :
   else

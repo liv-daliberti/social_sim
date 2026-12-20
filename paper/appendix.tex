@@ -1783,14 +1783,14 @@ Model & No-price base & No-price trained & Trained with prices \\
 \midrule
 Qwen3-1.7B & .2611 & .2468 & .1183 \\
 Qwen3-14B & .2381 & .2413 & .1147 \\
-Qwen3-32B & .2935 & .2933 & .1151 \\
+Qwen3-32B & .2935 & .2933 & .1150 \\
 \bottomrule
 \end{tabular}
 \end{minipage}
 \end{center}
 
 Without price history, every trained model performs worse than the $.21042$ climatology benchmark.
-Removing prices raises trained Brier from $.1183$ to $.2468$ at 1.7B, from $.1147$ to $.2413$ at 14B, and from $.1151$ to $.2933$ at 32B.
+Removing prices raises trained Brier from $.1183$ to $.2468$ at 1.7B, from $.1147$ to $.2413$ at 14B, and from $.1150$ to $.2933$ at 32B.
 Training also provides no consistent advantage over the corresponding no-price base models: the 1.7B difference is $-.01429$ with a 90\% interval of $[-.02838,-.00191]$, the 14B difference is $+.00322$ $[+.00097,+.00554]$, and the 32B difference is $-.00020$ $[-.00301,+.00249]$.
 
 The historical-market gains therefore depend strongly on having market-price history available at inference time.

@@ -78,6 +78,8 @@ def collect():
     ):
         add(f"{CONTEXT}/results/{name}/summary.json")
 
+    add(f"{CONTEXT}/results/ladder_dev_v1/ladder_calibration.json")
+
     # Copy the table-generator authorities, resolving the virtual /summary keys
     # to the actual component summary files named by the generator.
     for file in ("exp3_diagnostics_sources.json", "exp3_shuffled_control_sources.json"):

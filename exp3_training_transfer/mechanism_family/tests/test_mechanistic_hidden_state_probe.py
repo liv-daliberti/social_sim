@@ -7,6 +7,7 @@ from collections import Counter
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 
 FAMILY = Path(__file__).resolve().parents[1]
@@ -14,7 +15,6 @@ PROBE = FAMILY / "mechanistic_probe"
 sys.path.insert(0, str(PROBE))
 
 import launch_probe as launcher
-
 
 
 def load_probe_module(name: str, filename: str):
@@ -29,10 +29,13 @@ def load_probe_module(name: str, filename: str):
 analysis = load_probe_module("exp3_hidden_state_analysis", "analyze_probe.py")
 builder = load_probe_module("exp3_hidden_state_builder", "build_probe_tasks.py")
 
+
 def read_tasks() -> list[dict]:
     return [
         json.loads(line)
-        for line in (PROBE / "data" / "tasks.jsonl").read_text(encoding="utf-8").splitlines()
+        for line in (PROBE / "data" / "tasks.jsonl")
+        .read_text(encoding="utf-8")
+        .splitlines()
         if line.strip()
     ]
 
@@ -52,8 +55,7 @@ def test_frozen_tasks_are_paired_balanced_and_episode_disjoint() -> None:
     assert all(len(value) == 1 for value in episode_splits.values())
 
     counts = Counter(
-        (row["world"], row["split"], row["disclosure"], row["k"])
-        for row in tasks
+        (row["world"], row["split"], row["disclosure"], row["k"]) for row in tasks
     )
     for world in builder.EXPECTED_WORLDS:
         for disclosure in builder.DISCLOSURES:
@@ -119,13 +121,12 @@ def test_dual_ridge_supports_multioutput_targets() -> None:
 def test_permutation_stays_within_world() -> None:
     rows = [{"world": "a"}] * 4 + [{"world": "b"}] * 4
     target = np.arange(8, dtype=float)
-    permuted = analysis.permute_within_world(
-        target, rows, np.random.default_rng(3)
-    )
+    permuted = analysis.permute_within_world(target, rows, np.random.default_rng(3))
     assert set(permuted[:4]) == set(target[:4])
     assert set(permuted[4:]) == set(target[4:])
 
 
+@pytest.mark.model_artifacts
 def test_launcher_resolves_registered_pilot_without_submitting() -> None:
     launcher.preflight()
     model = launcher.MODELS["qwen3_8b"]
@@ -137,3 +138,64 @@ def test_launcher_resolves_registered_pilot_without_submitting() -> None:
         assert command[0:2] == ["sbatch", "--parsable"]
         assert "ADAPTER=" in command[2]
     assert "ADAPTER=" not in launcher.submission_command("qwen3_8b", "base", None)[2]
+
+
+@pytest.fixture
+def synthetic_launcher(tmp_path, monkeypatch):
+    """Filesystem-only fixtures; these are never used for inference."""
+    monkeypatch.setattr(launcher, "REPORTS", tmp_path / "reports")
+    monkeypatch.setattr(launcher, "HF_CACHE", tmp_path / "hub")
+    return launcher
+
+
+def make_synthetic_adapter(module, *, weights=True, base_model=None):
+    model = module.MODELS["qwen3_8b"]
+    endpoint, job = next(iter(model["jobs"].items()))
+    report = module.REPORTS / f"{endpoint[:-4]}_qwen3_8b_s42_fixture_j{job}"
+    adapter = report / "debug_fixture/saved_models/step_00301"
+    adapter.mkdir(parents=True)
+    (adapter / "adapter_config.json").write_text(
+        json.dumps({"base_model_name_or_path": base_model or model["model"]})
+    )
+    if weights:
+        (adapter / "adapter_model.safetensors").write_bytes(
+            b"synthetic-filesystem-test-only"
+        )
+    return endpoint, job, adapter
+
+
+def test_adapter_resolution_and_command_use_the_registered_endpoint(synthetic_launcher):
+    endpoint, job, expected = make_synthetic_adapter(synthetic_launcher)
+    adapter = launcher.resolve_adapter("qwen3_8b", endpoint, job)
+    assert adapter == expected
+    command = launcher.submission_command("qwen3_8b", endpoint, adapter)
+    assert command[:2] == ["sbatch", "--parsable"]
+    assert f"ADAPTER={adapter}" in command[2]
+    assert f"MODEL_COMMIT={launcher.MODELS['qwen3_8b']['commit']}" in command[2]
+
+
+def test_adapter_resolution_rejects_missing_original_weights(synthetic_launcher):
+    endpoint, job, _ = make_synthetic_adapter(synthetic_launcher, weights=False)
+    with pytest.raises(FileNotFoundError, match="adapter_model.safetensors"):
+        launcher.resolve_adapter("qwen3_8b", endpoint, job)
+
+
+def test_adapter_resolution_rejects_wrong_base(synthetic_launcher):
+    endpoint, job, _ = make_synthetic_adapter(
+        synthetic_launcher, base_model="wrong/model"
+    )
+    with pytest.raises(ValueError, match="wrong adapter base model"):
+        launcher.resolve_adapter("qwen3_8b", endpoint, job)
+
+
+def test_adapter_resolution_rejects_ambiguous_reports(synthetic_launcher):
+    endpoint, job, _ = make_synthetic_adapter(synthetic_launcher)
+    (launcher.REPORTS / f"{endpoint[:-4]}_qwen3_8b_s42_duplicate_j{job}").mkdir()
+    with pytest.raises(RuntimeError, match="expected one report"):
+        launcher.resolve_adapter("qwen3_8b", endpoint, job)
+
+
+def test_missing_pinned_snapshot_is_rejected(synthetic_launcher):
+    model = launcher.MODELS["qwen3_8b"]
+    with pytest.raises(FileNotFoundError, match="missing pinned model snapshot"):
+        launcher.model_snapshot(model["model"], model["commit"])

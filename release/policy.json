@@ -32,7 +32,8 @@
     "release/HF_GITATTRIBUTES.txt",
     "LICENSE",
     "release/LICENSE_DATA_CC_BY_4_0.txt",
-    "THIRD_PARTY.md"
+    "THIRD_PARTY.md",
+    "pytest.ini"
   ],
   "data_groups": [
     {
@@ -157,7 +158,9 @@
     "The checked-in manuscript sources predate the supplied final PDF; obtain final LaTeX sources before claiming manuscript reproducibility.",
     "Full training and activation reconstruction have not been run by this release workflow; historical absolute paths and environment requirements remain in experiment code.",
     "Appendix E.6 must disclose the separate 50-round, five-seed updating runs, AI-only material review and conditional family-bootstrap procedure; replacement text is in paper/final_version_corrections.md.",
-    "Two model-dependent integration checks still require unavailable original adapter weights or the exact pinned model reference; manuscript checks pass."
+    "Two model-dependent integration checks still require unavailable original adapter weights or the exact pinned model reference; manuscript checks pass.",
+    "Table 21 prints Qwen3-32B with-price Brier .1151; saved per-question forecasts reproduce .1150 after rounding. The user will apply the final-paper correction in Overleaf.",
+    "Final 90% interval procedures and exact final figure assets remain to be connected to the release; the complete 23-table / nine-figure audit documents the scope."
   ],
   "excluded": [
     "Upstream raw market scrapes and mutable collection snapshots",
@@ -174,7 +177,9 @@
     "**/config*.json",
     "exp3_training_transfer/overnight_diagnostics_20260921/learnability/forecast_*.json",
     "exp3_training_transfer/overnight_diagnostics_20260921/native_cells/native_*.json",
-    "paper/probe_summary_checksums.json"
+    "paper/probe_summary_checksums.json",
+    "paper/final_artifact_map.json",
+    "paper/final_artifact_audit.json"
   ],
   "publish_files": [
     {
@@ -246,6 +251,21 @@
       "component": "data",
       "path": "results/tables/final_updating_intervals.tex",
       "source": "paper/tables/final_updating_intervals.tex"
+    },
+    {
+      "component": "data",
+      "path": "ARTIFACT_AUDIT.md",
+      "source": "paper/FINAL_ARTIFACT_AUDIT.md"
+    },
+    {
+      "component": "data",
+      "path": "results/artifact_audit.json",
+      "source": "paper/final_artifact_audit.json"
+    },
+    {
+      "component": "data",
+      "path": "OVERLEAF_CHECKLIST.md",
+      "source": "paper/OVERLEAF_CHECKLIST.md"
     }
   ],
   "response_authorities": [

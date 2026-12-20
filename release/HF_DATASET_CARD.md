@@ -49,6 +49,8 @@ application to the final LaTeX source.
 - **Use the `paper_results` viewer configuration** to filter by experiment, analysis, model, condition or metric. Every row gives its source path and SHA-256.
 - **[Browse all files](https://huggingface.co/datasets/od2961/inductive-forecasting-data/tree/main)**: the root layout mirrors the implementation paths documented in the [code README](https://github.com/liv-daliberti/social_sim).
 - **[SUPPORTING_DATA.json](SUPPORTING_DATA.json)** enumerates the final paper’s additional supervised, gain-intervention, shuffled-target and earlier context-reversal inputs.
+- **[ARTIFACT_AUDIT.md](ARTIFACT_AUDIT.md)** maps all 23 tables and nine figures, including open interval/figure-provenance items.
+- **[OVERLEAF_CHECKLIST.md](OVERLEAF_CHECKLIST.md)** lists page-by-page manuscript edits.
 - **[PAPER_CORRECTIONS.md](PAPER_CORRECTIONS.md)** and **[corrected table bodies](https://huggingface.co/datasets/od2961/inductive-forecasting-data/tree/main/results/tables)** provide the final-paper fixes.
 
 `results/paper_results.csv` is the spreadsheet version; `results/provenance.json`
@@ -119,7 +121,15 @@ human-review ratings, identifiers, timestamps and databases are withheld.
 The final PDF reports 318 questions for Tables 1/22, while the saved updating
 analysis uses 316 after two input exclusions. Table 22 prints a Qwen3-14B
 supporting-evidence lower bound of −1.96 pp; saved data reproduce −1.92 pp.
-The code release records these discrepancies rather than modifying results.
+Table 21 also needs Qwen3-32B with-price Brier .1150, rather than .1151;
+the saved per-question forecasts independently reproduce the corrected rounding.
+The code release records discrepancies while retaining the frozen research inputs.
+The result viewer now includes 2,968 rows across 19 analyses, including the
+price ablation, reference selection, generator robustness and relational-depth
+diagnostic. Several saved reports retain original 95% intervals while the final
+paper prints 90%; the viewer labels the saved confidence level explicitly.
+Exact final figure assets and final 90% interval derivations remain to be connected
+to the release, as documented in the artifact audit.
 
 Upstream raw market scrapes, rolling collection snapshots, checkpoints,
 optimizer states, activation tensors, caches, logs and failed pilots are

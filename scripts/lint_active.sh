@@ -55,6 +55,8 @@ formatted_python=(
   experiments/exp2_context/summarize.py
   experiments/exp3_transfer/summarize.py
   experiments/exp4_markets/summarize.py
+  paper/audit_final_artifacts.py
+  paper/tests/test_final_artifact_audit.py
   paper/manuscript_checks.py
   paper/verify_transfer_table.py
   paper/generate_final_updating_tables.py

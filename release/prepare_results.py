@@ -165,6 +165,27 @@ def collect_experiment1(out):
             notes="Descriptive scenario bootstrap; unavailable intervals remain absent.",
         )
 
+    source = "exp1_prospective/context_reversal/results/ladder_dev_v1/ladder_calibration.json"
+    for index, cell in enumerate(out.read(source)["rungs"]):
+        for metric in (
+            "triples_won",
+            "sign_correct",
+            "exact_correct",
+            "posterior_error_mean_pp",
+        ):
+            out.add(
+                "Experiment 1",
+                "Relational-depth diagnostic",
+                "Qwen3-32B",
+                cell["rung"],
+                metric,
+                cell[metric],
+                source,
+                f"/rungs/{index}/{metric}",
+                n=cell["items"],
+                notes="Development-only; 16 triples and 48 updates per rung.",
+            )
+
 
 def collect_experiment2(out):
     for filename, analysis in [
@@ -270,6 +291,54 @@ def collect_experiment2(out):
                     walk(child, path + "/" + name if path else name)
 
         walk(data, "")
+
+    source = f"{COIN}/analysis/reference_selection_results.json"
+    report = out.read(source)
+    for population in ("primary", "symbol"):
+        for model, item in report[population].items():
+            for arm, levels in item["arms"].items():
+                cell = levels["0"]
+                for name, metric in cell.items():
+                    if not isinstance(metric, dict) or "partial_r" not in metric:
+                        continue
+                    out.add(
+                        "Experiment 2",
+                        "Reference-selection analysis",
+                        model,
+                        f"{population}; k=0; {arm}; {name}",
+                        "partial_r",
+                        metric["partial_r"],
+                        source,
+                        f"/{population}/{model}/arms/{arm}/0/{name}/partial_r",
+                        interval=metric["ci_95"],
+                        confidence=0.95,
+                        n=cell["n"],
+                        notes="Original frozen 95% interval; final Figure 9 caption specifies 90%, whose generation remains to be reconciled.",
+                    )
+    source = "exp2_v2/biased_news/data/coin_city_population_075_040_sd010_v1/analysis/population_robustness_results_v1.json"
+    report = out.read(source)
+    original_population = out.read(
+        f"{COIN}/analysis/symbol_context_model_comparison_20260824.json"
+    )
+    for model, populations in report["k0_point_comparison"].items():
+        for population in ("original_population", "harder_population"):
+            metric = populations[population]["symbol_minus_no_context_rho"]
+            out.add(
+                "Experiment 2",
+                "Generator-population robustness",
+                model,
+                population,
+                "symbol_minus_no_context_rho",
+                metric["difference"],
+                source,
+                f"/k0_point_comparison/{model}/{population}/symbol_minus_no_context_rho/difference",
+                interval=metric["ci_95"],
+                confidence=0.95,
+                n=(
+                    report if population == "harder_population" else original_population
+                )["models"][model]["curves"]["0"]["n"],
+                notes="Original frozen 95% interval; the final table reports 90% bounds. Sample size is the observed complete-case cohort.",
+            )
 
 
 def collect_experiment3(out):
@@ -500,6 +569,40 @@ def collect_experiment4(out):
             unit="Brier score",
             notes="Provider settings differ; this is a descriptive external reference.",
         )
+
+    for model, job in (("1_7b", "31509808"), ("14b", "31509810"), ("32b", "31509811")):
+        for condition in ("no_price", "with_price"):
+            source = f"{POLY}/exp4_price_ablation_qwen3_{model}_test1024_greedy_{condition}_j{job}.summary.json"
+            report = out.read(source)
+            mean = (
+                sum(report["models"][f"seed_{seed}"]["brier"] for seed in (42, 43, 44))
+                / 3
+            )
+            out.add(
+                "Experiment 4",
+                "Price-history ablation",
+                report["model_key"],
+                condition + "; base",
+                "base_brier",
+                report["models"]["base"]["brier"],
+                source,
+                "/models/base/brier",
+                n=1024,
+                unit="Brier score",
+            )
+            out.add(
+                "Experiment 4",
+                "Price-history ablation",
+                report["model_key"],
+                condition + "; three-seed mean",
+                "trained_seed_mean_brier",
+                mean,
+                source,
+                "/models",
+                n=1024,
+                unit="Brier score",
+                notes="Temperature-zero; mean seed-specific Brier loss; no retraining for the ablation.",
+            )
 
 
 def build_results(data_root=ROOT, experiments=None):
